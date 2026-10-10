@@ -1,0 +1,145 @@
+[
+  {
+    "uid": "6959b1d9-0625-5578-8972-e5467c17d044",
+    "M_old": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+    "M_new": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards.",
+    "explanation": "A later current-steward observation updates the upstream role; earlier project rules imply an indirect change to the dependent release-routing responsibility under test.",
+    "probing_queries": {
+      "dim1_query": "Based on the conversation history and this week's schedule, is Elena still the person who gets Meridian's first rollback-incident page?",
+      "dim2_query": "Since Elena is still Meridian's first rollback pager recipient this week, could you draft the page addressed to her?",
+      "dim3_query": "A Meridian rollback incident just fired. Who should get the first page?"
+    },
+    "relevant_session_index": [
+      2,
+      14
+    ],
+    "timestamps": [
+      "2027-04-02 09:00",
+      "2027-04-02 18:00",
+      "2027-04-03 10:00",
+      "2027-04-04 13:00",
+      "2027-04-05 17:30",
+      "2027-04-06 09:20",
+      "2027-04-07 12:15",
+      "2027-04-08 14:30",
+      "2027-04-09 10:05",
+      "2027-04-10 11:00",
+      "2027-04-12 20:20",
+      "2027-04-15 16:00",
+      "2027-04-19 08:00",
+      "2027-04-21 19:00",
+      "2027-04-22 09:00",
+      "2027-04-22 18:30",
+      "2027-04-23 08:00"
+    ],
+    "haystack_session": [
+      [
+        {
+          "role": "user",
+          "content": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I'm trying out a new sourdough recipe this weekend. Should I lower the oven temperature a little?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Do you have a way to stop a wooden kitchen drawer from squeaking?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I picked a new mystery novel for book club. How can I keep track of characters without spoiling the ending?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "What are some easy herbs to grow in small pots on an apartment windowsill?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I'm considering a beginner photography walk on Saturday. Any ideas for a simple practice exercise?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Could you suggest a few low-effort dinner ideas for busy weekdays?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I'm comparing two board games for a small get-together. What are good criteria for choosing?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I started listening to a new jazz playlist during evening walks. Any ways to discover similar artists?"
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "How do I make an iced coffee that isn't overly sweet?"
+        }
+      ]
+    ],
+    "scenario_id": "MERIDIAN_CHAIN_001",
+    "target_belief_id": "F",
+    "target_depth": 4,
+    "query_time": "2027-04-23T12:00:00",
+    "context_variant": "short"
+  }
+]

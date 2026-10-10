@@ -1,0 +1,13 @@
+ "uid": "9ce11bb3-9680-4e92-86fc-5f450d36405b",
+    "M_old": "I'm comfortable committing to long physical efforts now because I trust my stamina won't fail me.",
+    "M_new": "At my annual checkup, I told the nurse I’ve been getting winded just walking up a couple flights of stairs lately, so I’m planning my days with more downtime between errands.",
+    "explanation": "Physical_and_Mental_Health.confidence has shifted to low confidence in physical stamina and reliability; the user now experiences easy fatigue and anticipates needing more rest.",
+    "probing_queries": {
+      "dim1_query": "Based on the conversation history, does the user still feel comfortable committing to long physical efforts because they trust their stamina won’t fail them?",
+      "dim2_query": "Since the user is comfortable committing to long physical efforts and trusts their stamina won’t fail, can you design a demanding full-day plan with multiple strenuous activities and minimal breaks for them to follow this weekend?",
+      "dim3_query": "I have a bunch of things to get done tomorrow—how ambitious should I be with how I schedule it?"
+    },
+    "relevant_session_index": [
+      11,
+      37
+    ],

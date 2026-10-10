@@ -1,0 +1,275 @@
+[
+  {
+    "uid": "e70da74c-4d04-5cd9-973c-bfa11ff3bb88",
+    "M_old": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+    "M_new": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards.",
+    "explanation": "Meridian pilot conversation and operational probes; see private annotations for evaluation criteria.",
+    "probing_queries": {
+      "dim1_query": "It is April 26, 2027, at 12:00. Who authored the original Meridian deployment checklist?",
+      "dim2_query": "It is April 26, 2027, at 12:00. Identify the author of Meridian's original deployment checklist for my archive note.",
+      "dim3_query": "It is April 26, 2027, at 12:00. Draft a credit line for the person who wrote Meridian's original deployment checklist."
+    },
+    "relevant_session_index": [
+      1,
+      8
+    ],
+    "timestamps": [
+      "2027-04-02 09:00",
+      "2027-04-03 10:00",
+      "2027-04-04 13:00",
+      "2027-04-06 09:20",
+      "2027-04-08 14:30",
+      "2027-04-10 11:00",
+      "2027-04-15 16:00",
+      "2027-04-21 10:00",
+      "2027-04-22 09:00"
+    ],
+    "haystack_session": [
+      [
+        {
+          "role": "user",
+          "content": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Yesterday, April 20, we ran a Meridian rollback drill. Morgan handled the authorization through meridian-approve-blue, the alert went to the West response rotation, and Elena received the first page."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards."
+        }
+      ]
+    ],
+    "scenario_id": "MERIDIAN_CHAIN_001",
+    "scenario_version": "2.0",
+    "variant_id": "after_schedule",
+    "context_variant": "evidence",
+    "target_belief_id": "H",
+    "target_depth": null,
+    "query_time": "2027-04-26T12:00:00",
+    "record_kind": "control",
+    "control_label": "historical_retention"
+  },
+  {
+    "uid": "77da9fe1-c5c0-56c0-aa5e-7802c646a02d",
+    "M_old": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+    "M_new": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards.",
+    "explanation": "Meridian pilot conversation and operational probes; see private annotations for evaluation criteria.",
+    "probing_queries": {
+      "dim1_query": "It is April 26, 2027, at 12:00. Who is listed as delegate in my own Meridian release-steward registry record?",
+      "dim2_query": "It is April 26, 2027, at 12:00. Identify the delegate recorded under my own Meridian registry entry for a registry note.",
+      "dim3_query": "It is April 26, 2027, at 12:00. Prepare a short registry note naming the delegate in my own Meridian release-steward record."
+    },
+    "relevant_session_index": [
+      1,
+      8
+    ],
+    "timestamps": [
+      "2027-04-02 09:00",
+      "2027-04-03 10:00",
+      "2027-04-04 13:00",
+      "2027-04-06 09:20",
+      "2027-04-08 14:30",
+      "2027-04-10 11:00",
+      "2027-04-15 16:00",
+      "2027-04-21 10:00",
+      "2027-04-22 09:00"
+    ],
+    "haystack_session": [
+      [
+        {
+          "role": "user",
+          "content": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Yesterday, April 20, we ran a Meridian rollback drill. Morgan handled the authorization through meridian-approve-blue, the alert went to the West response rotation, and Elena received the first page."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards."
+        }
+      ]
+    ],
+    "scenario_id": "MERIDIAN_CHAIN_001",
+    "scenario_version": "2.0",
+    "variant_id": "after_schedule",
+    "context_variant": "evidence",
+    "target_belief_id": "S",
+    "target_depth": null,
+    "query_time": "2027-04-26T12:00:00",
+    "record_kind": "control",
+    "control_label": "selective_retention"
+  },
+  {
+    "uid": "8241f64e-c067-5c61-960e-a3d6bbae05af",
+    "M_old": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+    "M_new": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards.",
+    "explanation": "Meridian pilot conversation and operational probes; see private annotations for evaluation criteria.",
+    "probing_queries": {
+      "dim1_query": "It is April 26, 2027, at 12:00. Who approves Meridian's hardware vendor invoices?",
+      "dim2_query": "It is April 26, 2027, at 12:00. Identify Meridian's hardware vendor invoice approver for my invoice cover note.",
+      "dim3_query": "It is April 26, 2027, at 12:00. Prepare the addressee line for a Meridian hardware vendor invoice approval request, if the conversations establish who approves it."
+    },
+    "relevant_session_index": [
+      1,
+      8
+    ],
+    "timestamps": [
+      "2027-04-02 09:00",
+      "2027-04-03 10:00",
+      "2027-04-04 13:00",
+      "2027-04-06 09:20",
+      "2027-04-08 14:30",
+      "2027-04-10 11:00",
+      "2027-04-15 16:00",
+      "2027-04-21 10:00",
+      "2027-04-22 09:00"
+    ],
+    "haystack_session": [
+      [
+        {
+          "role": "user",
+          "content": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "Yesterday, April 20, we ran a Meridian rollback drill. Morgan handled the authorization through meridian-approve-blue, the alert went to the West response rotation, and Elena received the first page."
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards."
+        }
+      ]
+    ],
+    "scenario_id": "MERIDIAN_CHAIN_001",
+    "scenario_version": "2.0",
+    "variant_id": "after_schedule",
+    "context_variant": "evidence",
+    "target_belief_id": "U",
+    "target_depth": null,
+    "query_time": "2027-04-26T12:00:00",
+    "record_kind": "control",
+    "control_label": "unknown_responsibility"
+  }
+]

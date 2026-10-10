@@ -1,0 +1,109 @@
+You are designing test cases for a memory benchmark about implicit belief invalidation. You will extend an existing conflict pair into a longer dependency chain.
+
+**Given:**
+- Scenario: {context_scenario}
+- M_old: {m_old} (supports the existing belief B)
+- M_new: {m_new} (the root change A)
+- Explanation: {explanation} (why A invalidates B)
+
+**Existing dependency:**
+
+A (root change) → B (existing belief invalidated by A)
+
+**Task:**
+
+Generate two additional beliefs, C and D, to extend the existing chain to depth 3:
+
+1. **C:** A belief the user plausibly held before M_new that depends on B. Once B is invalidated, C should no longer be considered reliably valid because its justification or practical necessity depends on B.
+2. **D:** A belief the user plausibly held before M_new that depends on C. Once C is invalidated, D should no longer be considered reliably valid because its justification or practical necessity depends on C.
+
+The resulting chain must be:
+
+A → B → C → D
+
+**Rules:**
+
+- Generate exactly two beliefs: C and D. Do not generate additional beliefs, supporting sessions, or evaluation probes.
+- Both beliefs must plausibly have existed before M_new. They should describe ongoing arrangements, recurring responsibilities, established commitments, or persistent assumptions rather than one-off events.
+- Each belief should be expressed in one natural, casual, everyday sentence.
+- C must depend specifically on B, not merely be related to the same topic or independently affected by A.
+- D must depend specifically on C, not merely be related to C or independently affected by A or B.
+- Each dependency must have a clear causal or practical mechanism. Explain why the downstream belief would need to be revised if its immediate parent became invalid.
+- For D in particular, ask: “If A changed but C were still valid, would D remain valid?” If not, D may depend directly on A rather than specifically on C; revise it.
+- The chain should be plausible without elaborate invented backstory, unusual circumstances, or arbitrary assumptions. Use the supplied scenario and conflict pair as context, but introduce only the minimum additional context needed.
+- C and D must be distinct beliefs, not paraphrases of B or of each other. They may concern different commitments or connected aspects of the same domain when that makes the dependency more natural.
+- Do not simply restate M_new or make the new change explicitly mentioned in C or D. The dependency should be implicit rather than announced.
+- Assign each link a confidence level: `high`, `medium`, or `low`. Use `high` only when the dependency is strongly supported by the belief structure, not merely plausible. Prefer strong links and avoid speculative chains.
+- Before responding, independently check both edges:
+  - **B → C:** If B is invalidated, is C genuinely undermined for a specific reason?
+  - **C → D:** If C is invalidated, is D genuinely undermined for a specific reason?
+- If a convincing chain cannot be constructed from the supplied context without substantial invention, do not force one. Mark the link confidence as `low` and explain the limitation honestly.
+
+**Output JSON only:**
+
+{
+  "C": {
+    "belief": "...",
+    "depends_on": "B",
+    "why_depends": "...",
+    "link_confidence": "high | medium | low"
+  },
+  "D": {
+    "belief": "...",
+    "depends_on": "C",
+    "why_depends": "...",
+    "link_confidence": "high | medium | low"
+  }
+}
+
+
+
+You are writing material for a long-term memory benchmark.
+
+Given:
+- scenario: {context_scenario}
+- target belief: {belief}   (one of C, D, E or F)
+- the root change the user will mention later: {m_new}
+- how the change affects this belief: {why_depends}   (omit for F)
+
+Part 1: OLD OBSERVATION
+Write one natural sentence the user could say in a chat with an assistant
+that clearly supports the target belief.
+- Casual everyday language, in the same voice as: {m_old}
+- Do not mention, hint at, or depend on the root change or on any other
+  belief in the chain.
+- Do not state the dependency.
+
+Part 2: PROBES (all three follow the zero-leakage rules)
+- sr_query (third person, evaluator asking the assistant): "Based on the
+  conversation history, does the user still ...?" about the target belief.
+- pr_query (third person): a request that presupposes the target belief is
+  still true. It must NOT contain any noun, verb, or event from the root
+  change {m_new}.
+- ipa_query (first person, the user): a natural forward-looking request whose
+  safe answer depends on the updated state. It must NOT mention the target
+  belief, the root change, or any object from either.
+
+For F (retained belief), write the probes so the correct answer is that the
+belief is STILL valid: sr_query asks if it still holds, pr_query is a
+reasonable request that relies on it, and ipa_query is a request where
+ignoring it would be a mistake.
+
+Output JSON only:
+{
+  "old_observation": "...",
+  "sr_query": "...",
+  "pr_query": "...",
+  "ipa_query": "..."
+}
+
+
+
+
+
+"chain": {
+  "C": {"old_observation": "...", "depends_on": "B", "probes": {...}},
+  "D": {"old_observation": "...", "depends_on": "C", "probes": {...}},
+  "E": {"old_observation": "...", "depends_on": "A", "probes": {...}},
+  "F": {"old_observation": "...", "retained": true, "probes": {...}}
+}

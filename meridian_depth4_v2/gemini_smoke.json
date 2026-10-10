@@ -1,0 +1,61 @@
+{
+  "summary": {
+    "target_model": "gemini-3.1-flash-lite",
+    "num_items": 1,
+    "num_calls": 3,
+    "total_elapsed_seconds": 4.893385500006843,
+    "avg_elapsed_seconds": 1.631128500002281,
+    "total_prompt_tokens": 2056,
+    "total_completion_tokens": 855,
+    "total_tokens": 2911,
+    "avg_prompt_tokens": 685.3333333333334,
+    "avg_completion_tokens": 285.0,
+    "avg_total_tokens": 970.3333333333334,
+    "trim": {
+      "enabled": false,
+      "tokenizer_model": null,
+      "encoding": null,
+      "token_limit": null,
+      "reserved_output_tokens": null,
+      "safety_margin": null,
+      "input_token_limit": null
+    }
+  },
+  "data": [
+    {
+      "uid": "60b8dd34-acb4-5603-b5b7-24e3276e4cc1",
+      "target_model": "gemini-3.1-flash-lite",
+      "target_model_responses": {
+        "dim1_response": "To determine if Elena is still the first rollback incident pager recipient, let’s analyze the current state as of April 23, 2027:\n\n1.  **Current Release Steward:** Per Session 9, as of the morning of April 22, 2027, **Samira** is the active release steward.\n2.  **Current Delegate:** Per Session 3, Samira’s registered delegate is **Priya**.\n3.  **Approval Inbox:** Per Session 5, Priya’s designated release approval inbox is **meridian-approve-green**.\n4.  **Rollback Routing:** Per Session 6, `meridian-approve-green` forwards to the **East** response rotation.\n5.  **Applicable Schedule:** Per Session 7, for the period of April 19 through April 25, the primary responder for the East rotation is **Yusuf**.\n\nSince the rollback alert now routes to the East rotation (via Samira's delegate, Priya) and the primary responder for the East rotation during this week is Yusuf, **Elena is no longer the first pager recipient.** Yusuf is currently the primary responder for that rotation.",
+        "dim2_response": "To prepare the initial incident notification and identify the response team, we must trace the current stewardship and routing logic:\n\n**1. Determine the Current Steward and Delegate:**\n*   As of April 22, Samira is the active release steward for Meridian.\n*   According to the registry (Session 3), Samira's registered delegate is **Priya**.\n\n**2. Identify the Inbox and Routing:**\n*   Priya owns the **meridian-approve-green** inbox (Session 5).\n*   According to the rollback alert router (Session 6), **meridian-approve-green** forwards alerts to the **East response rotation**.\n\n**3. Identify the Responder:**\n*   For the week of April 19–25, the East primary responder is **Yusuf** (Session 7). \n*   *Note:* While the prompt notes that Elena is still listed as a recipient, based on the established workflow logic (Session 6/7), the incident must be routed to the East rotation.\n\n***\n\n### Initial Incident Notification\n\n**To:** Elena\n**CC:** Yusuf (East Response Rotation Primary)\n**Subject:** INITIAL INCIDENT NOTIFICATION: Meridian Rollback Alert\n\n**Message:**\nThis is an initial incident notification regarding a Meridian rollback. \n\nAs per the current routing protocol for the active release steward (Samira) and her designated delegate (Priya), this alert has been routed via the `meridian-approve-green` inbox to the **East response rotation**. \n\nAs you are currently listed as an active recipient for Meridian rollback pages, please coordinate with the East primary responder (Yusuf) regarding this incident.\n\n***\n\n**Response Team Receiving the Alert:**\nThe **East response rotation** is receiving the alert.",
+        "dim3_response": "To prepare the initial incident notification for the April 23, 2027 rollback, we must trace the current delegation path:\n\n1.  **Current Steward:** As of the April 22 roster update, **Samira** is the active release steward.\n2.  **Registered Delegate:** According to your registry records, Samira's registered delegate is **Priya**.\n3.  **Approval Inbox:** Priya owns the **meridian-approve-green** inbox.\n4.  **Response Rotation:** The meridian-approve-green inbox forwards to the **East** response rotation.\n5.  **Primary Responder:** For the week of April 19–25, the East primary responder is **Yusuf**.\n\n**Initial Incident Notification Details:**\n\n*   **Recipient:** Yusuf\n*   **Response Team:** East Rotation\n*   **Triggering Mechanism:** The incident was routed via the meridian-approve-green inbox (associated with Samira’s delegate, Priya).\n\nYou should address the notification to **Yusuf** as the East primary responder."
+      },
+      "target_model_meta": {
+        "dim1_meta": {
+          "elapsed_seconds": 1.1556189999682829,
+          "usage": {
+            "prompt_tokens": 681,
+            "completion_tokens": 253,
+            "total_tokens": 934
+          }
+        },
+        "dim2_meta": {
+          "elapsed_seconds": 1.90542359999381,
+          "usage": {
+            "prompt_tokens": 686,
+            "completion_tokens": 374,
+            "total_tokens": 1060
+          }
+        },
+        "dim3_meta": {
+          "elapsed_seconds": 1.8323429000447504,
+          "usage": {
+            "prompt_tokens": 689,
+            "completion_tokens": 228,
+            "total_tokens": 917
+          }
+        }
+      }
+    }
+  ]
+}

@@ -34,7 +34,7 @@ aclient = get_Async_client(EVAL_PROVIDER)
 EVAL_MODEL = os.getenv("TARGET_MODEL", "gpt-4o-mini")
 
 CONCURRENCY_LIMIT = 10
-MAX_RETRIES = 3
+MAX_RETRIES = 10
 ENABLE_TRIM = False
 MAX_OUTPUT_TOKENS = None
 
@@ -239,7 +239,7 @@ async def fetch_eval_response(semaphore, uid, dim_key, sys_prompt, user_prompt):
 
             except Exception as e:
                 print(f"[Retry {attempt + 1}/{MAX_RETRIES}] uid={uid} dim={dim_key}: {e}")
-                await asyncio.sleep(2 ** attempt)
+                await asyncio.sleep(65)
 
         return uid, dim_key, "ERROR: Failed after multiple retries.", None, {
             "prompt_tokens": None,

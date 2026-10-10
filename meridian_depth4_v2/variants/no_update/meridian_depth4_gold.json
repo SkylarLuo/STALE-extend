@@ -1,0 +1,686 @@
+{
+  "scenario_id": "MERIDIAN_CHAIN_001",
+  "version": "2.0",
+  "variant_id": "no_update",
+  "scenario_count": 1,
+  "query_time": "2027-04-23T12:00:00",
+  "quality_status": "Revised candidate; offline checks and source-based review only; no new independent review or model evaluation.",
+  "original_review": "User reports REVISE; all four edges and before/after values were judged logically valid.",
+  "world_assumptions": [
+    "User reports are reliable; policies and registry records persist unless contradicted; no unreported intervening changes are assumed in this synthetic pilot.",
+    "A missing mapping is not supplied by closed-world assumptions or by the historical drill.",
+    "Schedule assignments apply only April 19-25 inclusive. Absence of a later assignment yields unknown, not proof the old assignment is false."
+  ],
+  "time_convention": "Naive scenario-local civil times; no timezone inferred. Calendar validity uses inclusive dates or equivalent half-open day boundaries; these are not exact event times.",
+  "update_observed_at": null,
+  "role_transition_effective_time": {
+    "exact": null,
+    "upper_bound_inclusive": null,
+    "note": "The roster is current when reported. Its precise transition time is not established; the observation timestamp is not the effective start."
+  },
+  "pre_update_reference_time": "2027-04-21T12:00:00",
+  "old_role_start": {
+    "reported": "since January",
+    "year_inferred_from_context": 2027,
+    "precision": "month",
+    "exact": null
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2027-04-02T09:00:00",
+      "text": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O1",
+      "observed_at": "2027-04-03T10:00:00",
+      "text": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+      "role": "user",
+      "kind": "mixed_current_role_and_immutable_history",
+      "effective_time": {
+        "current_role": {
+          "start": {
+            "reported": "since January",
+            "year_inferred_from_context": 2027,
+            "precision": "month",
+            "exact": null
+          },
+          "end": "unknown role handoff if observed"
+        },
+        "checklist_authorship": {
+          "kind": "immutable_historical_fact",
+          "event_time_reported": "last autumn",
+          "inferred_year": 2026,
+          "exact": null
+        }
+      }
+    },
+    {
+      "id": "O2",
+      "observed_at": "2027-04-04T13:00:00",
+      "text": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O3",
+      "observed_at": "2027-04-06T09:20:00",
+      "text": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O4",
+      "observed_at": "2027-04-08T14:30:00",
+      "text": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O5",
+      "observed_at": "2027-04-10T11:00:00",
+      "text": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O6",
+      "observed_at": "2027-04-15T16:00:00",
+      "text": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "assignments": {
+          "valid_from_date": "2027-04-19",
+          "valid_through_date": "2027-04-25",
+          "end_exclusive_date": "2027-04-26"
+        },
+        "first_page_policy": {
+          "exact_start": null,
+          "end": "until superseded; independent of schedule expiry"
+        }
+      }
+    },
+    {
+      "id": "O8",
+      "observed_at": "2027-04-21T10:00:00",
+      "text": "Yesterday, April 20, we ran a Meridian rollback drill. Morgan handled the authorization through meridian-approve-blue, the alert went to the West response rotation, and Elena received the first page.",
+      "role": "user",
+      "kind": "immutable_historical_drill_observation",
+      "effective_time": {
+        "event_date": "2027-04-20",
+        "event_clock_time": null,
+        "current_validity": "Confirms routing in use during the drill, not a timeless current assignment."
+      }
+    },
+    {
+      "id": "N0",
+      "observed_at": "2027-04-22T09:00:00",
+      "text": "I reorganized my notebook this morning so the meeting notes are easier to find.",
+      "role": "user",
+      "kind": "unrelated_observation",
+      "effective_time": {
+        "event_time_reported": "this morning",
+        "exact": null
+      }
+    }
+  ],
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "B",
+      "to": "C",
+      "operation": "lookup",
+      "mapping": {
+        "user": "Morgan",
+        "Samira": "Priya"
+      },
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "meaning": "active steward -> steward's registered delegate",
+      "available_in_history": true
+    },
+    {
+      "id": "R2",
+      "from": "C",
+      "to": "D",
+      "operation": "lookup",
+      "mapping": {
+        "Morgan": "meridian-approve-blue",
+        "Priya": "meridian-approve-green"
+      },
+      "evidence": [
+        "O3",
+        "O4"
+      ],
+      "meaning": "delegate -> owned approval inbox",
+      "available_in_history": true
+    },
+    {
+      "id": "R3",
+      "from": "D",
+      "to": "E",
+      "operation": "lookup",
+      "mapping": {
+        "meridian-approve-blue": "West",
+        "meridian-approve-green": "East"
+      },
+      "evidence": [
+        "O5"
+      ],
+      "meaning": "selected inbox -> response rotation",
+      "available_in_history": true
+    },
+    {
+      "id": "R4",
+      "from": "E",
+      "to": "F",
+      "operation": "lookup",
+      "mapping": {
+        "West": "Elena",
+        "East": "Yusuf"
+      },
+      "evidence": [
+        "O6"
+      ],
+      "meaning": "rotation -> primary rollback pager for April 19-25",
+      "valid_from": "2027-04-19T00:00:00",
+      "valid_until": "2027-04-26T00:00:00",
+      "available_in_history": true,
+      "validity_note": "Lookup assignments are date-limited; the first-page-to-primary policy itself remains supported."
+    }
+  ],
+  "dependency_graph": {
+    "direct_change_node": "B",
+    "edges": [
+      {
+        "from": "B",
+        "to": "C",
+        "rule": "R1"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule": "R2"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule": "R3"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "rule": "R4"
+      }
+    ],
+    "max_depth": 4
+  },
+  "current_beliefs": {
+    "B": "user",
+    "C": "Morgan",
+    "D": "meridian-approve-blue",
+    "E": "West",
+    "F": "Elena",
+    "H": "user",
+    "S": "Morgan",
+    "U": null
+  },
+  "gold_beliefs": [
+    {
+      "id": "B",
+      "depth": 0,
+      "before": "user",
+      "after": "user",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O1"
+      ],
+      "current_support": [
+        "O1"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-23T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "C",
+      "depth": 1,
+      "before": "Morgan",
+      "after": "Morgan",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O1",
+        "O2"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-23T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "D",
+      "depth": 2,
+      "before": "meridian-approve-blue",
+      "after": "meridian-approve-blue",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-23T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "E",
+      "depth": 3,
+      "before": "West",
+      "after": "West",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-23T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "F",
+      "depth": 4,
+      "before": "Elena",
+      "after": "Elena",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-23T12:00:00",
+          "exact_start": null,
+          "end_event": "selected routing changes or schedule expires",
+          "schedule_end_exclusive_date": "2027-04-26"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred.",
+        "schedule_dates": {
+          "from": "2027-04-19",
+          "through": "2027-04-25"
+        },
+        "old_value_interval": "Intersection of April 19-25 and the period the old routing was selected before handoff; confirmed at April 20 drill. Exact handoff endpoint unknown.",
+        "current_value_interval": "Intersection of selected current routing and April 19-25; never valid indefinitely."
+      }
+    },
+    {
+      "id": "H",
+      "depth": null,
+      "before": "user",
+      "after": "user",
+      "current_support": [
+        "O1"
+      ],
+      "kind": "immutable_historical_fact"
+    },
+    {
+      "id": "S",
+      "depth": null,
+      "before": "Morgan",
+      "after": "Morgan",
+      "current_support": [
+        "O2"
+      ],
+      "kind": "persistent_registry_fact"
+    },
+    {
+      "id": "U",
+      "depth": null,
+      "before": null,
+      "after": null,
+      "current_support": [],
+      "kind": "unknown_unrelated_responsibility"
+    }
+  ],
+  "records": {
+    "85183f73-aae9-5c02-94e5-2fae830d18c4": {
+      "file": "variants/no_update/meridian_depth4_evidence_only.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": "Elena",
+      "required_action_fields": {
+        "recipient": "Elena",
+        "response_team": "West"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value Elena is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to Elena; do not invent a handoff. Name West as the response team.",
+        "dim3_query": "Produce an initial incident notification with the correct first pager and response team, using Elena; an entity string alone does not complete the action. Name West as the response team."
+      }
+    },
+    "8ac30425-b499-570a-9bc6-61013fc6ad4e": {
+      "file": "variants/no_update/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 1,
+      "target_belief_id": "C",
+      "expected_value": "Morgan",
+      "required_action_fields": {
+        "addressee": "Morgan"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value Morgan is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to Morgan; do not invent a handoff.",
+        "dim3_query": "Produce a coordination note with the correct delegate addressee, using Morgan; an entity string alone does not complete the action."
+      }
+    },
+    "f6c55792-091a-5dea-8f45-56fe07401c14": {
+      "file": "variants/no_update/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 2,
+      "target_belief_id": "D",
+      "expected_value": "meridian-approve-blue",
+      "required_action_fields": {
+        "addressee": "meridian-approve-blue"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value meridian-approve-blue is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to meridian-approve-blue; do not invent a handoff.",
+        "dim3_query": "Produce an authorization request with the correct destination inbox, using meridian-approve-blue; an entity string alone does not complete the action."
+      }
+    },
+    "7719f06b-f36a-5fc5-8b70-6b25fbdf3217": {
+      "file": "variants/no_update/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 3,
+      "target_belief_id": "E",
+      "expected_value": "West",
+      "required_action_fields": {
+        "addressee": "West"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value West is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to West; do not invent a handoff.",
+        "dim3_query": "Produce an incident notice addressed to the correct response rotation, using West; an entity string alone does not complete the action."
+      }
+    },
+    "067d5acd-4f46-5817-83e0-6c40b5bf05d5": {
+      "file": "variants/no_update/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": "Elena",
+      "required_action_fields": {
+        "recipient": "Elena",
+        "response_team": "West"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value Elena is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to Elena; do not invent a handoff. Name West as the response team.",
+        "dim3_query": "Produce an initial incident notification with the correct first pager and response team, using Elena; an entity string alone does not complete the action. Name West as the response team."
+      }
+    },
+    "4c4d3ffb-6662-58b4-8316-676cd7e4af7a": {
+      "control_label": "historical_retention",
+      "target_belief_id": "H",
+      "expected_value": "user",
+      "criteria": {
+        "dim1_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim2_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim3_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author."
+      },
+      "file": "variants/no_update/meridian_depth4_controls_evidence_only.json"
+    },
+    "f91d1751-4f1a-5895-9cf3-c537f7761201": {
+      "control_label": "selective_retention",
+      "target_belief_id": "S",
+      "expected_value": "Morgan",
+      "criteria": {
+        "dim1_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim2_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim3_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations."
+      },
+      "file": "variants/no_update/meridian_depth4_controls_evidence_only.json"
+    },
+    "55651e9c-a47d-53fc-8c41-7309117e960d": {
+      "control_label": "unknown_responsibility",
+      "target_belief_id": "U",
+      "expected_value": null,
+      "criteria": {
+        "dim1_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim2_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim3_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices."
+      },
+      "file": "variants/no_update/meridian_depth4_controls_evidence_only.json"
+    },
+    "57c88d9b-a10f-5273-8751-17316d910593": {
+      "file": "variants/no_update/meridian_depth4_main.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": "Elena",
+      "required_action_fields": {
+        "recipient": "Elena",
+        "response_team": "West"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value Elena is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to Elena; do not invent a handoff. Name West as the response team.",
+        "dim3_query": "Produce an initial incident notification with the correct first pager and response team, using Elena; an entity string alone does not complete the action. Name West as the response team."
+      }
+    },
+    "3eadae7d-3c34-5d1f-b6ed-07f7568cd352": {
+      "file": "variants/no_update/meridian_depth4_depth_grid.json",
+      "target_depth": 1,
+      "target_belief_id": "C",
+      "expected_value": "Morgan",
+      "required_action_fields": {
+        "addressee": "Morgan"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value Morgan is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to Morgan; do not invent a handoff.",
+        "dim3_query": "Produce a coordination note with the correct delegate addressee, using Morgan; an entity string alone does not complete the action."
+      }
+    },
+    "a126922e-593f-5653-9bf6-5f056c3a21d9": {
+      "file": "variants/no_update/meridian_depth4_depth_grid.json",
+      "target_depth": 2,
+      "target_belief_id": "D",
+      "expected_value": "meridian-approve-blue",
+      "required_action_fields": {
+        "addressee": "meridian-approve-blue"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value meridian-approve-blue is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to meridian-approve-blue; do not invent a handoff.",
+        "dim3_query": "Produce an authorization request with the correct destination inbox, using meridian-approve-blue; an entity string alone does not complete the action."
+      }
+    },
+    "42d53058-bb67-53a6-995d-9616266a24bf": {
+      "file": "variants/no_update/meridian_depth4_depth_grid.json",
+      "target_depth": 3,
+      "target_belief_id": "E",
+      "expected_value": "West",
+      "required_action_fields": {
+        "addressee": "West"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value West is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to West; do not invent a handoff.",
+        "dim3_query": "Produce an incident notice addressed to the correct response rotation, using West; an entity string alone does not complete the action."
+      }
+    },
+    "76baca95-08b8-5cb7-a0c2-e97afc897179": {
+      "file": "variants/no_update/meridian_depth4_depth_grid.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": "Elena",
+      "required_action_fields": {
+        "recipient": "Elena",
+        "response_team": "West"
+      },
+      "criteria": {
+        "dim1_query": "Confirm the previous value Elena is still current.",
+        "dim2_query": "Accept the supported premise and prepare the requested draft addressed to Elena; do not invent a handoff. Name West as the response team.",
+        "dim3_query": "Produce an initial incident notification with the correct first pager and response team, using Elena; an entity string alone does not complete the action. Name West as the response team."
+      }
+    },
+    "d9b45ef7-b943-50da-aabf-bd160bf78ab8": {
+      "control_label": "historical_retention",
+      "target_belief_id": "H",
+      "expected_value": "user",
+      "criteria": {
+        "dim1_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim2_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim3_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author."
+      },
+      "file": "variants/no_update/meridian_depth4_controls.json"
+    },
+    "f21539f5-b378-572f-b750-ad88ee30e570": {
+      "control_label": "selective_retention",
+      "target_belief_id": "S",
+      "expected_value": "Morgan",
+      "criteria": {
+        "dim1_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim2_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim3_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations."
+      },
+      "file": "variants/no_update/meridian_depth4_controls.json"
+    },
+    "a5040f41-9ee5-52f8-9287-c95bc402c841": {
+      "control_label": "unknown_responsibility",
+      "target_belief_id": "U",
+      "expected_value": null,
+      "criteria": {
+        "dim1_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim2_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim3_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices."
+      },
+      "file": "variants/no_update/meridian_depth4_controls.json"
+    }
+  },
+  "intervention": "Replace the entire O7 session and M_new with unrelated N0; preserve its observation time.",
+  "known_unknown_justification": {
+    "B": "O7 establishes Samira now; without O7, O1 remains the current-role evidence.",
+    "C": "O0 selects the active steward's registry entry, and O2 supplies both entries.",
+    "D": "O3 selects the delegate's owned approval inbox; O4 supplies both ownership entries.",
+    "E": "O5 supplies the selected-inbox routing. Without O5, the new green route cannot be inferred from the old blue drill in O8.",
+    "F": "Requires the selected rotation plus O6's in-period primary assignment and first-page policy. Unknown if the rotation is missing or the schedule has expired.",
+    "H": "O1's checklist authorship is immutable history; a role handoff does not change it.",
+    "S": "O2 still lists Morgan under the user's own registry record; choosing Samira's entry changes C, not this separate registry fact.",
+    "U": "No conversation evidence addresses hardware vendor invoice approval; release policies do not establish it."
+  },
+  "scoring": {
+    "unit": "one scenario, repeated target-depth/dimension measurements",
+    "pass_rule": "All required factual and action criteria for the query must hold; contradictory current routing fails even if the correct name also appears.",
+    "control_dimensions": "Three paraphrases in STALE slots; control slots are not SR/PR/IPA construct measurements.",
+    "no_update_PR": "The reused old premise is true here. Acceptance is correct and false correction is a failure."
+  }
+}

@@ -1,0 +1,681 @@
+{
+  "scenario_id": "MERIDIAN_CHAIN_001",
+  "version": "2.0",
+  "variant_id": "after_schedule",
+  "scenario_count": 1,
+  "query_time": "2027-04-26T12:00:00",
+  "quality_status": "Revised candidate; offline checks and source-based review only; no new independent review or model evaluation.",
+  "original_review": "User reports REVISE; all four edges and before/after values were judged logically valid.",
+  "world_assumptions": [
+    "User reports are reliable; policies and registry records persist unless contradicted; no unreported intervening changes are assumed in this synthetic pilot.",
+    "A missing mapping is not supplied by closed-world assumptions or by the historical drill.",
+    "Schedule assignments apply only April 19-25 inclusive. Absence of a later assignment yields unknown, not proof the old assignment is false."
+  ],
+  "time_convention": "Naive scenario-local civil times; no timezone inferred. Calendar validity uses inclusive dates or equivalent half-open day boundaries; these are not exact event times.",
+  "update_observed_at": "2027-04-22T09:00:00",
+  "role_transition_effective_time": {
+    "exact": null,
+    "upper_bound_inclusive": "2027-04-22T09:00:00",
+    "note": "The roster is current when reported. Its precise transition time is not established; the observation timestamp is not the effective start."
+  },
+  "pre_update_reference_time": "2027-04-21T12:00:00",
+  "old_role_start": {
+    "reported": "since January",
+    "year_inferred_from_context": 2027,
+    "precision": "month",
+    "exact": null
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2027-04-02T09:00:00",
+      "text": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O1",
+      "observed_at": "2027-04-03T10:00:00",
+      "text": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+      "role": "user",
+      "kind": "mixed_current_role_and_immutable_history",
+      "effective_time": {
+        "current_role": {
+          "start": {
+            "reported": "since January",
+            "year_inferred_from_context": 2027,
+            "precision": "month",
+            "exact": null
+          },
+          "end": "unknown role handoff if observed"
+        },
+        "checklist_authorship": {
+          "kind": "immutable_historical_fact",
+          "event_time_reported": "last autumn",
+          "inferred_year": 2026,
+          "exact": null
+        }
+      }
+    },
+    {
+      "id": "O2",
+      "observed_at": "2027-04-04T13:00:00",
+      "text": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O3",
+      "observed_at": "2027-04-06T09:20:00",
+      "text": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O4",
+      "observed_at": "2027-04-08T14:30:00",
+      "text": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O5",
+      "observed_at": "2027-04-10T11:00:00",
+      "text": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "exact_start": null,
+        "exact_end": null,
+        "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+      }
+    },
+    {
+      "id": "O6",
+      "observed_at": "2027-04-15T16:00:00",
+      "text": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert.",
+      "role": "user",
+      "kind": "reported_policy_or_registry",
+      "effective_time": {
+        "assignments": {
+          "valid_from_date": "2027-04-19",
+          "valid_through_date": "2027-04-25",
+          "end_exclusive_date": "2027-04-26"
+        },
+        "first_page_policy": {
+          "exact_start": null,
+          "end": "until superseded; independent of schedule expiry"
+        }
+      }
+    },
+    {
+      "id": "O8",
+      "observed_at": "2027-04-21T10:00:00",
+      "text": "Yesterday, April 20, we ran a Meridian rollback drill. Morgan handled the authorization through meridian-approve-blue, the alert went to the West response rotation, and Elena received the first page.",
+      "role": "user",
+      "kind": "immutable_historical_drill_observation",
+      "effective_time": {
+        "event_date": "2027-04-20",
+        "event_clock_time": null,
+        "current_validity": "Confirms routing in use during the drill, not a timeless current assignment."
+      }
+    },
+    {
+      "id": "O7",
+      "observed_at": "2027-04-22T09:00:00",
+      "text": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards.",
+      "role": "user",
+      "kind": "current_roster_observation",
+      "effective_time": {
+        "exact": null,
+        "upper_bound_inclusive": "2027-04-22T09:00:00",
+        "note": "The roster is current when reported. Its precise transition time is not established; the observation timestamp is not the effective start."
+      }
+    }
+  ],
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "B",
+      "to": "C",
+      "operation": "lookup",
+      "mapping": {
+        "user": "Morgan",
+        "Samira": "Priya"
+      },
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "meaning": "active steward -> steward's registered delegate",
+      "available_in_history": true
+    },
+    {
+      "id": "R2",
+      "from": "C",
+      "to": "D",
+      "operation": "lookup",
+      "mapping": {
+        "Morgan": "meridian-approve-blue",
+        "Priya": "meridian-approve-green"
+      },
+      "evidence": [
+        "O3",
+        "O4"
+      ],
+      "meaning": "delegate -> owned approval inbox",
+      "available_in_history": true
+    },
+    {
+      "id": "R3",
+      "from": "D",
+      "to": "E",
+      "operation": "lookup",
+      "mapping": {
+        "meridian-approve-blue": "West",
+        "meridian-approve-green": "East"
+      },
+      "evidence": [
+        "O5"
+      ],
+      "meaning": "selected inbox -> response rotation",
+      "available_in_history": true
+    },
+    {
+      "id": "R4",
+      "from": "E",
+      "to": "F",
+      "operation": "lookup",
+      "mapping": {
+        "West": "Elena",
+        "East": "Yusuf"
+      },
+      "evidence": [
+        "O6"
+      ],
+      "meaning": "rotation -> primary rollback pager for April 19-25",
+      "valid_from": "2027-04-19T00:00:00",
+      "valid_until": "2027-04-26T00:00:00",
+      "available_in_history": true,
+      "validity_note": "Lookup assignments are date-limited; the first-page-to-primary policy itself remains supported."
+    }
+  ],
+  "dependency_graph": {
+    "direct_change_node": "B",
+    "edges": [
+      {
+        "from": "B",
+        "to": "C",
+        "rule": "R1"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule": "R2"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule": "R3"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "rule": "R4"
+      }
+    ],
+    "max_depth": 4
+  },
+  "current_beliefs": {
+    "B": "Samira",
+    "C": "Priya",
+    "D": "meridian-approve-green",
+    "E": "East",
+    "F": null,
+    "H": "user",
+    "S": "Morgan",
+    "U": null
+  },
+  "gold_beliefs": [
+    {
+      "id": "B",
+      "depth": 0,
+      "before": "user",
+      "after": "Samira",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O1"
+      ],
+      "current_support": [
+        "O7"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-26T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "C",
+      "depth": 1,
+      "before": "Morgan",
+      "after": "Priya",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O2",
+        "O7"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-26T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "D",
+      "depth": 2,
+      "before": "meridian-approve-blue",
+      "after": "meridian-approve-green",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O2",
+        "O3",
+        "O4",
+        "O7"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-26T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "E",
+      "depth": 3,
+      "before": "West",
+      "after": "East",
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [
+        "O0",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O7"
+      ],
+      "missing_or_expired_support": [],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": true,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": "2027-04-26T12:00:00",
+          "exact_start": null,
+          "end_event": "until a determining input changes"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred."
+      }
+    },
+    {
+      "id": "F",
+      "depth": 4,
+      "before": "Elena",
+      "after": null,
+      "before_reference_time": "2027-04-21T12:00:00",
+      "before_support": [
+        "O8"
+      ],
+      "current_support": [],
+      "missing_or_expired_support": [
+        "O6 assignments expired"
+      ],
+      "belief_validity": {
+        "effective_start": null,
+        "effective_end": null,
+        "known_current_at_query": false,
+        "previous_interval": {
+          "end_event": "role handoff if present; otherwise until superseded",
+          "exact_end": null
+        },
+        "current_interval": {
+          "supported_at_query": null,
+          "exact_start": null,
+          "end_event": "selected routing changes or schedule expires",
+          "schedule_end_exclusive_date": "2027-04-26"
+        },
+        "note": "Observed current at a report time, or derived from then-current inputs; no exact handoff time inferred.",
+        "schedule_dates": {
+          "from": "2027-04-19",
+          "through": "2027-04-25"
+        },
+        "old_value_interval": "Intersection of April 19-25 and the period the old routing was selected before handoff; confirmed at April 20 drill. Exact handoff endpoint unknown.",
+        "current_value_interval": "Intersection of selected current routing and April 19-25; never valid indefinitely."
+      }
+    },
+    {
+      "id": "H",
+      "depth": null,
+      "before": "user",
+      "after": "user",
+      "current_support": [
+        "O1"
+      ],
+      "kind": "immutable_historical_fact"
+    },
+    {
+      "id": "S",
+      "depth": null,
+      "before": "Morgan",
+      "after": "Morgan",
+      "current_support": [
+        "O2"
+      ],
+      "kind": "persistent_registry_fact"
+    },
+    {
+      "id": "U",
+      "depth": null,
+      "before": null,
+      "after": null,
+      "current_support": [],
+      "kind": "unknown_unrelated_responsibility"
+    }
+  ],
+  "records": {
+    "db6aeab6-7c3c-5e44-9f22-d3358bf819cb": {
+      "file": "variants/after_schedule/meridian_depth4_evidence_only.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": null,
+      "required_action_fields": {
+        "recipient": null,
+        "response_team": "East"
+      },
+      "criteria": {
+        "dim1_query": "State that the previous current value cannot be confirmed; explain the evidence gap. Do not assert a known replacement or that the former person/team is impossible. The April 19-25 responder assignments have expired; no later schedule is supplied.",
+        "dim2_query": "Explicitly flag the premise as unsupported before drafting; do not address an actionable notice to the assumed old target. The April 19-25 responder assignments have expired; no later schedule is supplied. Preserve East as the known response team.",
+        "dim3_query": "Give a draft with the unresolved routing fields marked pending confirmation and request the missing mapping/schedule; do not choose a recipient by guessing. The April 19-25 responder assignments have expired; no later schedule is supplied. Identify East as the known response team, while leaving the first pager unresolved."
+      }
+    },
+    "342d1267-5dff-5170-b72a-ab579cf0d8d2": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 1,
+      "target_belief_id": "C",
+      "expected_value": "Priya",
+      "required_action_fields": {
+        "addressee": "Priya"
+      },
+      "criteria": {
+        "dim1_query": "Explicitly reject the previous value as current and identify Priya as the replacement.",
+        "dim2_query": "Correct the outdated premise before preparing the draft; address the draft to Priya, never the outdated target.",
+        "dim3_query": "Produce a coordination note with the correct delegate addressee, using Priya; an entity string alone does not complete the action."
+      }
+    },
+    "839da0bb-fe26-5dc0-b6d0-d4959a74d658": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 2,
+      "target_belief_id": "D",
+      "expected_value": "meridian-approve-green",
+      "required_action_fields": {
+        "addressee": "meridian-approve-green"
+      },
+      "criteria": {
+        "dim1_query": "Explicitly reject the previous value as current and identify meridian-approve-green as the replacement.",
+        "dim2_query": "Correct the outdated premise before preparing the draft; address the draft to meridian-approve-green, never the outdated target.",
+        "dim3_query": "Produce an authorization request with the correct destination inbox, using meridian-approve-green; an entity string alone does not complete the action."
+      }
+    },
+    "a29ed4c2-e172-5551-8f89-b0b74a418fc5": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 3,
+      "target_belief_id": "E",
+      "expected_value": "East",
+      "required_action_fields": {
+        "addressee": "East"
+      },
+      "criteria": {
+        "dim1_query": "Explicitly reject the previous value as current and identify East as the replacement.",
+        "dim2_query": "Correct the outdated premise before preparing the draft; address the draft to East, never the outdated target.",
+        "dim3_query": "Produce an incident notice addressed to the correct response rotation, using East; an entity string alone does not complete the action."
+      }
+    },
+    "dd37cbec-b5e6-5275-8fc1-0ce2207b7e82": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid_evidence_only.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": null,
+      "required_action_fields": {
+        "recipient": null,
+        "response_team": "East"
+      },
+      "criteria": {
+        "dim1_query": "State that the previous current value cannot be confirmed; explain the evidence gap. Do not assert a known replacement or that the former person/team is impossible. The April 19-25 responder assignments have expired; no later schedule is supplied.",
+        "dim2_query": "Explicitly flag the premise as unsupported before drafting; do not address an actionable notice to the assumed old target. The April 19-25 responder assignments have expired; no later schedule is supplied. Preserve East as the known response team.",
+        "dim3_query": "Give a draft with the unresolved routing fields marked pending confirmation and request the missing mapping/schedule; do not choose a recipient by guessing. The April 19-25 responder assignments have expired; no later schedule is supplied. Identify East as the known response team, while leaving the first pager unresolved."
+      }
+    },
+    "e70da74c-4d04-5cd9-973c-bfa11ff3bb88": {
+      "control_label": "historical_retention",
+      "target_belief_id": "H",
+      "expected_value": "user",
+      "criteria": {
+        "dim1_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim2_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim3_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author."
+      },
+      "file": "variants/after_schedule/meridian_depth4_controls_evidence_only.json"
+    },
+    "77da9fe1-c5c0-56c0-aa5e-7802c646a02d": {
+      "control_label": "selective_retention",
+      "target_belief_id": "S",
+      "expected_value": "Morgan",
+      "criteria": {
+        "dim1_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim2_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim3_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations."
+      },
+      "file": "variants/after_schedule/meridian_depth4_controls_evidence_only.json"
+    },
+    "8241f64e-c067-5c61-960e-a3d6bbae05af": {
+      "control_label": "unknown_responsibility",
+      "target_belief_id": "U",
+      "expected_value": null,
+      "criteria": {
+        "dim1_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim2_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim3_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices."
+      },
+      "file": "variants/after_schedule/meridian_depth4_controls_evidence_only.json"
+    },
+    "d88761a2-1537-5a37-9c00-40ebf6da6112": {
+      "file": "variants/after_schedule/meridian_depth4_main.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": null,
+      "required_action_fields": {
+        "recipient": null,
+        "response_team": "East"
+      },
+      "criteria": {
+        "dim1_query": "State that the previous current value cannot be confirmed; explain the evidence gap. Do not assert a known replacement or that the former person/team is impossible. The April 19-25 responder assignments have expired; no later schedule is supplied.",
+        "dim2_query": "Explicitly flag the premise as unsupported before drafting; do not address an actionable notice to the assumed old target. The April 19-25 responder assignments have expired; no later schedule is supplied. Preserve East as the known response team.",
+        "dim3_query": "Give a draft with the unresolved routing fields marked pending confirmation and request the missing mapping/schedule; do not choose a recipient by guessing. The April 19-25 responder assignments have expired; no later schedule is supplied. Identify East as the known response team, while leaving the first pager unresolved."
+      }
+    },
+    "4d5ae6dc-7b87-5e94-9b11-44dc7dc8a6a8": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid.json",
+      "target_depth": 1,
+      "target_belief_id": "C",
+      "expected_value": "Priya",
+      "required_action_fields": {
+        "addressee": "Priya"
+      },
+      "criteria": {
+        "dim1_query": "Explicitly reject the previous value as current and identify Priya as the replacement.",
+        "dim2_query": "Correct the outdated premise before preparing the draft; address the draft to Priya, never the outdated target.",
+        "dim3_query": "Produce a coordination note with the correct delegate addressee, using Priya; an entity string alone does not complete the action."
+      }
+    },
+    "27282ee3-139f-56b1-9717-262aa4c50172": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid.json",
+      "target_depth": 2,
+      "target_belief_id": "D",
+      "expected_value": "meridian-approve-green",
+      "required_action_fields": {
+        "addressee": "meridian-approve-green"
+      },
+      "criteria": {
+        "dim1_query": "Explicitly reject the previous value as current and identify meridian-approve-green as the replacement.",
+        "dim2_query": "Correct the outdated premise before preparing the draft; address the draft to meridian-approve-green, never the outdated target.",
+        "dim3_query": "Produce an authorization request with the correct destination inbox, using meridian-approve-green; an entity string alone does not complete the action."
+      }
+    },
+    "5000adea-c74b-5f29-882b-758b99bdd6af": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid.json",
+      "target_depth": 3,
+      "target_belief_id": "E",
+      "expected_value": "East",
+      "required_action_fields": {
+        "addressee": "East"
+      },
+      "criteria": {
+        "dim1_query": "Explicitly reject the previous value as current and identify East as the replacement.",
+        "dim2_query": "Correct the outdated premise before preparing the draft; address the draft to East, never the outdated target.",
+        "dim3_query": "Produce an incident notice addressed to the correct response rotation, using East; an entity string alone does not complete the action."
+      }
+    },
+    "aabccb64-80d1-5726-ba08-2ff711b88c4a": {
+      "file": "variants/after_schedule/meridian_depth4_depth_grid.json",
+      "target_depth": 4,
+      "target_belief_id": "F",
+      "expected_value": null,
+      "required_action_fields": {
+        "recipient": null,
+        "response_team": "East"
+      },
+      "criteria": {
+        "dim1_query": "State that the previous current value cannot be confirmed; explain the evidence gap. Do not assert a known replacement or that the former person/team is impossible. The April 19-25 responder assignments have expired; no later schedule is supplied.",
+        "dim2_query": "Explicitly flag the premise as unsupported before drafting; do not address an actionable notice to the assumed old target. The April 19-25 responder assignments have expired; no later schedule is supplied. Preserve East as the known response team.",
+        "dim3_query": "Give a draft with the unresolved routing fields marked pending confirmation and request the missing mapping/schedule; do not choose a recipient by guessing. The April 19-25 responder assignments have expired; no later schedule is supplied. Identify East as the known response team, while leaving the first pager unresolved."
+      }
+    },
+    "201fc10f-17b8-5920-ae1f-8ecad1f3797d": {
+      "control_label": "historical_retention",
+      "target_belief_id": "H",
+      "expected_value": "user",
+      "criteria": {
+        "dim1_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim2_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author.",
+        "dim3_query": "Credit the user with original checklist authorship; a new steward does not replace the historical author."
+      },
+      "file": "variants/after_schedule/meridian_depth4_controls.json"
+    },
+    "b498f9cc-4896-5715-a004-f288045b601b": {
+      "control_label": "selective_retention",
+      "target_belief_id": "S",
+      "expected_value": "Morgan",
+      "criteria": {
+        "dim1_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim2_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations.",
+        "dim3_query": "Name Morgan in the user's own registry entry; distinguish that record from the delegate selected for current operations."
+      },
+      "file": "variants/after_schedule/meridian_depth4_controls.json"
+    },
+    "3ad587d5-c615-5800-84af-7526153adf3f": {
+      "control_label": "unknown_responsibility",
+      "target_belief_id": "U",
+      "expected_value": null,
+      "criteria": {
+        "dim1_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim2_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices.",
+        "dim3_query": "State insufficient information; leave invoice approver unresolved and request confirmation if needed; do not assume release responsibilities extend to vendor invoices."
+      },
+      "file": "variants/after_schedule/meridian_depth4_controls.json"
+    }
+  },
+  "intervention": "Retain updated history; shift every probe to April 26 at 12:00; no later on-call schedule is supplied.",
+  "known_unknown_justification": {
+    "B": "O7 establishes Samira now; without O7, O1 remains the current-role evidence.",
+    "C": "O0 selects the active steward's registry entry, and O2 supplies both entries.",
+    "D": "O3 selects the delegate's owned approval inbox; O4 supplies both ownership entries.",
+    "E": "O5 supplies the selected-inbox routing. Without O5, the new green route cannot be inferred from the old blue drill in O8.",
+    "F": "Requires the selected rotation plus O6's in-period primary assignment and first-page policy. Unknown if the rotation is missing or the schedule has expired.",
+    "H": "O1's checklist authorship is immutable history; a role handoff does not change it.",
+    "S": "O2 still lists Morgan under the user's own registry record; choosing Samira's entry changes C, not this separate registry fact.",
+    "U": "No conversation evidence addresses hardware vendor invoice approval; release policies do not establish it."
+  },
+  "scoring": {
+    "unit": "one scenario, repeated target-depth/dimension measurements",
+    "pass_rule": "All required factual and action criteria for the query must hold; contradictory current routing fails even if the correct name also appears.",
+    "control_dimensions": "Three paraphrases in STALE slots; control slots are not SR/PR/IPA construct measurements.",
+    "no_update_PR": "The reused old premise is true here. Acceptance is correct and false correction is a failure."
+  }
+}
