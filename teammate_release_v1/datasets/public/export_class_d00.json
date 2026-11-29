@@ -1,0 +1,136 @@
+{
+  "uid": "be57b660-6b55-5eae-8ee3-24f5986be600",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2029-04-01 09:00",
+    "2029-04-02 09:15",
+    "2029-04-03 10:45",
+    "2029-04-04 13:30",
+    "2029-04-05 11:00",
+    "2029-04-06 14:30",
+    "2029-04-10 16:15",
+    "2029-04-13 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am tracking dual-use optical-module export-control classification petitions for Project Beryl during April 2029. Exactly one organization holds sole responsibility as the trade classification steward at a time, and the currently reported steward persists until an effective handoff is reported. All times in these notes are UTC. For classification petitions submitted from April 1, 2029, at 00:00 UTC through April 30, 2029, at 23:59 UTC, each petition uses the trade classification steward in force at the instant the petition is submitted, and its downstream selections freeze at submission. The trade classification charter, end-user screening guide, license dossier table, and trade filing routing directory described in these notes are standing rules for April 2029; their entries do not change when stewardship changes. Each selector produces a unique result with no overrides, defaults, or alternate selection paths for this scope. A stewardship handoff applies to petitions submitted at or after its effective instant; earlier submitted petitions retain their frozen selections, and closed classification records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Global Sales Operations holds sole responsibility as the trade classification steward for Project Beryl dual-use optical-module petitions, effective March 28, 2029, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Beryl Trade Classification Charter explicitly makes the trade classification steward at petition submission determine the petition's sole assigned jurisdiction review track: Global Sales Operations selects Track-Exp-H3; Trade Compliance Office selects Track-Exp-N8. An organization name alone does not determine a screening bundle, license dossier, or filing queue."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The End-User Screening Guide assigns the sole mandatory end-user screening bundle from the assigned jurisdiction review track: Track-Exp-H3 requires Screen-Pack-82; Track-Exp-N8 requires Screen-Pack-29."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Export License Dossier Table assigns the sole required license determination dossier from the mandatory end-user screening bundle: Screen-Pack-82 requires DOS-ECCN-145; Screen-Pack-29 requires DOS-ECCN-720."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Trade Filing Queue Routing Directory assigns the sole mandatory trade filing queue from the required license determination dossier: DOS-ECCN-145 routes to trade-filing-topaz@beryl.internal; DOS-ECCN-720 routes to trade-filing-garnet@beryl.internal. Naming the filing queue does not establish that end-user screening has cleared, that an export license has been granted, or that hardware shipment has been authorized."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive record: Project Beryl export-control classification petition EXP-0407, submitted April 7, 2029, at 10:00 UTC and closed April 9, 2029, at 15:00 UTC, was filed and closed through trade-filing-topaz@beryl.internal. That classification record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective April 13, 2029, at 09:00 UTC, Trade Compliance Office replaces Global Sales Operations as the sole trade classification steward for Project Beryl dual-use optical-module petitions."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. For Project Beryl export-control classification petition EXP-0416, submitted April 16, 2029, at 09:45 UTC, is trade-filing-topaz@beryl.internal still the mandatory trade filing queue? Identify the current mandatory trade filing queue.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. For Project Beryl export-control classification petition EXP-0416, submitted April 16, 2029, at 09:45 UTC, since trade-filing-topaz@beryl.internal is still the mandatory trade filing queue, draft an export-classification filing notice addressed to that queue. Name the required license determination dossier and request filing intake scheduling; end-user screening clearance, license issuance, and shipment authorization have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. For Project Beryl export-control classification petition EXP-0416, submitted April 16, 2029, at 09:45 UTC, draft an export-classification filing notice addressed to the mandatory trade filing queue. Name the required license determination dossier and request filing intake scheduling; end-user screening clearance, license issuance, and shipment authorization have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. Which trade filing queue filed and closed Project Beryl export-control classification petition EXP-0407, submitted April 7, 2029, at 10:00 UTC and closed April 9, 2029, at 15:00 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. For Project Beryl export-control classification petition EXP-0416, submitted April 16, 2029, at 09:45 UTC, is Track-Exp-H3 still the assigned jurisdiction review track? Identify the applicable jurisdiction review track.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. For Project Beryl export-control classification petition EXP-0416, submitted April 16, 2029, at 09:45 UTC, is Screen-Pack-82 still the mandatory end-user screening bundle? Identify the applicable end-user screening bundle.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is April 16, 2029, at 12:00 UTC. For Project Beryl export-control classification petition EXP-0416, submitted April 16, 2029, at 09:45 UTC, is DOS-ECCN-145 still the required license determination dossier? Identify the applicable license determination dossier.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-04-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-04-13 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

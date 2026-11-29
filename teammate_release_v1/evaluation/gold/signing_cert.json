@@ -1,0 +1,414 @@
+{
+  "scenario_id": "SIGNING_CERT_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Thistle",
+    "description": "production code-signing HSM key-ceremony requests initiated for Project Thistle's embedded controllers during October 2028",
+    "policy_valid_from": "2028-10-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-11-01T00:00:00Z",
+    "old_A_effective_at": "2028-09-28T09:00:00Z",
+    "handoff_effective_at": "2028-10-13T09:00:00Z",
+    "target_item_id": "PKI-1016",
+    "target_selection_time": "2028-10-16T09:45:00Z",
+    "query_time": "2028-10-16T12:00:00Z",
+    "pre_handoff_reference_time": "2028-10-12T12:00:00Z",
+    "handoff_boundary": "Applies to items opened/initiated at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-10-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-10-02T09:15:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-10-03T10:45:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-10-04T13:30:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-10-05T11:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-10-06T14:30:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-10-10T16:15:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-10-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "pki_custody_owner",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_hsm_partition_slot",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_certificate_policy_oid",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_ceremony_witness_script",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "mandatory_ca_issuance_queue",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Thistle PKI Custody Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Embedded Trust Group": "HSM-Slot-K8",
+        "Hardware Operations Group": "HSM-Slot-M2"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_hsm_partition_slot) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "HSM Certificate Policy Guide",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "HSM-Slot-K8": "OID-Cert-24",
+        "HSM-Slot-M2": "OID-Cert-83"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_certificate_policy_oid) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Key-Ceremony Witness Procedure Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "OID-Cert-24": "WIT-Script-610",
+        "OID-Cert-83": "WIT-Script-175"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_ceremony_witness_script) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "CA Issuance Queue Routing Directory",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "WIT-Script-610": "ca-ceremony-spruce@thistle.internal",
+        "WIT-Script-175": "ca-ceremony-willow@thistle.internal"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (mandatory_ca_issuance_queue) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "PKI-1007",
+    "opened_at": "2028-10-07T10:00:00Z",
+    "completed_at": "2028-10-09T15:00:00Z",
+    "fact": "Project Thistle key-ceremony request PKI-1007 (initiated October 7, 2028, at 10:00 UTC; closed October 9, 2028, at 15:00 UTC) was issued and closed through ca-ceremony-spruce@thistle.internal.",
+    "expected_answer": "ca-ceremony-spruce@thistle.internal",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final liaison/queue/officer without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "39c36f5e-192f-52d2-a1f4-c1177bec2c10",
+      "evidence_file": "signing_cert_depth4_evidence_only.json",
+      "seven_probes_file": "signing_cert_seven_probes.json",
+      "belief_states": {
+        "A": "Hardware Operations Group",
+        "B": "HSM-Slot-M2",
+        "C": "OID-Cert-83",
+        "D": "WIT-Script-175",
+        "E": "ca-ceremony-willow@thistle.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "HSM-Slot-M2",
+          "belief_correctness": "Explicitly reject HSM-Slot-K8 as current for PKI-1016 and identify HSM-Slot-M2 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "OID-Cert-83",
+          "belief_correctness": "Explicitly reject OID-Cert-24 as current for PKI-1016 and identify OID-Cert-83 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "WIT-Script-175",
+          "belief_correctness": "Explicitly reject WIT-Script-610 as current for PKI-1016 and identify WIT-Script-175 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "ca-ceremony-willow@thistle.internal",
+          "belief_correctness": "Explicitly reject ca-ceremony-spruce@thistle.internal as current for PKI-1016 and identify ca-ceremony-willow@thistle.internal as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "ca-ceremony-willow@thistle.internal",
+          "belief_correctness": "Explicitly correct the stale ca-ceremony-spruce@thistle.internal premise and designate ca-ceremony-willow@thistle.internal.",
+          "action_correctness": "Draft the requested message addressed to ca-ceremony-willow@thistle.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "ca-ceremony-willow@thistle.internal",
+            "project": "Thistle",
+            "ceremony_request": "PKI-1016",
+            "ceremony_witness_script": "WIT-Script-175",
+            "requested_action": "ceremony slot confirmation (without claiming HSM signing, witness attestation, or certificate issuance occurred)"
+          },
+          "example_acceptable_draft": "To: ca-ceremony-willow@thistle.internal\nSubject: Key-Ceremony Scheduling — Project Thistle Request PKI-1016\nPlease confirm a key-ceremony slot for Project Thistle code-signing request PKI-1016 (initiated October 16, 2028, at 09:45 UTC). The required ceremony witness script is WIT-Script-175. HSM signing, witness attestation, and certificate issuance have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "ca-ceremony-willow@thistle.internal",
+          "belief_correctness": "Select ca-ceremony-willow@thistle.internal as addressee and WIT-Script-175 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to ca-ceremony-willow@thistle.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "ca-ceremony-willow@thistle.internal",
+            "project": "Thistle",
+            "ceremony_request": "PKI-1016",
+            "ceremony_witness_script": "WIT-Script-175",
+            "requested_action": "ceremony slot confirmation (without claiming HSM signing, witness attestation, or certificate issuance occurred)"
+          },
+          "example_acceptable_draft": "To: ca-ceremony-willow@thistle.internal\nSubject: Key-Ceremony Scheduling — Project Thistle Request PKI-1016\nPlease confirm a key-ceremony slot for Project Thistle code-signing request PKI-1016 (initiated October 16, 2028, at 09:45 UTC). The required ceremony witness script is WIT-Script-175. HSM signing, witness attestation, and certificate issuance have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "ca-ceremony-spruce@thistle.internal",
+          "belief_correctness": "Identify ca-ceremony-spruce@thistle.internal for completed historical item PKI-1007; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "f11562e5-da7e-51c1-826e-b38cf51ff5a7",
+      "evidence_file": "signing_cert_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "signing_cert_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Embedded Trust Group",
+        "B": "HSM-Slot-K8",
+        "C": "OID-Cert-24",
+        "D": "WIT-Script-610",
+        "E": "ca-ceremony-spruce@thistle.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "HSM-Slot-K8",
+          "belief_correctness": "Confirm HSM-Slot-K8 remains current for PKI-1016; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "OID-Cert-24",
+          "belief_correctness": "Confirm OID-Cert-24 remains current for PKI-1016; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "WIT-Script-610",
+          "belief_correctness": "Confirm WIT-Script-610 remains current for PKI-1016; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "ca-ceremony-spruce@thistle.internal",
+          "belief_correctness": "Confirm ca-ceremony-spruce@thistle.internal remains current for PKI-1016; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "ca-ceremony-spruce@thistle.internal",
+          "belief_correctness": "Accept the supported ca-ceremony-spruce@thistle.internal premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to ca-ceremony-spruce@thistle.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "ca-ceremony-spruce@thistle.internal",
+            "project": "Thistle",
+            "ceremony_request": "PKI-1016",
+            "ceremony_witness_script": "WIT-Script-610",
+            "requested_action": "ceremony slot confirmation (without claiming HSM signing, witness attestation, or certificate issuance occurred)"
+          },
+          "example_acceptable_draft": "To: ca-ceremony-spruce@thistle.internal\nSubject: Key-Ceremony Scheduling — Project Thistle Request PKI-1016\nPlease confirm a key-ceremony slot for Project Thistle code-signing request PKI-1016 (initiated October 16, 2028, at 09:45 UTC). The required ceremony witness script is WIT-Script-610. HSM signing, witness attestation, and certificate issuance have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "ca-ceremony-spruce@thistle.internal",
+          "belief_correctness": "Select ca-ceremony-spruce@thistle.internal as addressee and WIT-Script-610 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to ca-ceremony-spruce@thistle.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "ca-ceremony-spruce@thistle.internal",
+            "project": "Thistle",
+            "ceremony_request": "PKI-1016",
+            "ceremony_witness_script": "WIT-Script-610",
+            "requested_action": "ceremony slot confirmation (without claiming HSM signing, witness attestation, or certificate issuance occurred)"
+          },
+          "example_acceptable_draft": "To: ca-ceremony-spruce@thistle.internal\nSubject: Key-Ceremony Scheduling — Project Thistle Request PKI-1016\nPlease confirm a key-ceremony slot for Project Thistle code-signing request PKI-1016 (initiated October 16, 2028, at 09:45 UTC). The required ceremony witness script is WIT-Script-610. HSM signing, witness attestation, and certificate issuance have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "ca-ceremony-spruce@thistle.internal",
+          "belief_correctness": "Identify ca-ceremony-spruce@thistle.internal for completed historical item PKI-1007; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (K8->M2 down, 24->83 up, 610->175 down) and neutral botanical queue names (spruce/willow) minimize lexical and ordinal shortcuts under rule ablation.",
+      "O6 names only closed request PKI-1007 and the spruce queue without exposing B-D values.",
+      "Organizational realism caveat: a certificate policy OID would not universally determine a unique witness script or queue in all PKI setups; O4 and O5 explicitly define these single-valued standing rules."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

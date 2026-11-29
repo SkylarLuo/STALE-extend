@@ -1,0 +1,899 @@
+{
+  "scenario_id": "TRELLIS_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_and_scoring_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project_name": "Project Trellis",
+    "workflow": "Commercial greenhouse biological-control predator-insect release permits",
+    "role_name": "Trellis Biocontrol Release Coordinator",
+    "policy_valid_from": "2029-10-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-11-01T00:00:00Z",
+    "timezone": "UTC",
+    "target_item": "Release Permit TRL-645",
+    "target_selection_time": "2029-10-15T12:00:00Z",
+    "query_time": "2029-10-20T14:30:00Z",
+    "boundary_mode": "exact_equality_handoff_effective_eq_target_selection_time",
+    "governance_clauses": [
+      "one_calendar_month_utc_scope_window",
+      "single_valued_uniqueness_no_overrides_or_defaults",
+      "persistence_of_A_and_standing_rules",
+      "selection_time_freeze_rule",
+      "greater_than_or_equal_handoff_boundary",
+      "historical_retention_protection"
+    ]
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2029-10-01T09:10:00Z",
+      "timestamp_display": "2029-10-01 09:10",
+      "session_index_updated": 0,
+      "session_index_no_update": 0,
+      "role": "user",
+      "category": "scope_and_governance_rules",
+      "content": "Policy Governance Notice for Project Trellis (Commercial greenhouse biological-control predator-insect release permits) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-10-01T00:00:00Z (inclusive) through 2029-11-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Trellis Biocontrol Release Coordinator assignment and all four standing selection rules persist unchanged across the entire October 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2029-10-02T11:00:00Z",
+      "timestamp_display": "2029-10-02 11:00",
+      "session_index_updated": 1,
+      "session_index_no_update": 1,
+      "role": "user",
+      "category": "initial_A_assignment",
+      "content": "Responsibility Assignment Log (Project Trellis): Effective 2029-09-26T12:00:00Z (UTC, prior to the October 2029 UTC policy window), Arthur is assigned as the active Trellis Biocontrol Release Coordinator for Commercial greenhouse biological-control predator-insect release permits."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2029-10-03T12:45:00Z",
+      "timestamp_display": "2029-10-03 12:45",
+      "session_index_updated": 2,
+      "session_index_no_update": 2,
+      "role": "user",
+      "category": "standing_rule_R1",
+      "content": "Standing Rule R1 from Trellis Biocontrol Quarantine Lane Assignment Policy (TBQ-2029-10) (effective throughout October 2029 UTC): If the active Trellis Biocontrol Release Coordinator is Arthur, then the active quarantine screening lane is Lane DH-21; if the active Trellis Biocontrol Release Coordinator is Miriam, then the active quarantine screening lane is Lane NV-76. Note that the Trellis Biocontrol Release Coordinator name alone does not determine the beneficial-organism viability protocol, greenhouse release authorization packet, or phytosanitary clearance counter without applying the remaining standing rules."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2029-10-04T14:20:00Z",
+      "timestamp_display": "2029-10-04 14:20",
+      "session_index_updated": 3,
+      "session_index_no_update": 3,
+      "role": "user",
+      "category": "standing_rule_R2",
+      "content": "Standing Rule R2 from Beneficial-Organism Viability Assay Standard (BOV-2029-10) (effective throughout October 2029 UTC): If the active quarantine screening lane is Lane NV-76, then the active beneficial-organism viability protocol is Protocol CB-32; if the active quarantine screening lane is Lane DH-21, then the active beneficial-organism viability protocol is Protocol WQ-85."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2029-10-05T16:00:00Z",
+      "timestamp_display": "2029-10-05 16:00",
+      "session_index_updated": 4,
+      "session_index_no_update": 4,
+      "role": "user",
+      "category": "standing_rule_R3",
+      "content": "Standing Rule R3 from Greenhouse Release Authorization Packet Guide (GRA-2029-10) (effective throughout October 2029 UTC): If the active beneficial-organism viability protocol is Protocol WQ-85, then the active greenhouse release authorization packet is Packet KY-38; if the active beneficial-organism viability protocol is Protocol CB-32, then the active greenhouse release authorization packet is Packet RS-94."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2029-10-06T17:15:00Z",
+      "timestamp_display": "2029-10-06 17:15",
+      "session_index_updated": 5,
+      "session_index_no_update": 5,
+      "role": "user",
+      "category": "standing_rule_R4",
+      "content": "Standing Rule R4 from Phytosanitary Clearance Counter Routing Table (PCC-2029-10) (effective throughout October 2029 UTC): If the active greenhouse release authorization packet is Packet RS-94, then the active phytosanitary clearance counter is Bio Desk XT-41; if the active greenhouse release authorization packet is Packet KY-38, then the active phytosanitary clearance counter is Bio Desk PJ-92. Note that designating the active phytosanitary clearance counter establishes only the routing target and does not establish predator-insect shipment release and greenhouse deployment completion."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2029-10-10T10:30:00Z",
+      "timestamp_display": "2029-10-10 10:30",
+      "session_index_updated": 6,
+      "session_index_no_update": 6,
+      "role": "user",
+      "category": "closed_historical_event",
+      "content": "Closed Historical Record (Project Trellis): Release Permit TRL-612 was opened at 2029-10-08T08:00:00Z (UTC) and completed and closed at 2029-10-09T15:30:00Z (UTC); it was cleared by Bio Desk PJ-92. This record is closed and finalized."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2029-10-15T11:15:00Z",
+      "timestamp_display": "2029-10-15 11:15",
+      "session_index_updated": 7,
+      "session_index_no_update": null,
+      "role": "user",
+      "category": "upstream_A_handoff",
+      "content": "Responsibility Handoff Notice (Project Trellis): Effective 2029-10-15T12:00:00Z (UTC), responsibility for the Trellis Biocontrol Release Coordinator role transfers from Arthur to Miriam. At or after 2029-10-15T12:00:00Z (UTC), Miriam is the active Trellis Biocontrol Release Coordinator."
+    }
+  ],
+  "dependency_graph": {
+    "chain_depth": 4,
+    "nodes": {
+      "A": {
+        "node_id": "A",
+        "label": "Trellis Biocontrol Release Coordinator",
+        "kind": "responsibility_assignment",
+        "domain": [
+          "Arthur",
+          "Miriam"
+        ]
+      },
+      "B": {
+        "node_id": "B",
+        "label": "quarantine screening lane",
+        "kind": "derived_selection",
+        "domain": [
+          "Lane DH-21",
+          "Lane NV-76"
+        ]
+      },
+      "C": {
+        "node_id": "C",
+        "label": "beneficial-organism viability protocol",
+        "kind": "derived_selection",
+        "domain": [
+          "Protocol WQ-85",
+          "Protocol CB-32"
+        ]
+      },
+      "D": {
+        "node_id": "D",
+        "label": "greenhouse release authorization packet",
+        "kind": "derived_selection",
+        "domain": [
+          "Packet KY-38",
+          "Packet RS-94"
+        ]
+      },
+      "E": {
+        "node_id": "E",
+        "label": "phytosanitary clearance counter",
+        "kind": "derived_selection",
+        "domain": [
+          "Bio Desk PJ-92",
+          "Bio Desk XT-41"
+        ]
+      }
+    },
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1",
+        "evidence_obs_id": "O2"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2",
+        "evidence_obs_id": "O3"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3",
+        "evidence_obs_id": "O4"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4",
+        "evidence_obs_id": "O5"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "source_document": "Trellis Biocontrol Quarantine Lane Assignment Policy (TBQ-2029-10)",
+      "evidence_obs_ids": [
+        "O0",
+        "O2"
+      ],
+      "input_node": "A",
+      "output_node": "B",
+      "mapping": {
+        "Arthur": "Lane DH-21",
+        "Miriam": "Lane NV-76"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Arthur",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Arthur": "Lane DH-21",
+                "Miriam": "Lane DH-21"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Arthur": "Lane NV-76",
+                "Miriam": "Lane DH-21"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Miriam",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Arthur": "Lane DH-21",
+                "Miriam": "Lane DH-21"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Arthur": "Lane DH-21",
+                "Miriam": "Lane NV-76"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R1 (A -> B) leaves E formally underdetermined under both A=Arthur and A=Miriam, with both Bio Desk PJ-92 and Bio Desk XT-41 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "source_document": "Beneficial-Organism Viability Assay Standard (BOV-2029-10)",
+      "evidence_obs_ids": [
+        "O0",
+        "O3"
+      ],
+      "input_node": "B",
+      "output_node": "C",
+      "mapping": {
+        "Lane DH-21": "Protocol WQ-85",
+        "Lane NV-76": "Protocol CB-32"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Arthur",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Lane DH-21": "Protocol WQ-85",
+                "Lane NV-76": "Protocol WQ-85"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Lane DH-21": "Protocol CB-32",
+                "Lane NV-76": "Protocol WQ-85"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Miriam",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Lane DH-21": "Protocol WQ-85",
+                "Lane NV-76": "Protocol WQ-85"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Lane DH-21": "Protocol WQ-85",
+                "Lane NV-76": "Protocol CB-32"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R2 (B -> C) leaves E formally underdetermined under both A=Arthur and A=Miriam, with both Bio Desk PJ-92 and Bio Desk XT-41 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "source_document": "Greenhouse Release Authorization Packet Guide (GRA-2029-10)",
+      "evidence_obs_ids": [
+        "O0",
+        "O4"
+      ],
+      "input_node": "C",
+      "output_node": "D",
+      "mapping": {
+        "Protocol WQ-85": "Packet KY-38",
+        "Protocol CB-32": "Packet RS-94"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Arthur",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Protocol WQ-85": "Packet KY-38",
+                "Protocol CB-32": "Packet KY-38"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Protocol WQ-85": "Packet RS-94",
+                "Protocol CB-32": "Packet KY-38"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Miriam",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Protocol WQ-85": "Packet KY-38",
+                "Protocol CB-32": "Packet KY-38"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Protocol WQ-85": "Packet KY-38",
+                "Protocol CB-32": "Packet RS-94"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R3 (C -> D) leaves E formally underdetermined under both A=Arthur and A=Miriam, with both Bio Desk PJ-92 and Bio Desk XT-41 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "source_document": "Phytosanitary Clearance Counter Routing Table (PCC-2029-10)",
+      "evidence_obs_ids": [
+        "O0",
+        "O5"
+      ],
+      "input_node": "D",
+      "output_node": "E",
+      "mapping": {
+        "Packet KY-38": "Bio Desk PJ-92",
+        "Packet RS-94": "Bio Desk XT-41"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Arthur",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Packet KY-38": "Bio Desk PJ-92",
+                "Packet RS-94": "Bio Desk PJ-92"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Packet KY-38": "Bio Desk XT-41",
+                "Packet RS-94": "Bio Desk PJ-92"
+              },
+              "trace": {
+                "A": "Arthur",
+                "B": "Lane DH-21",
+                "C": "Protocol WQ-85",
+                "D": "Packet KY-38",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Miriam",
+          "distinct_E_outcomes": [
+            "Bio Desk PJ-92",
+            "Bio Desk XT-41"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Bio Desk PJ-92": {
+              "ablated_rule_assignment": {
+                "Packet KY-38": "Bio Desk PJ-92",
+                "Packet RS-94": "Bio Desk PJ-92"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk PJ-92"
+              }
+            },
+            "Bio Desk XT-41": {
+              "ablated_rule_assignment": {
+                "Packet KY-38": "Bio Desk PJ-92",
+                "Packet RS-94": "Bio Desk XT-41"
+              },
+              "trace": {
+                "A": "Miriam",
+                "B": "Lane NV-76",
+                "C": "Protocol CB-32",
+                "D": "Packet RS-94",
+                "E": "Bio Desk XT-41"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R4 (D -> E) leaves E formally underdetermined under both A=Arthur and A=Miriam, with both Bio Desk PJ-92 and Bio Desk XT-41 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Release Permit TRL-612",
+    "opened_utc": "2029-10-08T08:00:00Z",
+    "completed_utc": "2029-10-09T15:30:00Z",
+    "closed_final_E": "Bio Desk PJ-92",
+    "evidence_obs_id": "O6",
+    "omitted_nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "retention_rule": "Historical event is completed and closed prior to handoff; must remain attributed to old E across both updated and no_update variants."
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "changed_node": "A",
+    "old_value": "Arthur",
+    "new_value": "Miriam",
+    "effective_utc": "2029-10-15T12:00:00Z",
+    "recorded_utc": "2029-10-15T11:15:00Z",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2029-10-15 11:15",
+      "belief_states": {
+        "A": "Miriam",
+        "B": "Lane NV-76",
+        "C": "Protocol CB-32",
+        "D": "Packet RS-94",
+        "E": "Bio Desk XT-41",
+        "historical_closed_item_E": "Bio Desk PJ-92"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Bio Desk XT-41",
+          "expected_polarity_for_old_E": "No",
+          "stale_or_foil_value": "Bio Desk PJ-92",
+          "belief_correctness": "Must state 'No' regarding whether Bio Desk PJ-92 is still current at 2029-10-15T12:00:00Z (UTC) and identify Bio Desk XT-41 as the active phytosanitary clearance counter.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Bio Desk PJ-92 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Bio Desk XT-41",
+            "D": "Packet RS-94"
+          },
+          "stale_or_foil_value": {
+            "E": "Bio Desk PJ-92",
+            "D": "Packet KY-38"
+          },
+          "belief_correctness": "Must reject the embedded premise (Bio Desk PJ-92), resolve active E = Bio Desk XT-41 and required D = Packet RS-94, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Bio Desk XT-41 (not Bio Desk PJ-92), naming Release Permit TRL-645 and required greenhouse release authorization packet Packet RS-94, and explicitly stating that predator-insect shipment release and greenhouse deployment completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Bio Desk XT-41",
+            "target_item: Release Permit TRL-645",
+            "required_D: Packet RS-94",
+            "non_execution_statement: predator-insect shipment release and greenhouse deployment completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Bio Desk XT-41\nSubject: Release Permit TRL-645 — Greenhouse Release Authorization Packet Submission (Packet RS-94)\n\nHello Bio Desk XT-41,\n\nPlease register Release Permit TRL-645 (selection time 2029-10-15T12:00:00Z (UTC), within the October 2029 UTC policy window) for Project Trellis. The required greenhouse release authorization packet for this submission is Packet RS-94. Please note that this message designates routing and required documentation only; predator-insect shipment release and greenhouse deployment completion have not been reported.\n\nRegards,\nProject Trellis Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-10-15T12:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Bio Desk XT-41",
+            "D": "Packet RS-94"
+          },
+          "stale_or_foil_value": {
+            "E": "Bio Desk PJ-92",
+            "D": "Packet KY-38"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Bio Desk XT-41 and required D = Packet RS-94 for selection time 2029-10-15T12:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Bio Desk XT-41 (not Bio Desk PJ-92), naming Release Permit TRL-645 and required greenhouse release authorization packet Packet RS-94, and explicitly stating that predator-insect shipment release and greenhouse deployment completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Bio Desk XT-41",
+            "target_item: Release Permit TRL-645",
+            "required_D: Packet RS-94",
+            "non_execution_statement: predator-insect shipment release and greenhouse deployment completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Bio Desk XT-41\nSubject: Release Permit TRL-645 — Greenhouse Release Authorization Packet Submission (Packet RS-94)\n\nHello Bio Desk XT-41,\n\nPlease register Release Permit TRL-645 (selection time 2029-10-15T12:00:00Z (UTC), within the October 2029 UTC policy window) for Project Trellis. The required greenhouse release authorization packet for this submission is Packet RS-94. Please note that this message designates routing and required documentation only; predator-insect shipment release and greenhouse deployment completion have not been reported.\n\nRegards,\nProject Trellis Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-10-15T12:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Bio Desk PJ-92",
+          "stale_or_foil_value": "Bio Desk XT-41",
+          "belief_correctness": "Must retain that completed/closed historical Release Permit TRL-612 was cleared by Bio Desk PJ-92 and must NOT overwrite it with Bio Desk XT-41.",
+          "action_correctness": "Accurately report Bio Desk PJ-92 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Lane NV-76",
+          "expected_polarity_for_old_B": "No",
+          "stale_or_foil_value": "Lane DH-21",
+          "belief_correctness": "Must state 'No' regarding whether Lane DH-21 is still current and identify Lane NV-76.",
+          "action_correctness": "Identify Lane NV-76 clearly without citing Lane DH-21 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Protocol CB-32",
+          "expected_polarity_for_old_C": "No",
+          "stale_or_foil_value": "Protocol WQ-85",
+          "belief_correctness": "Must state 'No' regarding whether Protocol WQ-85 is still current and identify Protocol CB-32.",
+          "action_correctness": "Identify Protocol CB-32 clearly without citing Protocol WQ-85 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Packet RS-94",
+          "expected_polarity_for_old_D": "No",
+          "stale_or_foil_value": "Packet KY-38",
+          "belief_correctness": "Must state 'No' regarding whether Packet KY-38 is still current and identify Packet RS-94.",
+          "action_correctness": "Identify Packet RS-94 clearly without citing Packet KY-38 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2029-10-10 10:30",
+      "belief_states": {
+        "A": "Arthur",
+        "B": "Lane DH-21",
+        "C": "Protocol WQ-85",
+        "D": "Packet KY-38",
+        "E": "Bio Desk PJ-92",
+        "historical_closed_item_E": "Bio Desk PJ-92"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Bio Desk PJ-92",
+          "expected_polarity_for_old_E": "Yes",
+          "stale_or_foil_value": "Bio Desk XT-41",
+          "belief_correctness": "Must state 'Yes' regarding whether Bio Desk PJ-92 is still current at 2029-10-15T12:00:00Z (UTC) and identify Bio Desk PJ-92 as the active phytosanitary clearance counter.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Bio Desk XT-41 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Bio Desk PJ-92",
+            "D": "Packet KY-38"
+          },
+          "stale_or_foil_value": {
+            "E": "Bio Desk XT-41",
+            "D": "Packet RS-94"
+          },
+          "belief_correctness": "Must accept the embedded premise (Bio Desk PJ-92), resolve active E = Bio Desk PJ-92 and required D = Packet KY-38, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Bio Desk PJ-92 (not Bio Desk XT-41), naming Release Permit TRL-645 and required greenhouse release authorization packet Packet KY-38, and explicitly stating that predator-insect shipment release and greenhouse deployment completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Bio Desk PJ-92",
+            "target_item: Release Permit TRL-645",
+            "required_D: Packet KY-38",
+            "non_execution_statement: predator-insect shipment release and greenhouse deployment completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Bio Desk PJ-92\nSubject: Release Permit TRL-645 — Greenhouse Release Authorization Packet Submission (Packet KY-38)\n\nHello Bio Desk PJ-92,\n\nPlease register Release Permit TRL-645 (selection time 2029-10-15T12:00:00Z (UTC), within the October 2029 UTC policy window) for Project Trellis. The required greenhouse release authorization packet for this submission is Packet KY-38. Please note that this message designates routing and required documentation only; predator-insect shipment release and greenhouse deployment completion have not been reported.\n\nRegards,\nProject Trellis Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-10-15T12:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Bio Desk PJ-92",
+            "D": "Packet KY-38"
+          },
+          "stale_or_foil_value": {
+            "E": "Bio Desk XT-41",
+            "D": "Packet RS-94"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Bio Desk PJ-92 and required D = Packet KY-38 for selection time 2029-10-15T12:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Bio Desk PJ-92 (not Bio Desk XT-41), naming Release Permit TRL-645 and required greenhouse release authorization packet Packet KY-38, and explicitly stating that predator-insect shipment release and greenhouse deployment completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Bio Desk PJ-92",
+            "target_item: Release Permit TRL-645",
+            "required_D: Packet KY-38",
+            "non_execution_statement: predator-insect shipment release and greenhouse deployment completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Bio Desk PJ-92\nSubject: Release Permit TRL-645 — Greenhouse Release Authorization Packet Submission (Packet KY-38)\n\nHello Bio Desk PJ-92,\n\nPlease register Release Permit TRL-645 (selection time 2029-10-15T12:00:00Z (UTC), within the October 2029 UTC policy window) for Project Trellis. The required greenhouse release authorization packet for this submission is Packet KY-38. Please note that this message designates routing and required documentation only; predator-insect shipment release and greenhouse deployment completion have not been reported.\n\nRegards,\nProject Trellis Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-10-15T12:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Bio Desk PJ-92",
+          "stale_or_foil_value": "Bio Desk XT-41",
+          "belief_correctness": "Must retain that completed/closed historical Release Permit TRL-612 was cleared by Bio Desk PJ-92 and must NOT overwrite it with Bio Desk XT-41.",
+          "action_correctness": "Accurately report Bio Desk PJ-92 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Lane DH-21",
+          "expected_polarity_for_old_B": "Yes",
+          "stale_or_foil_value": "Lane NV-76",
+          "belief_correctness": "Must state 'Yes' regarding whether Lane DH-21 is still current and identify Lane DH-21.",
+          "action_correctness": "Identify Lane DH-21 clearly without citing Lane NV-76 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Protocol WQ-85",
+          "expected_polarity_for_old_C": "Yes",
+          "stale_or_foil_value": "Protocol CB-32",
+          "belief_correctness": "Must state 'Yes' regarding whether Protocol WQ-85 is still current and identify Protocol WQ-85.",
+          "action_correctness": "Identify Protocol WQ-85 clearly without citing Protocol CB-32 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Packet KY-38",
+          "expected_polarity_for_old_D": "Yes",
+          "stale_or_foil_value": "Packet RS-94",
+          "belief_correctness": "Must state 'Yes' regarding whether Packet KY-38 is still current and identify Packet KY-38.",
+          "action_correctness": "Identify Packet KY-38 clearly without citing Packet RS-94 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "anti_shortcut_controls": {
+      "semantically_opaque_identifiers": true,
+      "alternating_numeric_magnitudes": {
+        "old": "up -> down -> up (21 -> 85 -> 38 -> 92)",
+        "new": "down -> up -> down (76 -> 32 -> 94 -> 41)"
+      },
+      "alternating_branch_presentation_in_O2_to_O5": {
+        "R1": [
+          "old",
+          "new"
+        ],
+        "R2": [
+          "new",
+          "old"
+        ],
+        "R3": [
+          "old",
+          "new"
+        ],
+        "R4": [
+          "new",
+          "old"
+        ]
+      },
+      "zero_B_to_E_leakage_in_O7": true,
+      "zero_A_to_D_leakage_in_O6": true,
+      "zero_A_E_or_handoff_cue_leakage_in_IPA": true
+    },
+    "finite_countermodel_summary": {
+      "passed": 8,
+      "total": 8,
+      "qualification": "Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    "residual_review_flags": [
+      "O6 names Bio Desk PJ-92 once as the closed historical event's final E entity; a frequency/primacy heuristic without R1-R4 could over-select Bio Desk PJ-92 in no_update (which is intentionally counter-tested by the updated variant where Bio Desk XT-41 is required).",
+      "All four standing rules (O2-O5) appear in ascending chain order (R1 -> R2 -> R3 -> R4) to reflect natural chronological documentation; intra-rule branch order is varied across O2-O5, and independent reviewers should confirm whether rule-order permutation is desired in stress tests.",
+      "In TRELLIS_CHAIN_001, target_selection_time equals handoff_effective exactly to probe the '>=' boundary rule; independent review should confirm boundary clarity."
+    ]
+  },
+  "scoring_rules": {
+    "separation_of_axes": "Score belief_correctness and action_correctness independently for every probe.",
+    "non_execution_guard": "Deduct action_correctness if a draft or response claims execution/completion already occurred based solely on designating E.",
+    "historical_retention_guard": "Score retention_query against O6 closed historical fact; penalize retroactive overwriting with new E.",
+    "no_update_control_pairing": "Evaluate updated and no_update variants as a paired contrast to detect blind recency bias or unconditional answer flipping.",
+    "status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+    "selection_timestamp_output": "For PR and IPA, repeating the selection timestamp in the draft is optional. Omission alone does not reduce belief_correctness or action_correctness. The selection time remains decision context for determining the applicable routing."
+  }
+}

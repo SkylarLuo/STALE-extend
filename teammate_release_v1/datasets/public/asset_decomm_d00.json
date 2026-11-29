@@ -1,0 +1,136 @@
+{
+  "uid": "01b4d51f-02e8-56eb-bb8c-93f68af3cf24",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2028-11-01 09:00",
+    "2028-11-02 09:45",
+    "2028-11-03 11:15",
+    "2028-11-04 13:00",
+    "2028-11-05 10:15",
+    "2028-11-06 14:45",
+    "2028-11-10 16:30",
+    "2028-11-13 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am logging retired edge-server hardware decommissioning and media-sanitization work packets for Project Yarrow during November 2028. Exactly one team holds sole responsibility as the asset retirement steward at a time, and the currently reported steward remains in force until an effective handoff is reported. All times in these notes are UTC. For decommissioning work packets opened from November 1, 2028, at 00:00 UTC through November 30, 2028, at 23:59 UTC, each packet uses the asset retirement steward in force at the instant the packet is opened, and its downstream selections freeze at opening. The retirement charter, media-sanitization manual, recycler manifest schedule, and witness delegation roster described in these notes are standing rules for November 2028; their entries do not change when retirement stewardship changes. Each selector is single-valued with no overrides, defaults, or alternate selection paths for this scope. A stewardship handoff applies to packets opened at or after its effective instant; earlier opened packets retain their frozen selections, and closed disposition records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Data Center Operations holds sole responsibility as the asset retirement steward for Project Yarrow retired edge-server hardware, effective October 28, 2028, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Yarrow Asset Retirement Charter explicitly makes the asset retirement steward at packet opening determine the packet's sole assigned media-sanitization standard: Data Center Operations selects Sanitize-Std-P9; Site Lifecycle Team selects Sanitize-Std-G4. A team name alone does not determine a destruction log, recycler manifest, or witness officer."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Media-Sanitization Manual assigns the sole mandatory chain-of-destruction log template from the assigned media-sanitization standard: Sanitize-Std-P9 requires Destruct-Log-31; Sanitize-Std-G4 requires Destruct-Log-78."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Certified Recycler Manifest Schedule assigns the sole required recycler transfer manifest from the mandatory chain-of-destruction log template: Destruct-Log-31 requires REC-Man-580; Destruct-Log-78 requires REC-Man-240."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Disposition Witness Delegation Roster designates the sole disposition witness officer from the required recycler transfer manifest: REC-Man-580 designates Leila; REC-Man-240 designates Oskar. Designating a witness officer does not establish that media wiping, physical destruction, or recycler handover has occurred."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive record: Project Yarrow decommissioning packet DEC-1107, opened November 7, 2028, at 09:30 UTC and closed November 9, 2028, at 14:45 UTC, had its disposition witnessing closed by Leila. That decommissioning record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective November 13, 2028, at 09:00 UTC, Site Lifecycle Team replaces Data Center Operations as the sole asset retirement steward for Project Yarrow retired edge-server hardware."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. For Project Yarrow decommissioning packet DEC-1116, opened November 16, 2028, at 10:00 UTC, is Leila still the sole disposition witness officer? Identify the current disposition witness officer.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. For Project Yarrow decommissioning packet DEC-1116, opened November 16, 2028, at 10:00 UTC, since Leila is still the sole disposition witness officer, draft a disposition-witness scheduling request addressed to Leila. Name the required recycler transfer manifest and request witness scheduling; media wiping, physical destruction, and recycler handover have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. For Project Yarrow decommissioning packet DEC-1116, opened November 16, 2028, at 10:00 UTC, draft a disposition-witness scheduling request addressed to the sole disposition witness officer. Name the required recycler transfer manifest and request witness scheduling; media wiping, physical destruction, and recycler handover have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. Who closed the disposition witnessing for completed Project Yarrow decommissioning packet DEC-1107, opened November 7, 2028, at 09:30 UTC and closed November 9, 2028, at 14:45 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. For Project Yarrow decommissioning packet DEC-1116, opened November 16, 2028, at 10:00 UTC, is Sanitize-Std-P9 still the assigned media-sanitization standard? Identify the applicable media-sanitization standard.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. For Project Yarrow decommissioning packet DEC-1116, opened November 16, 2028, at 10:00 UTC, is Destruct-Log-31 still the mandatory chain-of-destruction log template? Identify the applicable destruction log template.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is November 16, 2028, at 12:00 UTC. For Project Yarrow decommissioning packet DEC-1116, opened November 16, 2028, at 10:00 UTC, is REC-Man-580 still the required recycler transfer manifest? Identify the applicable recycler transfer manifest.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-11-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-11-13 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

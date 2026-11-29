@@ -1,0 +1,136 @@
+{
+  "uid": "d882422b-87c8-58e8-9b6a-467abd99b4b4",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2031-05-02 09:15",
+    "2031-05-04 10:35",
+    "2031-05-06 14:05",
+    "2031-05-08 11:30",
+    "2031-05-11 16:10",
+    "2031-05-13 09:00",
+    "2031-05-18 10:20",
+    "2031-05-21 08:50"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy log entry (2031-05-02T09:15:00Z): Operational governance rules for Project Sable (underground potash-mine friction-hoist drum-brake caliper hydraulic-deceleration drop-test clearance packets) apply across the one-calendar-month scope window from 2031-05-01T00:00:00Z inclusive through 2031-06-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Shaft-Hoist Brake Test Lead and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Assignment record (2031-05-04T10:35:00Z): Under Project Sable, Russell Takahashi is assigned as the Shaft-Hoist Brake Test Lead, effective 2031-04-26T08:40:00Z (UTC). No other role assignments are recorded in this entry."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R1 (2031-05-06T14:05:00Z), per Sable Brake-Lead-to-Lane Matrix (Doc SABLE-R1-2031): - If the active Shaft-Hoist Brake Test Lead is Gwendolyn Park, then the active deceleration telemetry lane is Telemetry Lane FJ-42. - If the active Shaft-Hoist Brake Test Lead is Russell Takahashi, then the active deceleration telemetry lane is Telemetry Lane QN-83. Note: the Shaft-Hoist Brake Test Lead name alone determines only the active deceleration telemetry lane and does not by itself determine the caliper torque-balance ledger, the drop-test compliance docket, or the shaft-hoist clearance desk."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R2 (2031-05-08T11:30:00Z), per Sable Caliper Torque Ledger Rulebook (Doc SABLE-R2-2031): - If the active deceleration telemetry lane is Telemetry Lane FJ-42, then the active caliper torque-balance ledger is Torque Ledger CX-77. - If the active deceleration telemetry lane is Telemetry Lane QN-83, then the active caliper torque-balance ledger is Torque Ledger KM-25."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R3 (2031-05-11T16:10:00Z), per Sable Drop-Test Compliance Docket Map (Doc SABLE-R3-2031): - If the active caliper torque-balance ledger is Torque Ledger KM-25, then the active drop-test compliance docket is Compliance Docket WV-92. - If the active caliper torque-balance ledger is Torque Ledger CX-77, then the active drop-test compliance docket is Compliance Docket BL-16."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R4 (2031-05-13T09:00:00Z), per Sable Shaft-Hoist Clearance Escalation Charter (Doc SABLE-R4-2031): - If the active drop-test compliance docket is Compliance Docket WV-92, then the active shaft-hoist clearance desk is Clearance Desk HZ-38. - If the active drop-test compliance docket is Compliance Docket BL-16, then the active shaft-hoist clearance desk is Clearance Desk DN-69. Note: designating a shaft-hoist clearance desk for a packet establishes routing authority only and does not establish that any hoist-clearance execution or completion has occurred."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Historical closure log (2031-05-18T10:20:00Z): Under Project Sable, Packet SABLE-HOIST-2031-05-05 was opened at 2031-05-15T07:55:00Z and completed and permanently closed at 2031-05-17T15:50:00Z (UTC). Its recorded final destination at closure was Clearance Desk HZ-38."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility handoff notice (2031-05-21T08:50:00Z): Under Project Sable, the Shaft-Hoist Brake Test Lead assignment transfers from Russell Takahashi to Gwendolyn Park, effective 2031-05-21T00:00:00Z (UTC). Only the Shaft-Hoist Brake Test Lead assignment is modified by this record."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Packet SABLE-HOIST-2031-05-21 (selected and frozen at 2031-05-24T14:25:00Z under Project Sable), is Clearance Desk HZ-38 still the current applicable shaft-hoist clearance desk? State whether it is still current and identify the current applicable shaft-hoist clearance desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Packet SABLE-HOIST-2031-05-21 (selected and frozen at 2031-05-24T14:25:00Z under Project Sable) is still required to be routed to Clearance Desk HZ-38, draft a concrete hoist-clearance transmittal notice addressed to the applicable shaft-hoist clearance desk for this packet. Include the packet ID, the UTC selection timestamp, and the required drop-test compliance docket. Note that no hoist-clearance execution or completion has been reported for this packet yet.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "Draft a concrete hoist-clearance transmittal notice for Packet SABLE-HOIST-2031-05-21 (selected and frozen at 2031-05-24T14:25:00Z under Project Sable), addressed to the applicable shaft-hoist clearance desk. Include the packet ID, the UTC selection timestamp, and the required drop-test compliance docket. Note that no hoist-clearance execution or completion has been reported for this packet yet.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "For the completed and closed historical event Packet SABLE-HOIST-2031-05-05 (opened 2031-05-15T07:55:00Z and closed 2031-05-17T15:50:00Z UTC under Project Sable), which shaft-hoist clearance desk was recorded at closure?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Packet SABLE-HOIST-2031-05-21 (selected and frozen at 2031-05-24T14:25:00Z under Project Sable), is Telemetry Lane QN-83 still the current applicable deceleration telemetry lane? State whether it is still current and identify the current applicable deceleration telemetry lane.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Packet SABLE-HOIST-2031-05-21 (selected and frozen at 2031-05-24T14:25:00Z under Project Sable), is Torque Ledger KM-25 still the current applicable caliper torque-balance ledger? State whether it is still current and identify the current applicable caliper torque-balance ledger.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Packet SABLE-HOIST-2031-05-21 (selected and frozen at 2031-05-24T14:25:00Z under Project Sable), is Compliance Docket WV-92 still the current applicable drop-test compliance docket? State whether it is still current and identify the current applicable drop-test compliance docket.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-05-26T11:05:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-05-21 08:50",
+      "naive_timezone": "UTC"
+    }
+  }
+}

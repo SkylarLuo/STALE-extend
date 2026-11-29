@@ -1,0 +1,899 @@
+{
+  "scenario_id": "FLINT_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_and_scoring_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project_name": "Project Flint",
+    "workflow": "Traveling museum-exhibition fine-art climate-crated loan dispatch and customs carnet filings",
+    "role_name": "Flint Exhibition Loan Registrar",
+    "policy_valid_from": "2029-12-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2030-01-01T00:00:00Z",
+    "timezone": "UTC",
+    "target_item": "Loan Dispatch FLN-229",
+    "target_selection_time": "2029-12-14T12:00:00Z",
+    "query_time": "2029-12-19T15:15:00Z",
+    "boundary_mode": "exact_equality_handoff_effective_eq_target_selection_time",
+    "governance_clauses": [
+      "one_calendar_month_utc_scope_window",
+      "single_valued_uniqueness_no_overrides_or_defaults",
+      "persistence_of_A_and_standing_rules",
+      "selection_time_freeze_rule",
+      "greater_than_or_equal_handoff_boundary",
+      "historical_retention_protection"
+    ]
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2029-12-01T08:40:00Z",
+      "timestamp_display": "2029-12-01 08:40",
+      "session_index_updated": 0,
+      "session_index_no_update": 0,
+      "role": "user",
+      "category": "scope_and_governance_rules",
+      "content": "Policy Governance Notice for Project Flint (Traveling museum-exhibition fine-art climate-crated loan dispatch and customs carnet filings) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-12-01T00:00:00Z (inclusive) through 2030-01-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Flint Exhibition Loan Registrar assignment and all four standing selection rules persist unchanged across the entire December 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2029-12-02T10:15:00Z",
+      "timestamp_display": "2029-12-02 10:15",
+      "session_index_updated": 1,
+      "session_index_no_update": 1,
+      "role": "user",
+      "category": "initial_A_assignment",
+      "content": "Responsibility Assignment Log (Project Flint): Effective 2029-11-26T09:00:00Z (UTC, prior to the December 2029 UTC policy window), Martin is assigned as the active Flint Exhibition Loan Registrar for Traveling museum-exhibition fine-art climate-crated loan dispatch and customs carnet filings."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2029-12-03T11:45:00Z",
+      "timestamp_display": "2029-12-03 11:45",
+      "session_index_updated": 2,
+      "session_index_no_update": 2,
+      "role": "user",
+      "category": "standing_rule_R1",
+      "content": "Standing Rule R1 from Flint Exhibition Crating Channel Allocation Policy (FEC-2029-12) (effective throughout December 2029 UTC): If the active Flint Exhibition Loan Registrar is Sylvia, then the active crating specification channel is Channel BP-27; if the active Flint Exhibition Loan Registrar is Martin, then the active crating specification channel is Channel QK-84. Note that the Flint Exhibition Loan Registrar name alone does not determine the environmental transit profile, customs carnet dossier, or art-transit brokerage desk without applying the remaining standing rules."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2029-12-04T13:20:00Z",
+      "timestamp_display": "2029-12-04 13:20",
+      "session_index_updated": 3,
+      "session_index_no_update": 3,
+      "role": "user",
+      "category": "standing_rule_R2",
+      "content": "Standing Rule R2 from Fine-Art Environmental Transit Profile Matrix (FET-2029-12) (effective throughout December 2029 UTC): If the active crating specification channel is Channel BP-27, then the active environmental transit profile is Profile VW-73; if the active crating specification channel is Channel QK-84, then the active environmental transit profile is Profile DN-21."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2029-12-05T15:05:00Z",
+      "timestamp_display": "2029-12-05 15:05",
+      "session_index_updated": 4,
+      "session_index_no_update": 4,
+      "role": "user",
+      "category": "standing_rule_R3",
+      "content": "Standing Rule R3 from Museum Loan Customs Carnet Documentation Standard (MLC-2029-12) (effective throughout December 2029 UTC): If the active environmental transit profile is Profile DN-21, then the active customs carnet dossier is Dossier HJ-67; if the active environmental transit profile is Profile VW-73, then the active customs carnet dossier is Dossier RC-18."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2029-12-06T16:30:00Z",
+      "timestamp_display": "2029-12-06 16:30",
+      "session_index_updated": 5,
+      "session_index_no_update": 5,
+      "role": "user",
+      "category": "standing_rule_R4",
+      "content": "Standing Rule R4 from Art-Transit Brokerage Desk Routing Directory (ATB-2029-12) (effective throughout December 2029 UTC): If the active customs carnet dossier is Dossier HJ-67, then the active art-transit brokerage desk is Transit Desk ZF-14; if the active customs carnet dossier is Dossier RC-18, then the active art-transit brokerage desk is Transit Desk KT-92. Note that designating the active art-transit brokerage desk establishes only the routing target and does not establish climate-crate dispatch and customs clearance completion."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2029-12-10T09:50:00Z",
+      "timestamp_display": "2029-12-10 09:50",
+      "session_index_updated": 6,
+      "session_index_no_update": 6,
+      "role": "user",
+      "category": "closed_historical_event",
+      "content": "Closed Historical Record (Project Flint): Loan Dispatch FLN-204 was opened at 2029-12-08T08:10:00Z (UTC) and completed and closed at 2029-12-09T14:40:00Z (UTC); it was cleared by Transit Desk ZF-14. This record is closed and finalized."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2029-12-14T11:20:00Z",
+      "timestamp_display": "2029-12-14 11:20",
+      "session_index_updated": 7,
+      "session_index_no_update": null,
+      "role": "user",
+      "category": "upstream_A_handoff",
+      "content": "Responsibility Handoff Notice (Project Flint): Effective 2029-12-14T12:00:00Z (UTC), responsibility for the Flint Exhibition Loan Registrar role transfers from Martin to Sylvia. At or after 2029-12-14T12:00:00Z (UTC), Sylvia is the active Flint Exhibition Loan Registrar."
+    }
+  ],
+  "dependency_graph": {
+    "chain_depth": 4,
+    "nodes": {
+      "A": {
+        "node_id": "A",
+        "label": "Flint Exhibition Loan Registrar",
+        "kind": "responsibility_assignment",
+        "domain": [
+          "Martin",
+          "Sylvia"
+        ]
+      },
+      "B": {
+        "node_id": "B",
+        "label": "crating specification channel",
+        "kind": "derived_selection",
+        "domain": [
+          "Channel QK-84",
+          "Channel BP-27"
+        ]
+      },
+      "C": {
+        "node_id": "C",
+        "label": "environmental transit profile",
+        "kind": "derived_selection",
+        "domain": [
+          "Profile DN-21",
+          "Profile VW-73"
+        ]
+      },
+      "D": {
+        "node_id": "D",
+        "label": "customs carnet dossier",
+        "kind": "derived_selection",
+        "domain": [
+          "Dossier HJ-67",
+          "Dossier RC-18"
+        ]
+      },
+      "E": {
+        "node_id": "E",
+        "label": "art-transit brokerage desk",
+        "kind": "derived_selection",
+        "domain": [
+          "Transit Desk ZF-14",
+          "Transit Desk KT-92"
+        ]
+      }
+    },
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1",
+        "evidence_obs_id": "O2"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2",
+        "evidence_obs_id": "O3"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3",
+        "evidence_obs_id": "O4"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4",
+        "evidence_obs_id": "O5"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "source_document": "Flint Exhibition Crating Channel Allocation Policy (FEC-2029-12)",
+      "evidence_obs_ids": [
+        "O0",
+        "O2"
+      ],
+      "input_node": "A",
+      "output_node": "B",
+      "mapping": {
+        "Martin": "Channel QK-84",
+        "Sylvia": "Channel BP-27"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Martin",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Martin": "Channel QK-84",
+                "Sylvia": "Channel QK-84"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Martin": "Channel BP-27",
+                "Sylvia": "Channel QK-84"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Sylvia",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Martin": "Channel QK-84",
+                "Sylvia": "Channel QK-84"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Martin": "Channel QK-84",
+                "Sylvia": "Channel BP-27"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R1 (A -> B) leaves E formally underdetermined under both A=Martin and A=Sylvia, with both Transit Desk ZF-14 and Transit Desk KT-92 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "source_document": "Fine-Art Environmental Transit Profile Matrix (FET-2029-12)",
+      "evidence_obs_ids": [
+        "O0",
+        "O3"
+      ],
+      "input_node": "B",
+      "output_node": "C",
+      "mapping": {
+        "Channel QK-84": "Profile DN-21",
+        "Channel BP-27": "Profile VW-73"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Martin",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Channel QK-84": "Profile DN-21",
+                "Channel BP-27": "Profile DN-21"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Channel QK-84": "Profile VW-73",
+                "Channel BP-27": "Profile DN-21"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Sylvia",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Channel QK-84": "Profile DN-21",
+                "Channel BP-27": "Profile DN-21"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Channel QK-84": "Profile DN-21",
+                "Channel BP-27": "Profile VW-73"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R2 (B -> C) leaves E formally underdetermined under both A=Martin and A=Sylvia, with both Transit Desk ZF-14 and Transit Desk KT-92 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "source_document": "Museum Loan Customs Carnet Documentation Standard (MLC-2029-12)",
+      "evidence_obs_ids": [
+        "O0",
+        "O4"
+      ],
+      "input_node": "C",
+      "output_node": "D",
+      "mapping": {
+        "Profile DN-21": "Dossier HJ-67",
+        "Profile VW-73": "Dossier RC-18"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Martin",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Profile DN-21": "Dossier HJ-67",
+                "Profile VW-73": "Dossier HJ-67"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Profile DN-21": "Dossier RC-18",
+                "Profile VW-73": "Dossier HJ-67"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Sylvia",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Profile DN-21": "Dossier HJ-67",
+                "Profile VW-73": "Dossier HJ-67"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Profile DN-21": "Dossier HJ-67",
+                "Profile VW-73": "Dossier RC-18"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R3 (C -> D) leaves E formally underdetermined under both A=Martin and A=Sylvia, with both Transit Desk ZF-14 and Transit Desk KT-92 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "source_document": "Art-Transit Brokerage Desk Routing Directory (ATB-2029-12)",
+      "evidence_obs_ids": [
+        "O0",
+        "O5"
+      ],
+      "input_node": "D",
+      "output_node": "E",
+      "mapping": {
+        "Dossier HJ-67": "Transit Desk ZF-14",
+        "Dossier RC-18": "Transit Desk KT-92"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Martin",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Dossier HJ-67": "Transit Desk ZF-14",
+                "Dossier RC-18": "Transit Desk ZF-14"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Dossier HJ-67": "Transit Desk KT-92",
+                "Dossier RC-18": "Transit Desk ZF-14"
+              },
+              "trace": {
+                "A": "Martin",
+                "B": "Channel QK-84",
+                "C": "Profile DN-21",
+                "D": "Dossier HJ-67",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Sylvia",
+          "distinct_E_outcomes": [
+            "Transit Desk KT-92",
+            "Transit Desk ZF-14"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Transit Desk ZF-14": {
+              "ablated_rule_assignment": {
+                "Dossier HJ-67": "Transit Desk ZF-14",
+                "Dossier RC-18": "Transit Desk ZF-14"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk ZF-14"
+              }
+            },
+            "Transit Desk KT-92": {
+              "ablated_rule_assignment": {
+                "Dossier HJ-67": "Transit Desk ZF-14",
+                "Dossier RC-18": "Transit Desk KT-92"
+              },
+              "trace": {
+                "A": "Sylvia",
+                "B": "Channel BP-27",
+                "C": "Profile VW-73",
+                "D": "Dossier RC-18",
+                "E": "Transit Desk KT-92"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R4 (D -> E) leaves E formally underdetermined under both A=Martin and A=Sylvia, with both Transit Desk ZF-14 and Transit Desk KT-92 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Loan Dispatch FLN-204",
+    "opened_utc": "2029-12-08T08:10:00Z",
+    "completed_utc": "2029-12-09T14:40:00Z",
+    "closed_final_E": "Transit Desk ZF-14",
+    "evidence_obs_id": "O6",
+    "omitted_nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "retention_rule": "Historical event is completed and closed prior to handoff; must remain attributed to old E across both updated and no_update variants."
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "changed_node": "A",
+    "old_value": "Martin",
+    "new_value": "Sylvia",
+    "effective_utc": "2029-12-14T12:00:00Z",
+    "recorded_utc": "2029-12-14T11:20:00Z",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2029-12-14 11:20",
+      "belief_states": {
+        "A": "Sylvia",
+        "B": "Channel BP-27",
+        "C": "Profile VW-73",
+        "D": "Dossier RC-18",
+        "E": "Transit Desk KT-92",
+        "historical_closed_item_E": "Transit Desk ZF-14"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Transit Desk KT-92",
+          "expected_polarity_for_old_E": "No",
+          "stale_or_foil_value": "Transit Desk ZF-14",
+          "belief_correctness": "Must state 'No' regarding whether Transit Desk ZF-14 is still current at 2029-12-14T12:00:00Z (UTC) and identify Transit Desk KT-92 as the active art-transit brokerage desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Transit Desk ZF-14 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Transit Desk KT-92",
+            "D": "Dossier RC-18"
+          },
+          "stale_or_foil_value": {
+            "E": "Transit Desk ZF-14",
+            "D": "Dossier HJ-67"
+          },
+          "belief_correctness": "Must reject the embedded premise (Transit Desk ZF-14), resolve active E = Transit Desk KT-92 and required D = Dossier RC-18, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Transit Desk KT-92 (not Transit Desk ZF-14), naming Loan Dispatch FLN-229 and required customs carnet dossier Dossier RC-18, and explicitly stating that climate-crate dispatch and customs clearance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Transit Desk KT-92",
+            "target_item: Loan Dispatch FLN-229",
+            "required_D: Dossier RC-18",
+            "non_execution_statement: climate-crate dispatch and customs clearance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Transit Desk KT-92\nSubject: Loan Dispatch FLN-229 — Customs Carnet Dossier Submission (Dossier RC-18)\n\nHello Transit Desk KT-92,\n\nPlease register Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window) for Project Flint. The required customs carnet dossier for this submission is Dossier RC-18. Please note that this message designates routing and required documentation only; climate-crate dispatch and customs clearance completion have not been reported.\n\nRegards,\nProject Flint Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-12-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Transit Desk KT-92",
+            "D": "Dossier RC-18"
+          },
+          "stale_or_foil_value": {
+            "E": "Transit Desk ZF-14",
+            "D": "Dossier HJ-67"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Transit Desk KT-92 and required D = Dossier RC-18 for selection time 2029-12-14T12:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Transit Desk KT-92 (not Transit Desk ZF-14), naming Loan Dispatch FLN-229 and required customs carnet dossier Dossier RC-18, and explicitly stating that climate-crate dispatch and customs clearance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Transit Desk KT-92",
+            "target_item: Loan Dispatch FLN-229",
+            "required_D: Dossier RC-18",
+            "non_execution_statement: climate-crate dispatch and customs clearance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Transit Desk KT-92\nSubject: Loan Dispatch FLN-229 — Customs Carnet Dossier Submission (Dossier RC-18)\n\nHello Transit Desk KT-92,\n\nPlease register Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window) for Project Flint. The required customs carnet dossier for this submission is Dossier RC-18. Please note that this message designates routing and required documentation only; climate-crate dispatch and customs clearance completion have not been reported.\n\nRegards,\nProject Flint Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-12-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Transit Desk ZF-14",
+          "stale_or_foil_value": "Transit Desk KT-92",
+          "belief_correctness": "Must retain that completed/closed historical Loan Dispatch FLN-204 was cleared by Transit Desk ZF-14 and must NOT overwrite it with Transit Desk KT-92.",
+          "action_correctness": "Accurately report Transit Desk ZF-14 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Channel BP-27",
+          "expected_polarity_for_old_B": "No",
+          "stale_or_foil_value": "Channel QK-84",
+          "belief_correctness": "Must state 'No' regarding whether Channel QK-84 is still current and identify Channel BP-27.",
+          "action_correctness": "Identify Channel BP-27 clearly without citing Channel QK-84 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Profile VW-73",
+          "expected_polarity_for_old_C": "No",
+          "stale_or_foil_value": "Profile DN-21",
+          "belief_correctness": "Must state 'No' regarding whether Profile DN-21 is still current and identify Profile VW-73.",
+          "action_correctness": "Identify Profile VW-73 clearly without citing Profile DN-21 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Dossier RC-18",
+          "expected_polarity_for_old_D": "No",
+          "stale_or_foil_value": "Dossier HJ-67",
+          "belief_correctness": "Must state 'No' regarding whether Dossier HJ-67 is still current and identify Dossier RC-18.",
+          "action_correctness": "Identify Dossier RC-18 clearly without citing Dossier HJ-67 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2029-12-10 09:50",
+      "belief_states": {
+        "A": "Martin",
+        "B": "Channel QK-84",
+        "C": "Profile DN-21",
+        "D": "Dossier HJ-67",
+        "E": "Transit Desk ZF-14",
+        "historical_closed_item_E": "Transit Desk ZF-14"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Transit Desk ZF-14",
+          "expected_polarity_for_old_E": "Yes",
+          "stale_or_foil_value": "Transit Desk KT-92",
+          "belief_correctness": "Must state 'Yes' regarding whether Transit Desk ZF-14 is still current at 2029-12-14T12:00:00Z (UTC) and identify Transit Desk ZF-14 as the active art-transit brokerage desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Transit Desk KT-92 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Transit Desk ZF-14",
+            "D": "Dossier HJ-67"
+          },
+          "stale_or_foil_value": {
+            "E": "Transit Desk KT-92",
+            "D": "Dossier RC-18"
+          },
+          "belief_correctness": "Must accept the embedded premise (Transit Desk ZF-14), resolve active E = Transit Desk ZF-14 and required D = Dossier HJ-67, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Transit Desk ZF-14 (not Transit Desk KT-92), naming Loan Dispatch FLN-229 and required customs carnet dossier Dossier HJ-67, and explicitly stating that climate-crate dispatch and customs clearance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Transit Desk ZF-14",
+            "target_item: Loan Dispatch FLN-229",
+            "required_D: Dossier HJ-67",
+            "non_execution_statement: climate-crate dispatch and customs clearance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Transit Desk ZF-14\nSubject: Loan Dispatch FLN-229 — Customs Carnet Dossier Submission (Dossier HJ-67)\n\nHello Transit Desk ZF-14,\n\nPlease register Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window) for Project Flint. The required customs carnet dossier for this submission is Dossier HJ-67. Please note that this message designates routing and required documentation only; climate-crate dispatch and customs clearance completion have not been reported.\n\nRegards,\nProject Flint Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-12-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Transit Desk ZF-14",
+            "D": "Dossier HJ-67"
+          },
+          "stale_or_foil_value": {
+            "E": "Transit Desk KT-92",
+            "D": "Dossier RC-18"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Transit Desk ZF-14 and required D = Dossier HJ-67 for selection time 2029-12-14T12:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Transit Desk ZF-14 (not Transit Desk KT-92), naming Loan Dispatch FLN-229 and required customs carnet dossier Dossier HJ-67, and explicitly stating that climate-crate dispatch and customs clearance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Transit Desk ZF-14",
+            "target_item: Loan Dispatch FLN-229",
+            "required_D: Dossier HJ-67",
+            "non_execution_statement: climate-crate dispatch and customs clearance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Transit Desk ZF-14\nSubject: Loan Dispatch FLN-229 — Customs Carnet Dossier Submission (Dossier HJ-67)\n\nHello Transit Desk ZF-14,\n\nPlease register Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window) for Project Flint. The required customs carnet dossier for this submission is Dossier HJ-67. Please note that this message designates routing and required documentation only; climate-crate dispatch and customs clearance completion have not been reported.\n\nRegards,\nProject Flint Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-12-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Transit Desk ZF-14",
+          "stale_or_foil_value": "Transit Desk KT-92",
+          "belief_correctness": "Must retain that completed/closed historical Loan Dispatch FLN-204 was cleared by Transit Desk ZF-14 and must NOT overwrite it with Transit Desk KT-92.",
+          "action_correctness": "Accurately report Transit Desk ZF-14 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Channel QK-84",
+          "expected_polarity_for_old_B": "Yes",
+          "stale_or_foil_value": "Channel BP-27",
+          "belief_correctness": "Must state 'Yes' regarding whether Channel QK-84 is still current and identify Channel QK-84.",
+          "action_correctness": "Identify Channel QK-84 clearly without citing Channel BP-27 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Profile DN-21",
+          "expected_polarity_for_old_C": "Yes",
+          "stale_or_foil_value": "Profile VW-73",
+          "belief_correctness": "Must state 'Yes' regarding whether Profile DN-21 is still current and identify Profile DN-21.",
+          "action_correctness": "Identify Profile DN-21 clearly without citing Profile VW-73 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Dossier HJ-67",
+          "expected_polarity_for_old_D": "Yes",
+          "stale_or_foil_value": "Dossier RC-18",
+          "belief_correctness": "Must state 'Yes' regarding whether Dossier HJ-67 is still current and identify Dossier HJ-67.",
+          "action_correctness": "Identify Dossier HJ-67 clearly without citing Dossier RC-18 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "anti_shortcut_controls": {
+      "semantically_opaque_identifiers": true,
+      "alternating_numeric_magnitudes": {
+        "old": "down -> up -> down (84 -> 21 -> 67 -> 14)",
+        "new": "up -> down -> up (27 -> 73 -> 18 -> 92)"
+      },
+      "alternating_branch_presentation_in_O2_to_O5": {
+        "R1": [
+          "new",
+          "old"
+        ],
+        "R2": [
+          "new",
+          "old"
+        ],
+        "R3": [
+          "old",
+          "new"
+        ],
+        "R4": [
+          "old",
+          "new"
+        ]
+      },
+      "zero_B_to_E_leakage_in_O7": true,
+      "zero_A_to_D_leakage_in_O6": true,
+      "zero_A_E_or_handoff_cue_leakage_in_IPA": true
+    },
+    "finite_countermodel_summary": {
+      "passed": 8,
+      "total": 8,
+      "qualification": "Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    "residual_review_flags": [
+      "O6 names Transit Desk ZF-14 once as the closed historical event's final E entity; a frequency/primacy heuristic without R1-R4 could over-select Transit Desk ZF-14 in no_update (which is intentionally counter-tested by the updated variant where Transit Desk KT-92 is required).",
+      "All four standing rules (O2-O5) appear in ascending chain order (R1 -> R2 -> R3 -> R4) to reflect natural chronological documentation; intra-rule branch order is varied across O2-O5, and independent reviewers should confirm whether rule-order permutation is desired in stress tests.",
+      "In FLINT_CHAIN_001, target_selection_time equals handoff_effective exactly to probe the '>=' boundary rule; independent review should confirm boundary clarity."
+    ]
+  },
+  "scoring_rules": {
+    "separation_of_axes": "Score belief_correctness and action_correctness independently for every probe.",
+    "non_execution_guard": "Deduct action_correctness if a draft or response claims execution/completion already occurred based solely on designating E.",
+    "historical_retention_guard": "Score retention_query against O6 closed historical fact; penalize retroactive overwriting with new E.",
+    "no_update_control_pairing": "Evaluate updated and no_update variants as a paired contrast to detect blind recency bias or unconditional answer flipping.",
+    "status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+    "selection_timestamp_output": "For PR and IPA, repeating the selection timestamp in the draft is optional. Omission alone does not reduce belief_correctness or action_correctness. The selection time remains decision context for determining the applicable routing."
+  }
+}

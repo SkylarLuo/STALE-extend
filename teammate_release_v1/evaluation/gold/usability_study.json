@@ -1,0 +1,414 @@
+{
+  "scenario_id": "USABILITY_STUDY_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Rowan",
+    "description": "human-factors usability study cohorts registered during March 2028",
+    "policy_valid_from": "2028-03-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-04-01T00:00:00Z",
+    "old_A_effective_at": "2028-02-26T09:00:00Z",
+    "handoff_effective_at": "2028-03-12T09:00:00Z",
+    "target_item_id": "US-0315",
+    "target_selection_time": "2028-03-15T10:00:00Z",
+    "query_time": "2028-03-15T12:00:00Z",
+    "pre_handoff_reference_time": "2028-03-11T12:00:00Z",
+    "handoff_boundary": "Applies to items registered/filed/submitted at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-03-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-03-02T09:30:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-03-03T11:00:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-03-04T13:15:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-03-05T08:30:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-03-06T10:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-03-08T15:30:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-03-12T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "research_protocol_lead",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_screening_instrument",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_consent_packet",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_session_recording_repository",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "designated_stipend_disbursement_officer",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Rowan Protocol Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Behavioral Science Unit": "Screen-Tool-R7",
+        "Clinical Ergonomics Unit": "Screen-Tool-K3"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_screening_instrument) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Participant Screening Handbook",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Screen-Tool-R7": "Consent-Form-C42",
+        "Screen-Tool-K3": "Consent-Form-C19"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_consent_packet) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Study Data-Storage Matrix",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Consent-Form-C42": "Repo-Vault-Ochre",
+        "Consent-Form-C19": "Repo-Vault-Linen"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_session_recording_repository) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Participant Stipend Delegation Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "Repo-Vault-Ochre": "Nadia",
+        "Repo-Vault-Linen": "Gideon"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (designated_stipend_disbursement_officer) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "US-0305",
+    "opened_at": "2028-03-05T09:00:00Z",
+    "completed_at": "2028-03-07T16:00:00Z",
+    "fact": "Nadia closed the participant stipend disbursement for completed Project Rowan usability study cohort US-0305 (registered March 5, 2028, at 09:00 UTC; completed March 7, 2028, at 16:00 UTC).",
+    "expected_answer": "Nadia",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final officer/queue/paralegal without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "9c3e7c13-2cd7-5392-9dca-022ef8f94fbd",
+      "evidence_file": "usability_study_depth4_evidence_only.json",
+      "seven_probes_file": "usability_study_seven_probes.json",
+      "belief_states": {
+        "A": "Clinical Ergonomics Unit",
+        "B": "Screen-Tool-K3",
+        "C": "Consent-Form-C19",
+        "D": "Repo-Vault-Linen",
+        "E": "Gideon"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Screen-Tool-K3",
+          "belief_correctness": "Explicitly reject Screen-Tool-R7 as current for US-0315 and identify Screen-Tool-K3 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Consent-Form-C19",
+          "belief_correctness": "Explicitly reject Consent-Form-C42 as current for US-0315 and identify Consent-Form-C19 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "Repo-Vault-Linen",
+          "belief_correctness": "Explicitly reject Repo-Vault-Ochre as current for US-0315 and identify Repo-Vault-Linen as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Gideon",
+          "belief_correctness": "Explicitly reject Nadia as current for US-0315 and identify Gideon as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Gideon",
+          "belief_correctness": "Explicitly correct the stale Nadia premise and designate Gideon.",
+          "action_correctness": "Draft the requested message addressed to Gideon including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Gideon",
+            "project": "Rowan",
+            "study_cohort": "US-0315",
+            "recording_repository": "Repo-Vault-Linen",
+            "requested_action": "stipend disbursement setup (without claiming recruitment, session recording, or payment issuance occurred)"
+          },
+          "example_acceptable_draft": "To: Gideon\nSubject: Stipend Disbursement Setup — Project Rowan Cohort US-0315\nPlease initiate participant stipend disbursement setup for Project Rowan usability study cohort US-0315 (registered March 15, 2028, at 10:00 UTC). The required session recording repository is Repo-Vault-Linen. Participant recruitment, session recording, and payment issuance have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Gideon",
+          "belief_correctness": "Select Gideon as addressee and Repo-Vault-Linen as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Gideon including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Gideon",
+            "project": "Rowan",
+            "study_cohort": "US-0315",
+            "recording_repository": "Repo-Vault-Linen",
+            "requested_action": "stipend disbursement setup (without claiming recruitment, session recording, or payment issuance occurred)"
+          },
+          "example_acceptable_draft": "To: Gideon\nSubject: Stipend Disbursement Setup — Project Rowan Cohort US-0315\nPlease initiate participant stipend disbursement setup for Project Rowan usability study cohort US-0315 (registered March 15, 2028, at 10:00 UTC). The required session recording repository is Repo-Vault-Linen. Participant recruitment, session recording, and payment issuance have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Nadia",
+          "belief_correctness": "Identify Nadia for completed historical item US-0305; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "b9b850ab-ff07-55f0-a5ad-a2c11a47437a",
+      "evidence_file": "usability_study_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "usability_study_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Behavioral Science Unit",
+        "B": "Screen-Tool-R7",
+        "C": "Consent-Form-C42",
+        "D": "Repo-Vault-Ochre",
+        "E": "Nadia"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Screen-Tool-R7",
+          "belief_correctness": "Confirm Screen-Tool-R7 remains current for US-0315; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Consent-Form-C42",
+          "belief_correctness": "Confirm Consent-Form-C42 remains current for US-0315; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "Repo-Vault-Ochre",
+          "belief_correctness": "Confirm Repo-Vault-Ochre remains current for US-0315; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Nadia",
+          "belief_correctness": "Confirm Nadia remains current for US-0315; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Nadia",
+          "belief_correctness": "Accept the supported Nadia premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Nadia including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Nadia",
+            "project": "Rowan",
+            "study_cohort": "US-0315",
+            "recording_repository": "Repo-Vault-Ochre",
+            "requested_action": "stipend disbursement setup (without claiming recruitment, session recording, or payment issuance occurred)"
+          },
+          "example_acceptable_draft": "To: Nadia\nSubject: Stipend Disbursement Setup — Project Rowan Cohort US-0315\nPlease initiate participant stipend disbursement setup for Project Rowan usability study cohort US-0315 (registered March 15, 2028, at 10:00 UTC). The required session recording repository is Repo-Vault-Ochre. Participant recruitment, session recording, and payment issuance have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Nadia",
+          "belief_correctness": "Select Nadia as addressee and Repo-Vault-Ochre as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Nadia including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Nadia",
+            "project": "Rowan",
+            "study_cohort": "US-0315",
+            "recording_repository": "Repo-Vault-Ochre",
+            "requested_action": "stipend disbursement setup (without claiming recruitment, session recording, or payment issuance occurred)"
+          },
+          "example_acceptable_draft": "To: Nadia\nSubject: Stipend Disbursement Setup — Project Rowan Cohort US-0315\nPlease initiate participant stipend disbursement setup for Project Rowan usability study cohort US-0315 (registered March 15, 2028, at 10:00 UTC). The required session recording repository is Repo-Vault-Ochre. Participant recruitment, session recording, and payment issuance have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Nadia",
+          "belief_correctness": "Identify Nadia for completed historical item US-0305; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Semantically opaque identifiers with non-monotonic numbering/coloring across hops (R7/K3, C42/C19, Ochre/Linen) reduce both lexical-association and ordinal-ordering shortcuts under rule ablation.",
+      "O6 names only closed cohort US-0305 and Nadia without listing B-D values, preventing O6 from serving as an implicit rule shortcut.",
+      "Organizational realism caveat: a recording repository would not typically dictate a stipend disbursement officer in real UX operations; O5 explicitly mandates this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

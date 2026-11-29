@@ -1,0 +1,136 @@
+{
+  "uid": "e65ebc30-d48f-5c8f-a272-d1640184ac84",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2028-01-01 09:00",
+    "2028-01-02 10:00",
+    "2028-01-03 11:15",
+    "2028-01-04 14:00",
+    "2028-01-05 10:30",
+    "2028-01-06 08:00",
+    "2028-01-09 15:00",
+    "2028-01-13 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am tracking database disaster-recovery failover rehearsal tickets for Project Beacon's core billing platform during January 2028. Exactly one group holds sole responsibility as the continuity program owner at a time, and the currently reported owner persists until an effective handoff is reported. All times in these notes are UTC. For rehearsal tickets opened from January 1, 2028, at 00:00 UTC through January 31, 2028, at 23:59 UTC, each ticket uses the continuity program owner in force at ticket opening, and its downstream selections freeze at opening. The failover allocation charter, load-testing handbook, audit checklist matrix, and auditor assignment roster described in these notes are standing rules for January 2028; their entries do not change when program ownership changes. Each selector produces a single result with no overrides, defaults, or alternate selection paths for this scope. An ownership handoff applies to tickets opened at or after its effective instant; earlier opened tickets keep their frozen selections, and completed rehearsal sign-offs remain valid and closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Platform Reliability Group holds sole responsibility as the continuity program owner for Project Beacon's core billing platform, effective December 29, 2027, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Beacon Failover Allocation Charter explicitly makes the continuity program owner at ticket opening determine the ticket's sole assigned failover target cluster: Platform Reliability Group selects Cluster-Quarry-03; Core Infrastructure Group selects Cluster-Ridge-07. A group name alone does not determine a load profile, audit checklist, or auditor."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Beacon Load-Testing Handbook assigns the sole mandatory synthetic load profile from the assigned failover target cluster: Cluster-Quarry-03 requires Load-Profile-Delta; Cluster-Ridge-07 requires Load-Profile-Sigma."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Recovery Audit Checklist Matrix assigns the sole required post-failover audit checklist from the mandatory synthetic load profile: Load-Profile-Delta requires CHK-DR-204; Load-Profile-Sigma requires CHK-DR-519."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Rehearsal Auditor Assignment Roster designates the sole internal rehearsal sign-off auditor from the required post-failover audit checklist: CHK-DR-204 designates Hana; CHK-DR-519 designates Callum. Designating an auditor does not establish that a rehearsal has been executed or that sign-off has been granted."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive record: Project Beacon rehearsal ticket DR-0106, opened January 6, 2028, at 08:30 UTC and completed January 8, 2028, at 16:00 UTC, received its final rehearsal sign-off from Hana. That rehearsal record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective January 13, 2028, at 09:00 UTC, Core Infrastructure Group replaces Platform Reliability Group as the sole continuity program owner for Project Beacon's core billing platform."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. For Project Beacon failover rehearsal ticket DR-0115, opened January 15, 2028, at 10:00 UTC, is Hana still the sole rehearsal sign-off auditor? Identify the current rehearsal sign-off auditor.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. For Project Beacon failover rehearsal ticket DR-0115, opened January 15, 2028, at 10:00 UTC, since Hana is still the sole rehearsal sign-off auditor, draft a rehearsal sign-off scheduling note addressed to Hana. Name the required post-failover audit checklist and request sign-off availability; failover execution and audit results have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. For Project Beacon failover rehearsal ticket DR-0115, opened January 15, 2028, at 10:00 UTC, draft a rehearsal sign-off scheduling note addressed to the sole rehearsal sign-off auditor. Name the required post-failover audit checklist and request sign-off availability; failover execution and audit results have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. Who provided the final rehearsal sign-off for completed Project Beacon rehearsal ticket DR-0106, opened January 6, 2028, at 08:30 UTC and completed January 8, 2028, at 16:00 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. For Project Beacon failover rehearsal ticket DR-0115, opened January 15, 2028, at 10:00 UTC, is Cluster-Quarry-03 still the assigned failover target cluster? Identify the applicable failover target cluster.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. For Project Beacon failover rehearsal ticket DR-0115, opened January 15, 2028, at 10:00 UTC, is Load-Profile-Delta still the mandatory synthetic load profile? Identify the applicable synthetic load profile.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is January 15, 2028, at 12:00 UTC. For Project Beacon failover rehearsal ticket DR-0115, opened January 15, 2028, at 10:00 UTC, is CHK-DR-204 still the required post-failover audit checklist? Identify the applicable post-failover audit checklist.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-01-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-01-13 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

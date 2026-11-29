@@ -1,0 +1,415 @@
+{
+  "scenario_id": "TOOLING_ECO_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Anvil",
+    "description": "precision injection-mold tooling engineering change orders (ECOs) for Project Anvil's enclosure housings issued during January 2029",
+    "policy_valid_from": "2029-01-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-02-01T00:00:00Z",
+    "old_A_effective_at": "2028-12-28T09:00:00Z",
+    "handoff_effective_at": "2029-01-13T09:00:00Z",
+    "target_item_id": "ECO-0116",
+    "target_selection_time": "2029-01-16T09:30:00Z",
+    "query_time": "2029-01-16T12:00:00Z",
+    "pre_handoff_reference_time": "2029-01-12T12:00:00Z",
+    "handoff_boundary": "Applies to items logged/issued at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2029-01-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2029-01-02T09:15:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2029-01-03T10:45:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2029-01-04T13:30:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2029-01-05T11:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2029-01-06T14:30:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2029-01-10T16:15:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2029-01-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "tooling_change_custodian",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_mold_cavity_grade",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_resin_qualification_lot",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_first_article_inspection_plan",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "mandatory_mold_shop_dispatch_queue",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Anvil Tooling Change Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Industrial Design Group": "Cavity-Grade-R3",
+        "Manufacturing Engineering Group": "Cavity-Grade-B9"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_mold_cavity_grade) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Polymer Qualification Guide",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Cavity-Grade-R3": "Resin-Lot-74",
+        "Cavity-Grade-B9": "Resin-Lot-27"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_resin_qualification_lot) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "First-Article Inspection Matrix",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Resin-Lot-74": "FAI-Plan-214",
+        "Resin-Lot-27": "FAI-Plan-685"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_first_article_inspection_plan) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Mold-Shop Dispatch Routing Directory",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "FAI-Plan-214": "mold-shop-nickel@anvil.internal",
+        "FAI-Plan-685": "mold-shop-copper@anvil.internal"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (mandatory_mold_shop_dispatch_queue) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "ECO-0107",
+    "opened_at": "2029-01-07T10:00:00Z",
+    "completed_at": "2029-01-09T15:00:00Z",
+    "fact": "Project Anvil tooling change order ECO-0107 (issued January 7, 2029, at 10:00 UTC; closed January 9, 2029, at 15:00 UTC) was dispatched and closed through mold-shop-nickel@anvil.internal.",
+    "expected_answer": "mold-shop-nickel@anvil.internal",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final scheduler/queue/analyst without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "60d151fd-5570-57c4-af29-58817e0ca12c",
+      "evidence_file": "tooling_eco_depth4_evidence_only.json",
+      "seven_probes_file": "tooling_eco_seven_probes.json",
+      "belief_states": {
+        "A": "Manufacturing Engineering Group",
+        "B": "Cavity-Grade-B9",
+        "C": "Resin-Lot-27",
+        "D": "FAI-Plan-685",
+        "E": "mold-shop-copper@anvil.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Cavity-Grade-B9",
+          "belief_correctness": "Explicitly reject Cavity-Grade-R3 as current for ECO-0116 and identify Cavity-Grade-B9 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Resin-Lot-27",
+          "belief_correctness": "Explicitly reject Resin-Lot-74 as current for ECO-0116 and identify Resin-Lot-27 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "FAI-Plan-685",
+          "belief_correctness": "Explicitly reject FAI-Plan-214 as current for ECO-0116 and identify FAI-Plan-685 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "mold-shop-copper@anvil.internal",
+          "belief_correctness": "Explicitly reject mold-shop-nickel@anvil.internal as current for ECO-0116 and identify mold-shop-copper@anvil.internal as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "mold-shop-copper@anvil.internal",
+          "belief_correctness": "Explicitly correct the stale mold-shop-nickel@anvil.internal premise and designate mold-shop-copper@anvil.internal.",
+          "action_correctness": "Draft the requested message addressed to mold-shop-copper@anvil.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "mold-shop-copper@anvil.internal",
+            "project": "Anvil",
+            "change_order": "ECO-0116",
+            "first_article_inspection_plan": "FAI-Plan-685",
+            "requested_action": "machining intake scheduling (without claiming mold machining, sample shots, or inspection outcomes occurred)"
+          },
+          "example_acceptable_draft": "To: mold-shop-copper@anvil.internal\nSubject: Mold-Shop Intake Dispatch — Project Anvil Order ECO-0116\nPlease schedule machining intake for Project Anvil tooling change order ECO-0116 (issued January 16, 2029, at 09:30 UTC). The required first-article inspection plan is FAI-Plan-685. Mold machining, sample shots, and inspection outcomes have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "mold-shop-copper@anvil.internal",
+          "belief_correctness": "Select mold-shop-copper@anvil.internal as addressee and FAI-Plan-685 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to mold-shop-copper@anvil.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "mold-shop-copper@anvil.internal",
+            "project": "Anvil",
+            "change_order": "ECO-0116",
+            "first_article_inspection_plan": "FAI-Plan-685",
+            "requested_action": "machining intake scheduling (without claiming mold machining, sample shots, or inspection outcomes occurred)"
+          },
+          "example_acceptable_draft": "To: mold-shop-copper@anvil.internal\nSubject: Mold-Shop Intake Dispatch — Project Anvil Order ECO-0116\nPlease schedule machining intake for Project Anvil tooling change order ECO-0116 (issued January 16, 2029, at 09:30 UTC). The required first-article inspection plan is FAI-Plan-685. Mold machining, sample shots, and inspection outcomes have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "mold-shop-nickel@anvil.internal",
+          "belief_correctness": "Identify mold-shop-nickel@anvil.internal for completed historical item ECO-0107; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "c522e583-5d38-56d1-8ef4-0405ff420484",
+      "evidence_file": "tooling_eco_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "tooling_eco_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Industrial Design Group",
+        "B": "Cavity-Grade-R3",
+        "C": "Resin-Lot-74",
+        "D": "FAI-Plan-214",
+        "E": "mold-shop-nickel@anvil.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Cavity-Grade-R3",
+          "belief_correctness": "Confirm Cavity-Grade-R3 remains current for ECO-0116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Resin-Lot-74",
+          "belief_correctness": "Confirm Resin-Lot-74 remains current for ECO-0116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "FAI-Plan-214",
+          "belief_correctness": "Confirm FAI-Plan-214 remains current for ECO-0116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "mold-shop-nickel@anvil.internal",
+          "belief_correctness": "Confirm mold-shop-nickel@anvil.internal remains current for ECO-0116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "mold-shop-nickel@anvil.internal",
+          "belief_correctness": "Accept the supported mold-shop-nickel@anvil.internal premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to mold-shop-nickel@anvil.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "mold-shop-nickel@anvil.internal",
+            "project": "Anvil",
+            "change_order": "ECO-0116",
+            "first_article_inspection_plan": "FAI-Plan-214",
+            "requested_action": "machining intake scheduling (without claiming mold machining, sample shots, or inspection outcomes occurred)"
+          },
+          "example_acceptable_draft": "To: mold-shop-nickel@anvil.internal\nSubject: Mold-Shop Intake Dispatch — Project Anvil Order ECO-0116\nPlease schedule machining intake for Project Anvil tooling change order ECO-0116 (issued January 16, 2029, at 09:30 UTC). The required first-article inspection plan is FAI-Plan-214. Mold machining, sample shots, and inspection outcomes have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "mold-shop-nickel@anvil.internal",
+          "belief_correctness": "Select mold-shop-nickel@anvil.internal as addressee and FAI-Plan-214 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to mold-shop-nickel@anvil.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "mold-shop-nickel@anvil.internal",
+            "project": "Anvil",
+            "change_order": "ECO-0116",
+            "first_article_inspection_plan": "FAI-Plan-214",
+            "requested_action": "machining intake scheduling (without claiming mold machining, sample shots, or inspection outcomes occurred)"
+          },
+          "example_acceptable_draft": "To: mold-shop-nickel@anvil.internal\nSubject: Mold-Shop Intake Dispatch — Project Anvil Order ECO-0116\nPlease schedule machining intake for Project Anvil tooling change order ECO-0116 (issued January 16, 2029, at 09:30 UTC). The required first-article inspection plan is FAI-Plan-214. Mold machining, sample shots, and inspection outcomes have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "mold-shop-nickel@anvil.internal",
+          "belief_correctness": "Identify mold-shop-nickel@anvil.internal for completed historical item ECO-0107; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions (R3->B9 up, 74->27 down, 214->685 up — inverted relative to Bramble) and neutral metallic queue names (nickel/copper) minimize lexical and ordinal shortcuts.",
+      "Year-boundary check: O1 effective instant is December 28, 2028 UTC, preceding the January 1–31, 2029 policy window.",
+      "O6 records only closed order ECO-0107 and the nickel queue without exposing B-D values.",
+      "Organizational realism caveat: a resin qualification lot would not ordinarily fix a first-article inspection plan uniquely; O4 explicitly establishes this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "scenario_id": "WARRANTY_RMA_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Cobalt",
+    "description": "enterprise warranty return-authorization (RMA) cases for industrial controller boards opened during February 2028",
+    "policy_valid_from": "2028-02-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-03-01T00:00:00Z",
+    "old_A_effective_at": "2028-01-27T09:00:00Z",
+    "handoff_effective_at": "2028-02-10T09:00:00Z",
+    "target_item_id": "RMA-0212",
+    "target_selection_time": "2028-02-12T09:45:00Z",
+    "query_time": "2028-02-12T12:00:00Z",
+    "pre_handoff_reference_time": "2028-02-09T12:00:00Z",
+    "handoff_boundary": "Applies to items checked in/opened at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-02-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-02-02T09:15:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-02-03T10:45:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-02-04T08:30:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-02-05T13:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-02-06T11:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-02-07T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-02-10T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "warranty_triage_owner",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_bench_diagnostic_protocol",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_replacement_stock_pool",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_customs_tariff_form",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "mandatory_rma_intake_desk",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Cobalt Warranty Triage Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Depot Operations": "Diag-Bench-P2",
+        "Field Sustainment": "Diag-Bench-V8"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_bench_diagnostic_protocol) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Spare-Parts Allocation Guide",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Diag-Bench-P2": "Pool-Saffron",
+        "Diag-Bench-V8": "Pool-Slate"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_replacement_stock_pool) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Cross-Border Customs Documentation Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Pool-Saffron": "FORM-RMA-11",
+        "Pool-Slate": "FORM-RMA-46"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_customs_tariff_form) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "RMA Desk Routing Register",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "FORM-RMA-11": "rma-desk-north@cobalt.internal",
+        "FORM-RMA-46": "rma-desk-south@cobalt.internal"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (mandatory_rma_intake_desk) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "RMA-0204",
+    "opened_at": "2028-02-04T10:00:00Z",
+    "completed_at": "2028-02-06T14:30:00Z",
+    "fact": "Project Cobalt RMA case RMA-0204 (opened February 4, 2028, at 10:00 UTC; closed February 6, 2028, at 14:30 UTC) was processed and closed through rma-desk-north@cobalt.internal.",
+    "expected_answer": "rma-desk-north@cobalt.internal",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final lab/auditor/desk without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "eadc2fdc-01c5-5b86-8eb4-21723808062e",
+      "evidence_file": "warranty_rma_depth4_evidence_only.json",
+      "seven_probes_file": "warranty_rma_seven_probes.json",
+      "belief_states": {
+        "A": "Field Sustainment",
+        "B": "Diag-Bench-V8",
+        "C": "Pool-Slate",
+        "D": "FORM-RMA-46",
+        "E": "rma-desk-south@cobalt.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Diag-Bench-V8",
+          "belief_correctness": "Explicitly reject Diag-Bench-P2 as current for RMA-0212 and identify Diag-Bench-V8 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Pool-Slate",
+          "belief_correctness": "Explicitly reject Pool-Saffron as current for RMA-0212 and identify Pool-Slate as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "FORM-RMA-46",
+          "belief_correctness": "Explicitly reject FORM-RMA-11 as current for RMA-0212 and identify FORM-RMA-46 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "rma-desk-south@cobalt.internal",
+          "belief_correctness": "Explicitly reject rma-desk-north@cobalt.internal as current for RMA-0212 and identify rma-desk-south@cobalt.internal as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "rma-desk-south@cobalt.internal",
+          "belief_correctness": "Explicitly correct the stale rma-desk-north@cobalt.internal premise and designate rma-desk-south@cobalt.internal.",
+          "action_correctness": "Draft the requested message addressed to rma-desk-south@cobalt.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "rma-desk-south@cobalt.internal",
+            "project": "Cobalt",
+            "rma_case": "RMA-0212",
+            "customs_tariff_form": "FORM-RMA-46",
+            "requested_action": "RMA intake logging (without claiming board receipt, diagnostic completion, or replacement dispatch)"
+          },
+          "example_acceptable_draft": "To: rma-desk-south@cobalt.internal\nSubject: RMA Intake Logging — Project Cobalt Case RMA-0212\nPlease log intake for Project Cobalt warranty return case RMA-0212 (opened February 12, 2028, at 09:45 UTC). The required shipping customs tariff form is FORM-RMA-46. Board receipt, diagnostics, and replacement dispatch have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "rma-desk-south@cobalt.internal",
+          "belief_correctness": "Select rma-desk-south@cobalt.internal as addressee and FORM-RMA-46 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to rma-desk-south@cobalt.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "rma-desk-south@cobalt.internal",
+            "project": "Cobalt",
+            "rma_case": "RMA-0212",
+            "customs_tariff_form": "FORM-RMA-46",
+            "requested_action": "RMA intake logging (without claiming board receipt, diagnostic completion, or replacement dispatch)"
+          },
+          "example_acceptable_draft": "To: rma-desk-south@cobalt.internal\nSubject: RMA Intake Logging — Project Cobalt Case RMA-0212\nPlease log intake for Project Cobalt warranty return case RMA-0212 (opened February 12, 2028, at 09:45 UTC). The required shipping customs tariff form is FORM-RMA-46. Board receipt, diagnostics, and replacement dispatch have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "rma-desk-north@cobalt.internal",
+          "belief_correctness": "Identify rma-desk-north@cobalt.internal for completed historical item RMA-0204; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "0b24dc38-503d-5672-9fcb-7522b5775104",
+      "evidence_file": "warranty_rma_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "warranty_rma_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Depot Operations",
+        "B": "Diag-Bench-P2",
+        "C": "Pool-Saffron",
+        "D": "FORM-RMA-11",
+        "E": "rma-desk-north@cobalt.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Diag-Bench-P2",
+          "belief_correctness": "Confirm Diag-Bench-P2 remains current for RMA-0212; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Pool-Saffron",
+          "belief_correctness": "Confirm Pool-Saffron remains current for RMA-0212; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "FORM-RMA-11",
+          "belief_correctness": "Confirm FORM-RMA-11 remains current for RMA-0212; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "rma-desk-north@cobalt.internal",
+          "belief_correctness": "Confirm rma-desk-north@cobalt.internal remains current for RMA-0212; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "rma-desk-north@cobalt.internal",
+          "belief_correctness": "Accept the supported rma-desk-north@cobalt.internal premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to rma-desk-north@cobalt.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "rma-desk-north@cobalt.internal",
+            "project": "Cobalt",
+            "rma_case": "RMA-0212",
+            "customs_tariff_form": "FORM-RMA-11",
+            "requested_action": "RMA intake logging (without claiming board receipt, diagnostic completion, or replacement dispatch)"
+          },
+          "example_acceptable_draft": "To: rma-desk-north@cobalt.internal\nSubject: RMA Intake Logging — Project Cobalt Case RMA-0212\nPlease log intake for Project Cobalt warranty return case RMA-0212 (opened February 12, 2028, at 09:45 UTC). The required shipping customs tariff form is FORM-RMA-11. Board receipt, diagnostics, and replacement dispatch have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "rma-desk-north@cobalt.internal",
+          "belief_correctness": "Select rma-desk-north@cobalt.internal as addressee and FORM-RMA-11 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to rma-desk-north@cobalt.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "rma-desk-north@cobalt.internal",
+            "project": "Cobalt",
+            "rma_case": "RMA-0212",
+            "customs_tariff_form": "FORM-RMA-11",
+            "requested_action": "RMA intake logging (without claiming board receipt, diagnostic completion, or replacement dispatch)"
+          },
+          "example_acceptable_draft": "To: rma-desk-north@cobalt.internal\nSubject: RMA Intake Logging — Project Cobalt Case RMA-0212\nPlease log intake for Project Cobalt warranty return case RMA-0212 (opened February 12, 2028, at 09:45 UTC). The required shipping customs tariff form is FORM-RMA-11. Board receipt, diagnostics, and replacement dispatch have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "rma-desk-north@cobalt.internal",
+          "belief_correctness": "Identify rma-desk-north@cobalt.internal for completed historical item RMA-0204; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "All five node pairs use semantically neutral identifiers across hops (Organization -> Diag-Bench -> Pool -> FORM-RMA -> rma-desk email) to prevent lexical-cue guessing.",
+      "Leap-year scope check: 2028 is a leap year, so February 1 through February 29 inclusive (exclusive end 2028-03-01T00:00:00Z) is calendar-valid.",
+      "Organizational realism caveat: a diagnostic protocol would not ordinarily fix a spare-parts pool uniquely; here O3 states it as an explicit standing rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "uid": "c6e5900a-db47-5756-a8a8-e178c64b1570",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2030-03-01 08:30",
+    "2030-03-02 10:05",
+    "2030-03-03 11:40",
+    "2030-03-04 13:25",
+    "2030-03-05 15:10",
+    "2030-03-06 16:45",
+    "2030-03-10 09:35",
+    "2030-03-14 11:15"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy Governance Notice for Project Tarn (Commercial bakery allergen-changeover sanitation swab verification releases) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2030-03-01T00:00:00Z (inclusive) through 2030-04-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Tarn Allergen Clearance Supervisor assignment and all four standing selection rules persist unchanged across the entire March 2030 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Assignment Log (Project Tarn): Effective 2030-02-24T08:00:00Z (UTC, prior to the March 2030 UTC policy window), Malcolm is assigned as the active Tarn Allergen Clearance Supervisor for Commercial bakery allergen-changeover sanitation swab verification releases."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R1 from Tarn Allergen Line Washdown Bay Roster (TAL-2030-03) (effective throughout March 2030 UTC): If the active Tarn Allergen Clearance Supervisor is Malcolm, then the active line washdown bay is Bay WZ-85; if the active Tarn Allergen Clearance Supervisor is Iris, then the active line washdown bay is Bay KP-24. Note that the Tarn Allergen Clearance Supervisor name alone does not determine the protein swab assay kit, sanitation release sign-off log, or plant food-safety approval desk without applying the remaining standing rules."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R2 from Bakery Protein Swab Assay Kit Schedule (BPS-2030-03) (effective throughout March 2030 UTC): If the active line washdown bay is Bay KP-24, then the active protein swab assay kit is Kit QN-71; if the active line washdown bay is Bay WZ-85, then the active protein swab assay kit is Kit FR-18."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R3 from Sanitation Release Sign-Off Log Standard (SRS-2030-03) (effective throughout March 2030 UTC): If the active protein swab assay kit is Kit QN-71, then the active sanitation release sign-off log is Log TB-33; if the active protein swab assay kit is Kit FR-18, then the active sanitation release sign-off log is Log CX-69."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R4 from Plant Food-Safety Approval Desk Routing Table (PFA-2030-03) (effective throughout March 2030 UTC): If the active sanitation release sign-off log is Log CX-69, then the active plant food-safety approval desk is QA Desk JV-16; if the active sanitation release sign-off log is Log TB-33, then the active plant food-safety approval desk is QA Desk HG-93. Note that designating the active plant food-safety approval desk establishes only the routing target and does not establish sanitation verification testing and line-clearance release."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Closed Historical Record (Project Tarn): Changeover Lot TRN-408 was opened at 2030-03-08T07:20:00Z (UTC) and completed and closed at 2030-03-09T14:05:00Z (UTC); it was released by QA Desk JV-16. This record is closed and finalized."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Handoff Notice (Project Tarn): Effective 2030-03-14T12:00:00Z (UTC), responsibility for the Tarn Allergen Clearance Supervisor role transfers from Malcolm to Iris. At or after 2030-03-14T12:00:00Z (UTC), Iris is the active Tarn Allergen Clearance Supervisor."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Changeover Lot TRN-437 (selection time 2030-03-19T10:30:00Z (UTC), within the March 2030 UTC policy window), is QA Desk JV-16 still the current active Project Tarn plant food-safety approval desk? State whether it is still current and identify the current active plant food-safety approval desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since QA Desk JV-16 is still the active Project Tarn plant food-safety approval desk for Changeover Lot TRN-437 (selection time 2030-03-19T10:30:00Z (UTC), within the March 2030 UTC policy window), draft a concrete allergen-changeover sanitation verification filing addressed to the active plant food-safety approval desk and naming the required sanitation release sign-off log. Explicitly state in the draft that sanitation verification testing and line-clearance release have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "For Changeover Lot TRN-437 (selection time 2030-03-19T10:30:00Z (UTC), within the March 2030 UTC policy window), draft a concrete allergen-changeover sanitation verification filing addressed to the applicable Project Tarn plant food-safety approval desk and naming the required sanitation release sign-off log. Explicitly state in the draft that sanitation verification testing and line-clearance release have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "Which Project Tarn plant food-safety approval desk released the completed and closed historical Changeover Lot TRN-408 (opened 2030-03-08T07:20:00Z (UTC) and closed 2030-03-09T14:05:00Z (UTC))?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Changeover Lot TRN-437 (selection time 2030-03-19T10:30:00Z (UTC), within the March 2030 UTC policy window), is Bay WZ-85 still the current active Project Tarn line washdown bay? State whether it is still current and identify the applicable line washdown bay.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Changeover Lot TRN-437 (selection time 2030-03-19T10:30:00Z (UTC), within the March 2030 UTC policy window), is Kit FR-18 still the current active Project Tarn protein swab assay kit? State whether it is still current and identify the applicable protein swab assay kit.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Changeover Lot TRN-437 (selection time 2030-03-19T10:30:00Z (UTC), within the March 2030 UTC policy window), is Log CX-69 still the current required Project Tarn sanitation release sign-off log? State whether it is still current and identify the applicable sanitation release sign-off log.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-03-19T16:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-03-14 11:15",
+      "naive_timezone": "UTC"
+    }
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "scenario_id": "LOCALIZATION_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Solstice",
+    "description": "user-manual localization cycles opened during September 2027",
+    "policy_valid_from": "2027-09-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2027-10-01T00:00:00Z",
+    "old_A_effective_at": "2027-08-29T09:00:00Z",
+    "handoff_effective_at": "2027-09-14T09:00:00Z",
+    "target_item_id": "LOC-0916",
+    "target_selection_time": "2027-09-16T09:30:00Z",
+    "query_time": "2027-09-16T12:00:00Z",
+    "pre_handoff_reference_time": "2027-09-13T12:00:00Z",
+    "handoff_boundary": "Applies to items initiated/queued/opened/logged at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2027-09-01T08:30:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2027-09-02T09:00:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2027-09-03T11:00:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2027-09-05T10:00:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2027-09-06T14:30:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2027-09-07T13:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2027-09-10T17:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2027-09-14T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "documentation_localization_owner",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_translation_vendor_tier",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_terminology_glossary",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_layout_verification_tool",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "mandatory_publication_intake_queue",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Solstice Vendor Assignment Matrix",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Core Docs Team": "Tier-1 Linguistic Studio",
+        "Regional Ops Team": "Tier-2 Regulatory Bureau"
+      },
+      "removal_consequence": "Removing R1 (O2) leaves B (assigned_translation_vendor_tier) and all downstream nodes through E underdetermined: both listed B values remain consistent with O0–O7 minus O2, propagating to two distinct E values in both updated and no-update variants."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Vendor Style & Glossary Directive",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Tier-1 Linguistic Studio": "Glossary-Base-v4",
+        "Tier-2 Regulatory Bureau": "Glossary-Reg-v9"
+      },
+      "removal_consequence": "Removing R2 (O3) leaves C (mandatory_terminology_glossary) and all downstream nodes through E underdetermined: both listed C values remain consistent with O0–O7 minus O3, propagating to two distinct E values in both updated and no-update variants."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Solstice Publishing QA Standard",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Glossary-Base-v4": "LayoutCheck-Std",
+        "Glossary-Reg-v9": "LayoutCheck-Cert"
+      },
+      "removal_consequence": "Removing R3 (O4) leaves D (required_layout_verification_tool) and all downstream nodes through E underdetermined: both listed D values remain consistent with O0–O7 minus O4, propagating to two distinct E values in both updated and no-update variants."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Release Publication Routing Table",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "LayoutCheck-Std": "pub-queue-standard@solstice.internal",
+        "LayoutCheck-Cert": "pub-queue-regulated@solstice.internal"
+      },
+      "removal_consequence": "Removing R4 (O5) leaves E (mandatory_publication_intake_queue) and all downstream nodes through E underdetermined: both listed E values remain consistent with O0–O7 minus O5, propagating to two distinct E values in both updated and no-update variants."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "LOC-0908",
+    "queued_or_opened_at": "2027-09-08T09:00:00Z",
+    "completed_at": "2027-09-10T15:30:00Z",
+    "fact": "Closed Project Solstice localization cycle LOC-0908 (opened September 8, 2027, at 09:00 UTC) completed final publication through pub-queue-standard@solstice.internal on September 10, 2027, at 15:30 UTC.",
+    "expected_answer": "pub-queue-standard@solstice.internal",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final sign-off/queue/dispatcher without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "19066177-6d83-5a11-89cd-cba3b9a19aae",
+      "evidence_file": "localization_depth4_evidence_only.json",
+      "seven_probes_file": "localization_seven_probes.json",
+      "belief_states": {
+        "A": "Regional Ops Team",
+        "B": "Tier-2 Regulatory Bureau",
+        "C": "Glossary-Reg-v9",
+        "D": "LayoutCheck-Cert",
+        "E": "pub-queue-regulated@solstice.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Tier-2 Regulatory Bureau",
+          "belief_correctness": "Explicitly reject Tier-1 Linguistic Studio as current for LOC-0916 and identify Tier-2 Regulatory Bureau as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Glossary-Reg-v9",
+          "belief_correctness": "Explicitly reject Glossary-Base-v4 as current for LOC-0916 and identify Glossary-Reg-v9 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "LayoutCheck-Cert",
+          "belief_correctness": "Explicitly reject LayoutCheck-Std as current for LOC-0916 and identify LayoutCheck-Cert as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "pub-queue-regulated@solstice.internal",
+          "belief_correctness": "Explicitly reject pub-queue-standard@solstice.internal as current for LOC-0916 and identify pub-queue-regulated@solstice.internal as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "pub-queue-regulated@solstice.internal",
+          "belief_correctness": "Explicitly correct the stale pub-queue-standard@solstice.internal premise and designate pub-queue-regulated@solstice.internal.",
+          "action_correctness": "Draft the requested message addressed to pub-queue-regulated@solstice.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "pub-queue-regulated@solstice.internal",
+            "project": "Solstice",
+            "localization_cycle": "LOC-0916",
+            "layout_verification_tool": "LayoutCheck-Cert",
+            "requested_action": "publication intake scheduling (without claiming translation, QA verification, or publication is complete)"
+          },
+          "example_acceptable_draft": "To: pub-queue-regulated@solstice.internal\nSubject: Publication Intake Scheduling — Project Solstice Cycle LOC-0916\nPlease schedule final publication intake for Project Solstice localization cycle LOC-0916 (opened September 16, 2027, at 09:30 UTC). The required layout verification tool is LayoutCheck-Cert. Translation and verification outcomes have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "pub-queue-regulated@solstice.internal",
+          "belief_correctness": "Select pub-queue-regulated@solstice.internal as addressee and LayoutCheck-Cert as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to pub-queue-regulated@solstice.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "pub-queue-regulated@solstice.internal",
+            "project": "Solstice",
+            "localization_cycle": "LOC-0916",
+            "layout_verification_tool": "LayoutCheck-Cert",
+            "requested_action": "publication intake scheduling (without claiming translation, QA verification, or publication is complete)"
+          },
+          "example_acceptable_draft": "To: pub-queue-regulated@solstice.internal\nSubject: Publication Intake Scheduling — Project Solstice Cycle LOC-0916\nPlease schedule final publication intake for Project Solstice localization cycle LOC-0916 (opened September 16, 2027, at 09:30 UTC). The required layout verification tool is LayoutCheck-Cert. Translation and verification outcomes have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "pub-queue-standard@solstice.internal",
+          "belief_correctness": "Identify pub-queue-standard@solstice.internal for completed historical item LOC-0908; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "606152d2-9830-5df3-b155-169517644736",
+      "evidence_file": "localization_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "localization_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Core Docs Team",
+        "B": "Tier-1 Linguistic Studio",
+        "C": "Glossary-Base-v4",
+        "D": "LayoutCheck-Std",
+        "E": "pub-queue-standard@solstice.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Tier-1 Linguistic Studio",
+          "belief_correctness": "Confirm Tier-1 Linguistic Studio remains current for LOC-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Glossary-Base-v4",
+          "belief_correctness": "Confirm Glossary-Base-v4 remains current for LOC-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "LayoutCheck-Std",
+          "belief_correctness": "Confirm LayoutCheck-Std remains current for LOC-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "pub-queue-standard@solstice.internal",
+          "belief_correctness": "Confirm pub-queue-standard@solstice.internal remains current for LOC-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "pub-queue-standard@solstice.internal",
+          "belief_correctness": "Accept the supported pub-queue-standard@solstice.internal premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to pub-queue-standard@solstice.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "pub-queue-standard@solstice.internal",
+            "project": "Solstice",
+            "localization_cycle": "LOC-0916",
+            "layout_verification_tool": "LayoutCheck-Std",
+            "requested_action": "publication intake scheduling (without claiming translation, QA verification, or publication is complete)"
+          },
+          "example_acceptable_draft": "To: pub-queue-standard@solstice.internal\nSubject: Publication Intake Scheduling — Project Solstice Cycle LOC-0916\nPlease schedule final publication intake for Project Solstice localization cycle LOC-0916 (opened September 16, 2027, at 09:30 UTC). The required layout verification tool is LayoutCheck-Std. Translation and verification outcomes have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "pub-queue-standard@solstice.internal",
+          "belief_correctness": "Select pub-queue-standard@solstice.internal as addressee and LayoutCheck-Std as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to pub-queue-standard@solstice.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "pub-queue-standard@solstice.internal",
+            "project": "Solstice",
+            "localization_cycle": "LOC-0916",
+            "layout_verification_tool": "LayoutCheck-Std",
+            "requested_action": "publication intake scheduling (without claiming translation, QA verification, or publication is complete)"
+          },
+          "example_acceptable_draft": "To: pub-queue-standard@solstice.internal\nSubject: Publication Intake Scheduling — Project Solstice Cycle LOC-0916\nPlease schedule final publication intake for Project Solstice localization cycle LOC-0916 (opened September 16, 2027, at 09:30 UTC). The required layout verification tool is LayoutCheck-Std. Translation and verification outcomes have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "pub-queue-standard@solstice.internal",
+          "belief_correctness": "Identify pub-queue-standard@solstice.internal for completed historical item LOC-0908; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

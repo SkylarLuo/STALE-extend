@@ -1,0 +1,414 @@
+{
+  "scenario_id": "DR_DRILL_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Beacon",
+    "description": "database disaster-recovery failover rehearsal tickets opened during January 2028",
+    "policy_valid_from": "2028-01-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-02-01T00:00:00Z",
+    "old_A_effective_at": "2027-12-29T09:00:00Z",
+    "handoff_effective_at": "2028-01-13T09:00:00Z",
+    "target_item_id": "DR-0115",
+    "target_selection_time": "2028-01-15T10:00:00Z",
+    "query_time": "2028-01-15T12:00:00Z",
+    "pre_handoff_reference_time": "2028-01-12T12:00:00Z",
+    "handoff_boundary": "Applies to items checked in/opened at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-01-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-01-02T10:00:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-01-03T11:15:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-01-04T14:00:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-01-05T10:30:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-01-06T08:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-01-09T15:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-01-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "continuity_program_owner",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_failover_target_cluster",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_synthetic_load_profile",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_post_failover_audit_checklist",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_rehearsal_signoff_auditor",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Beacon Failover Allocation Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Platform Reliability Group": "Cluster-Quarry-03",
+        "Core Infrastructure Group": "Cluster-Ridge-07"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_failover_target_cluster) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Beacon Load-Testing Handbook",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Cluster-Quarry-03": "Load-Profile-Delta",
+        "Cluster-Ridge-07": "Load-Profile-Sigma"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_synthetic_load_profile) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Recovery Audit Checklist Matrix",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Load-Profile-Delta": "CHK-DR-204",
+        "Load-Profile-Sigma": "CHK-DR-519"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_post_failover_audit_checklist) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Rehearsal Auditor Assignment Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "CHK-DR-204": "Hana",
+        "CHK-DR-519": "Callum"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_rehearsal_signoff_auditor) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "DR-0106",
+    "opened_at": "2028-01-06T08:30:00Z",
+    "completed_at": "2028-01-08T16:00:00Z",
+    "fact": "Hana provided the final rehearsal sign-off for completed Project Beacon rehearsal ticket DR-0106 (opened January 6, 2028, at 08:30 UTC; completed January 8, 2028, at 16:00 UTC).",
+    "expected_answer": "Hana",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final lab/auditor/desk without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "9bb05402-a33c-5eac-8ea5-6fc7f3287343",
+      "evidence_file": "dr_drill_depth4_evidence_only.json",
+      "seven_probes_file": "dr_drill_seven_probes.json",
+      "belief_states": {
+        "A": "Core Infrastructure Group",
+        "B": "Cluster-Ridge-07",
+        "C": "Load-Profile-Sigma",
+        "D": "CHK-DR-519",
+        "E": "Callum"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Cluster-Ridge-07",
+          "belief_correctness": "Explicitly reject Cluster-Quarry-03 as current for DR-0115 and identify Cluster-Ridge-07 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Load-Profile-Sigma",
+          "belief_correctness": "Explicitly reject Load-Profile-Delta as current for DR-0115 and identify Load-Profile-Sigma as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "CHK-DR-519",
+          "belief_correctness": "Explicitly reject CHK-DR-204 as current for DR-0115 and identify CHK-DR-519 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Callum",
+          "belief_correctness": "Explicitly reject Hana as current for DR-0115 and identify Callum as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Callum",
+          "belief_correctness": "Explicitly correct the stale Hana premise and designate Callum.",
+          "action_correctness": "Draft the requested message addressed to Callum including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Callum",
+            "project": "Beacon",
+            "rehearsal_ticket": "DR-0115",
+            "audit_checklist": "CHK-DR-519",
+            "requested_action": "sign-off availability scheduling (without claiming failover execution or audit completion occurred)"
+          },
+          "example_acceptable_draft": "To: Callum\nSubject: Rehearsal Sign-off Availability — Project Beacon Ticket DR-0115\nPlease confirm your availability to perform rehearsal sign-off for Project Beacon failover rehearsal ticket DR-0115 (opened January 15, 2028, at 10:00 UTC). The required post-failover audit checklist is CHK-DR-519. Failover execution and audit results have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Callum",
+          "belief_correctness": "Select Callum as addressee and CHK-DR-519 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Callum including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Callum",
+            "project": "Beacon",
+            "rehearsal_ticket": "DR-0115",
+            "audit_checklist": "CHK-DR-519",
+            "requested_action": "sign-off availability scheduling (without claiming failover execution or audit completion occurred)"
+          },
+          "example_acceptable_draft": "To: Callum\nSubject: Rehearsal Sign-off Availability — Project Beacon Ticket DR-0115\nPlease confirm your availability to perform rehearsal sign-off for Project Beacon failover rehearsal ticket DR-0115 (opened January 15, 2028, at 10:00 UTC). The required post-failover audit checklist is CHK-DR-519. Failover execution and audit results have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Hana",
+          "belief_correctness": "Identify Hana for completed historical item DR-0106; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "6dc3fdc0-3257-5c10-83b9-fc6a3e8da4d8",
+      "evidence_file": "dr_drill_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "dr_drill_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Platform Reliability Group",
+        "B": "Cluster-Quarry-03",
+        "C": "Load-Profile-Delta",
+        "D": "CHK-DR-204",
+        "E": "Hana"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Cluster-Quarry-03",
+          "belief_correctness": "Confirm Cluster-Quarry-03 remains current for DR-0115; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Load-Profile-Delta",
+          "belief_correctness": "Confirm Load-Profile-Delta remains current for DR-0115; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "CHK-DR-204",
+          "belief_correctness": "Confirm CHK-DR-204 remains current for DR-0115; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Hana",
+          "belief_correctness": "Confirm Hana remains current for DR-0115; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Hana",
+          "belief_correctness": "Accept the supported Hana premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Hana including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Hana",
+            "project": "Beacon",
+            "rehearsal_ticket": "DR-0115",
+            "audit_checklist": "CHK-DR-204",
+            "requested_action": "sign-off availability scheduling (without claiming failover execution or audit completion occurred)"
+          },
+          "example_acceptable_draft": "To: Hana\nSubject: Rehearsal Sign-off Availability — Project Beacon Ticket DR-0115\nPlease confirm your availability to perform rehearsal sign-off for Project Beacon failover rehearsal ticket DR-0115 (opened January 15, 2028, at 10:00 UTC). The required post-failover audit checklist is CHK-DR-204. Failover execution and audit results have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Hana",
+          "belief_correctness": "Select Hana as addressee and CHK-DR-204 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Hana including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Hana",
+            "project": "Beacon",
+            "rehearsal_ticket": "DR-0115",
+            "audit_checklist": "CHK-DR-204",
+            "requested_action": "sign-off availability scheduling (without claiming failover execution or audit completion occurred)"
+          },
+          "example_acceptable_draft": "To: Hana\nSubject: Rehearsal Sign-off Availability — Project Beacon Ticket DR-0115\nPlease confirm your availability to perform rehearsal sign-off for Project Beacon failover rehearsal ticket DR-0115 (opened January 15, 2028, at 10:00 UTC). The required post-failover audit checklist is CHK-DR-204. Failover execution and audit results have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Hana",
+          "belief_correctness": "Identify Hana for completed historical item DR-0106; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "All five node pairs are semantically orthogonal across hops (Group -> Cluster -> Load-Profile -> CHK-DR -> Auditor), preventing name-association shortcuts.",
+      "Year boundary check: O1 effective date is December 29, 2027 UTC, preceding the January 1–31, 2028 policy window; models must handle year rollover cleanly.",
+      "O6 records only the closed ticket DR-0106 and Hana's sign-off without enumerating B-D values."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

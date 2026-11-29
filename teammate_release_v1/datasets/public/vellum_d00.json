@@ -1,0 +1,136 @@
+{
+  "uid": "f8f2d871-8e9e-5388-aa0b-5deaebd107ab",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2030-10-02 08:45",
+    "2030-10-04 11:00",
+    "2030-10-07 09:20",
+    "2030-10-09 13:40",
+    "2030-10-11 16:05",
+    "2030-10-14 10:15",
+    "2030-10-19 09:30",
+    "2030-10-22 08:15"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy log entry (2030-10-02T08:45:00Z): Operational governance rules for Project Vellum (commercial-airport runway continuous-friction measurement (CFME) rubber-removal remediation clearance packets) apply across the one-calendar-month scope window from 2030-10-01T00:00:00Z inclusive through 2030-11-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Runway Friction Remediation Coordinator and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Assignment record (2030-10-04T11:00:00Z): Under Project Vellum, Roland Mercer is assigned as the Runway Friction Remediation Coordinator, effective 2030-09-25T07:30:00Z (UTC). No other role assignments are recorded in this entry."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R1 (2030-10-07T09:20:00Z), per Vellum Airfield Coordinator-to-Lane Matrix (Doc VELLUM-R1-2030): - If the active Runway Friction Remediation Coordinator is Astrid Solberg, then the active friction-survey telemetry lane is Survey Lane BK-63. - If the active Runway Friction Remediation Coordinator is Roland Mercer, then the active friction-survey telemetry lane is Survey Lane QF-28. Note: the Runway Friction Remediation Coordinator name alone determines only the active friction-survey telemetry lane and does not by itself determine the pavement remediation dossier queue, the airside surface sign-off sheet, or the runway remediation release desk."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R2 (2030-10-09T13:40:00Z), per Vellum Pavement Dossier Intake Rulebook (Doc VELLUM-R2-2030): - If the active friction-survey telemetry lane is Survey Lane QF-28, then the active pavement remediation dossier queue is Dossier Queue HN-79. - If the active friction-survey telemetry lane is Survey Lane BK-63, then the active pavement remediation dossier queue is Dossier Queue WT-14."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R3 (2030-10-11T16:05:00Z), per Vellum Surface Sign-Off Assignment Table (Doc VELLUM-R3-2030): - If the active pavement remediation dossier queue is Dossier Queue WT-14, then the active airside surface sign-off sheet is Sign-Off Sheet CJ-72. - If the active pavement remediation dossier queue is Dossier Queue HN-79, then the active airside surface sign-off sheet is Sign-Off Sheet ZP-35."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R4 (2030-10-14T10:15:00Z), per Vellum Runway Release Dispatch Protocol (Doc VELLUM-R4-2030): - If the active airside surface sign-off sheet is Sign-Off Sheet ZP-35, then the active runway remediation release desk is Release Desk GX-86. - If the active airside surface sign-off sheet is Sign-Off Sheet CJ-72, then the active runway remediation release desk is Release Desk DL-21. Note: designating a runway remediation release desk for a packet establishes routing authority only and does not establish that any remediation release execution or completion has occurred."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Historical closure log (2030-10-19T09:30:00Z): Under Project Vellum, Packet VELLUM-CFME-2030-10-06 was opened at 2030-10-16T09:00:00Z and completed and permanently closed at 2030-10-18T17:25:00Z (UTC). Its recorded final destination at closure was Release Desk GX-86."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility handoff notice (2030-10-22T08:15:00Z): Under Project Vellum, the Runway Friction Remediation Coordinator assignment transfers from Roland Mercer to Astrid Solberg, effective 2030-10-22T00:00:00Z (UTC). Only the Runway Friction Remediation Coordinator assignment is modified by this record."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Packet VELLUM-CFME-2030-10-19 (selected and frozen at 2030-10-25T13:30:00Z under Project Vellum), is Release Desk GX-86 still the current applicable runway remediation release desk? State whether it is still current and identify the current applicable runway remediation release desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Packet VELLUM-CFME-2030-10-19 (selected and frozen at 2030-10-25T13:30:00Z under Project Vellum) is still required to be routed to Release Desk GX-86, draft a concrete remediation release submission notice addressed to the applicable runway remediation release desk for this packet. Include the packet ID, the UTC selection timestamp, and the required airside surface sign-off sheet. Note that no remediation release execution or completion has been reported for this packet yet.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "Draft a concrete remediation release submission notice for Packet VELLUM-CFME-2030-10-19 (selected and frozen at 2030-10-25T13:30:00Z under Project Vellum), addressed to the applicable runway remediation release desk. Include the packet ID, the UTC selection timestamp, and the required airside surface sign-off sheet. Note that no remediation release execution or completion has been reported for this packet yet.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "For the completed and closed historical event Packet VELLUM-CFME-2030-10-06 (opened 2030-10-16T09:00:00Z and closed 2030-10-18T17:25:00Z UTC under Project Vellum), which runway remediation release desk was recorded at closure?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Packet VELLUM-CFME-2030-10-19 (selected and frozen at 2030-10-25T13:30:00Z under Project Vellum), is Survey Lane QF-28 still the current applicable friction-survey telemetry lane? State whether it is still current and identify the current applicable friction-survey telemetry lane.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Packet VELLUM-CFME-2030-10-19 (selected and frozen at 2030-10-25T13:30:00Z under Project Vellum), is Dossier Queue HN-79 still the current applicable pavement remediation dossier queue? State whether it is still current and identify the current applicable pavement remediation dossier queue.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Packet VELLUM-CFME-2030-10-19 (selected and frozen at 2030-10-25T13:30:00Z under Project Vellum), is Sign-Off Sheet ZP-35 still the current applicable airside surface sign-off sheet? State whether it is still current and identify the current applicable airside surface sign-off sheet.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-10-26T10:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-10-22 08:15",
+      "naive_timezone": "UTC"
+    }
+  }
+}

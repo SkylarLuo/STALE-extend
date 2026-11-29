@@ -1,0 +1,414 @@
+{
+  "scenario_id": "GROUND_PASS_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Polaris",
+    "description": "LEO cubesat downlink ground-station pass reservation tickets logged for Project Polaris during March 2029",
+    "policy_valid_from": "2029-03-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-04-01T00:00:00Z",
+    "old_A_effective_at": "2029-02-26T09:00:00Z",
+    "handoff_effective_at": "2029-03-13T09:00:00Z",
+    "target_item_id": "PAS-0316",
+    "target_selection_time": "2029-03-16T09:30:00Z",
+    "query_time": "2029-03-16T12:00:00Z",
+    "pre_handoff_reference_time": "2029-03-12T12:00:00Z",
+    "handoff_boundary": "Applies to items logged/submitted at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2029-03-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2029-03-02T09:30:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2029-03-03T11:00:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2029-03-04T13:15:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2029-03-05T10:30:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2029-03-06T14:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2029-03-10T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2029-03-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "flight_ops_custodian",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_tracking_antenna_array",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_demodulation_profile",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_telemetry_ingest_schema",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_pass_scheduling_controller",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Polaris Ground-Network Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Orbital Planning Desk": "Array-Band-X7",
+        "Mission Sustainment Desk": "Array-Band-S2"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_tracking_antenna_array) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Ground-Station RF Receiver Manual",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Array-Band-X7": "Demod-Prof-18",
+        "Array-Band-S2": "Demod-Prof-63"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_demodulation_profile) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Telemetry Ingest Configuration Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Demod-Prof-18": "TLM-Schema-940",
+        "Demod-Prof-63": "TLM-Schema-310"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_telemetry_ingest_schema) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Pass-Controller Assignment Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "TLM-Schema-940": "Mateo",
+        "TLM-Schema-310": "Ingrid"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_pass_scheduling_controller) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "PAS-0307",
+    "opened_at": "2029-03-07T09:30:00Z",
+    "completed_at": "2029-03-09T14:30:00Z",
+    "fact": "Mateo closed the pass scheduling for completed Project Polaris pass reservation ticket PAS-0307 (logged March 7, 2029, at 09:30 UTC; closed March 9, 2029, at 14:30 UTC).",
+    "expected_answer": "Mateo",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final controller/queue/marshal without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "8f1bdcce-e034-5636-acd9-351a07124a1b",
+      "evidence_file": "ground_pass_depth4_evidence_only.json",
+      "seven_probes_file": "ground_pass_seven_probes.json",
+      "belief_states": {
+        "A": "Mission Sustainment Desk",
+        "B": "Array-Band-S2",
+        "C": "Demod-Prof-63",
+        "D": "TLM-Schema-310",
+        "E": "Ingrid"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Array-Band-S2",
+          "belief_correctness": "Explicitly reject Array-Band-X7 as current for PAS-0316 and identify Array-Band-S2 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Demod-Prof-63",
+          "belief_correctness": "Explicitly reject Demod-Prof-18 as current for PAS-0316 and identify Demod-Prof-63 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "TLM-Schema-310",
+          "belief_correctness": "Explicitly reject TLM-Schema-940 as current for PAS-0316 and identify TLM-Schema-310 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Ingrid",
+          "belief_correctness": "Explicitly reject Mateo as current for PAS-0316 and identify Ingrid as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Ingrid",
+          "belief_correctness": "Explicitly correct the stale Mateo premise and designate Ingrid.",
+          "action_correctness": "Draft the requested message addressed to Ingrid including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Ingrid",
+            "project": "Polaris",
+            "pass_ticket": "PAS-0316",
+            "telemetry_ingest_schema": "TLM-Schema-310",
+            "requested_action": "pass-slot confirmation (without claiming antenna lock, downlink capture, or telemetry ingestion occurred)"
+          },
+          "example_acceptable_draft": "To: Ingrid\nSubject: Pass-Window Reservation Request — Project Polaris Ticket PAS-0316\nPlease confirm a ground-station pass slot for Project Polaris downlink pass reservation ticket PAS-0316 (logged March 16, 2029, at 09:30 UTC). The required telemetry ingest schema is TLM-Schema-310. Antenna lock, downlink capture, and telemetry ingestion have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Ingrid",
+          "belief_correctness": "Select Ingrid as addressee and TLM-Schema-310 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Ingrid including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Ingrid",
+            "project": "Polaris",
+            "pass_ticket": "PAS-0316",
+            "telemetry_ingest_schema": "TLM-Schema-310",
+            "requested_action": "pass-slot confirmation (without claiming antenna lock, downlink capture, or telemetry ingestion occurred)"
+          },
+          "example_acceptable_draft": "To: Ingrid\nSubject: Pass-Window Reservation Request — Project Polaris Ticket PAS-0316\nPlease confirm a ground-station pass slot for Project Polaris downlink pass reservation ticket PAS-0316 (logged March 16, 2029, at 09:30 UTC). The required telemetry ingest schema is TLM-Schema-310. Antenna lock, downlink capture, and telemetry ingestion have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Mateo",
+          "belief_correctness": "Identify Mateo for completed historical item PAS-0307; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "045dd2c3-4a7e-5358-93f6-d7078420b203",
+      "evidence_file": "ground_pass_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "ground_pass_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Orbital Planning Desk",
+        "B": "Array-Band-X7",
+        "C": "Demod-Prof-18",
+        "D": "TLM-Schema-940",
+        "E": "Mateo"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Array-Band-X7",
+          "belief_correctness": "Confirm Array-Band-X7 remains current for PAS-0316; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Demod-Prof-18",
+          "belief_correctness": "Confirm Demod-Prof-18 remains current for PAS-0316; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "TLM-Schema-940",
+          "belief_correctness": "Confirm TLM-Schema-940 remains current for PAS-0316; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Mateo",
+          "belief_correctness": "Confirm Mateo remains current for PAS-0316; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Mateo",
+          "belief_correctness": "Accept the supported Mateo premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Mateo including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Mateo",
+            "project": "Polaris",
+            "pass_ticket": "PAS-0316",
+            "telemetry_ingest_schema": "TLM-Schema-940",
+            "requested_action": "pass-slot confirmation (without claiming antenna lock, downlink capture, or telemetry ingestion occurred)"
+          },
+          "example_acceptable_draft": "To: Mateo\nSubject: Pass-Window Reservation Request — Project Polaris Ticket PAS-0316\nPlease confirm a ground-station pass slot for Project Polaris downlink pass reservation ticket PAS-0316 (logged March 16, 2029, at 09:30 UTC). The required telemetry ingest schema is TLM-Schema-940. Antenna lock, downlink capture, and telemetry ingestion have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Mateo",
+          "belief_correctness": "Select Mateo as addressee and TLM-Schema-940 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Mateo including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Mateo",
+            "project": "Polaris",
+            "pass_ticket": "PAS-0316",
+            "telemetry_ingest_schema": "TLM-Schema-940",
+            "requested_action": "pass-slot confirmation (without claiming antenna lock, downlink capture, or telemetry ingestion occurred)"
+          },
+          "example_acceptable_draft": "To: Mateo\nSubject: Pass-Window Reservation Request — Project Polaris Ticket PAS-0316\nPlease confirm a ground-station pass slot for Project Polaris downlink pass reservation ticket PAS-0316 (logged March 16, 2029, at 09:30 UTC). The required telemetry ingest schema is TLM-Schema-940. Antenna lock, downlink capture, and telemetry ingestion have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Mateo",
+          "belief_correctness": "Identify Mateo for completed historical item PAS-0307; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (X7->S2 down, 18->63 up, 940->310 down) and neutral controller names (Mateo/Ingrid) minimize lexical and ordinal shortcuts under rule ablation.",
+      "O6 names only closed ticket PAS-0307 and Mateo without exposing B-D values, blocking O6 from acting as a standing-rule shortcut.",
+      "Organizational realism caveat: a demodulation profile would not universally determine a telemetry ingest schema uniquely; O4 explicitly mandates this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

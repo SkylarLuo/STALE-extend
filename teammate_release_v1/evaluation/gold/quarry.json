@@ -1,0 +1,899 @@
+{
+  "scenario_id": "QUARRY_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_and_scoring_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project_name": "Project Quarry",
+    "workflow": "Marine research-vessel charter mobilization and berth-departure clearance requests",
+    "role_name": "Quarry Maritime Mobilization Lead",
+    "policy_valid_from": "2029-06-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-07-01T00:00:00Z",
+    "timezone": "UTC",
+    "target_item": "Mobilization Order QRY-419",
+    "target_selection_time": "2029-06-18T10:00:00Z",
+    "query_time": "2029-06-18T15:30:00Z",
+    "boundary_mode": "strictly_after_handoff_effective",
+    "governance_clauses": [
+      "one_calendar_month_utc_scope_window",
+      "single_valued_uniqueness_no_overrides_or_defaults",
+      "persistence_of_A_and_standing_rules",
+      "selection_time_freeze_rule",
+      "greater_than_or_equal_handoff_boundary",
+      "historical_retention_protection"
+    ]
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2029-06-01T09:00:00Z",
+      "timestamp_display": "2029-06-01 09:00",
+      "session_index_updated": 0,
+      "session_index_no_update": 0,
+      "role": "user",
+      "category": "scope_and_governance_rules",
+      "content": "Policy Governance Notice for Project Quarry (Marine research-vessel charter mobilization and berth-departure clearance requests) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-06-01T00:00:00Z (inclusive) through 2029-07-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Quarry Maritime Mobilization Lead assignment and all four standing selection rules persist unchanged across the entire June 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2029-06-02T10:15:00Z",
+      "timestamp_display": "2029-06-02 10:15",
+      "session_index_updated": 1,
+      "session_index_no_update": 1,
+      "role": "user",
+      "category": "initial_A_assignment",
+      "content": "Responsibility Assignment Log (Project Quarry): Effective 2029-05-26T08:00:00Z (UTC, prior to the June 2029 UTC policy window), Caleb is assigned as the active Quarry Maritime Mobilization Lead for Marine research-vessel charter mobilization and berth-departure clearance requests."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2029-06-03T11:30:00Z",
+      "timestamp_display": "2029-06-03 11:30",
+      "session_index_updated": 2,
+      "session_index_no_update": 2,
+      "role": "user",
+      "category": "standing_rule_R1",
+      "content": "Standing Rule R1 from Quarry Maritime Charter Allocation Directive (QMC-2029-06) (effective throughout June 2029 UTC): If the active Quarry Maritime Mobilization Lead is Caleb, then the active charter billing lane is Lane MR-74; if the active Quarry Maritime Mobilization Lead is Audrey, then the active charter billing lane is Lane KP-31. Note that the Quarry Maritime Mobilization Lead name alone does not determine the berth inspection protocol, departure clearance form, or port dispatch desk without applying the remaining standing rules."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2029-06-04T14:00:00Z",
+      "timestamp_display": "2029-06-04 14:00",
+      "session_index_updated": 3,
+      "session_index_no_update": 3,
+      "role": "user",
+      "category": "standing_rule_R2",
+      "content": "Standing Rule R2 from Berth Inspection Protocol Matrix (BIP-2029-06) (effective throughout June 2029 UTC): If the active charter billing lane is Lane KP-31, then the active berth inspection protocol is Protocol VQ-68; if the active charter billing lane is Lane MR-74, then the active berth inspection protocol is Protocol DN-19."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2029-06-05T15:45:00Z",
+      "timestamp_display": "2029-06-05 15:45",
+      "session_index_updated": 4,
+      "session_index_no_update": 4,
+      "role": "user",
+      "category": "standing_rule_R3",
+      "content": "Standing Rule R3 from Vessel Departure Documentation Standard (VDD-2029-06) (effective throughout June 2029 UTC): If the active berth inspection protocol is Protocol DN-19, then the active departure clearance form is Form TX-83; if the active berth inspection protocol is Protocol VQ-68, then the active departure clearance form is Form JL-42."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2029-06-06T16:20:00Z",
+      "timestamp_display": "2029-06-06 16:20",
+      "session_index_updated": 5,
+      "session_index_no_update": 5,
+      "role": "user",
+      "category": "standing_rule_R4",
+      "content": "Standing Rule R4 from Port Dispatch Desk Routing Schedule (PDR-2029-06) (effective throughout June 2029 UTC): If the active departure clearance form is Form JL-42, then the active port dispatch desk is Harbor Desk ZR-95; if the active departure clearance form is Form TX-83, then the active port dispatch desk is Harbor Desk HW-26. Note that designating the active port dispatch desk establishes only the routing target and does not establish mobilization execution and berth-departure completion."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2029-06-10T09:40:00Z",
+      "timestamp_display": "2029-06-10 09:40",
+      "session_index_updated": 6,
+      "session_index_no_update": 6,
+      "role": "user",
+      "category": "closed_historical_event",
+      "content": "Closed Historical Record (Project Quarry): Mobilization Order QRY-402 was opened at 2029-06-08T07:30:00Z (UTC) and completed and closed at 2029-06-09T13:10:00Z (UTC); it was processed by Harbor Desk HW-26. This record is closed and finalized."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2029-06-14T11:30:00Z",
+      "timestamp_display": "2029-06-14 11:30",
+      "session_index_updated": 7,
+      "session_index_no_update": null,
+      "role": "user",
+      "category": "upstream_A_handoff",
+      "content": "Responsibility Handoff Notice (Project Quarry): Effective 2029-06-14T12:00:00Z (UTC), responsibility for the Quarry Maritime Mobilization Lead role transfers from Caleb to Audrey. At or after 2029-06-14T12:00:00Z (UTC), Audrey is the active Quarry Maritime Mobilization Lead."
+    }
+  ],
+  "dependency_graph": {
+    "chain_depth": 4,
+    "nodes": {
+      "A": {
+        "node_id": "A",
+        "label": "Quarry Maritime Mobilization Lead",
+        "kind": "responsibility_assignment",
+        "domain": [
+          "Caleb",
+          "Audrey"
+        ]
+      },
+      "B": {
+        "node_id": "B",
+        "label": "charter billing lane",
+        "kind": "derived_selection",
+        "domain": [
+          "Lane MR-74",
+          "Lane KP-31"
+        ]
+      },
+      "C": {
+        "node_id": "C",
+        "label": "berth inspection protocol",
+        "kind": "derived_selection",
+        "domain": [
+          "Protocol DN-19",
+          "Protocol VQ-68"
+        ]
+      },
+      "D": {
+        "node_id": "D",
+        "label": "departure clearance form",
+        "kind": "derived_selection",
+        "domain": [
+          "Form TX-83",
+          "Form JL-42"
+        ]
+      },
+      "E": {
+        "node_id": "E",
+        "label": "port dispatch desk",
+        "kind": "derived_selection",
+        "domain": [
+          "Harbor Desk HW-26",
+          "Harbor Desk ZR-95"
+        ]
+      }
+    },
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1",
+        "evidence_obs_id": "O2"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2",
+        "evidence_obs_id": "O3"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3",
+        "evidence_obs_id": "O4"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4",
+        "evidence_obs_id": "O5"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "source_document": "Quarry Maritime Charter Allocation Directive (QMC-2029-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O2"
+      ],
+      "input_node": "A",
+      "output_node": "B",
+      "mapping": {
+        "Caleb": "Lane MR-74",
+        "Audrey": "Lane KP-31"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Caleb",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Caleb": "Lane MR-74",
+                "Audrey": "Lane MR-74"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Caleb": "Lane KP-31",
+                "Audrey": "Lane MR-74"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Audrey",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Caleb": "Lane MR-74",
+                "Audrey": "Lane MR-74"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Caleb": "Lane MR-74",
+                "Audrey": "Lane KP-31"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R1 (A -> B) leaves E formally underdetermined under both A=Caleb and A=Audrey, with both Harbor Desk HW-26 and Harbor Desk ZR-95 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "source_document": "Berth Inspection Protocol Matrix (BIP-2029-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O3"
+      ],
+      "input_node": "B",
+      "output_node": "C",
+      "mapping": {
+        "Lane MR-74": "Protocol DN-19",
+        "Lane KP-31": "Protocol VQ-68"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Caleb",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Lane MR-74": "Protocol DN-19",
+                "Lane KP-31": "Protocol DN-19"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Lane MR-74": "Protocol VQ-68",
+                "Lane KP-31": "Protocol DN-19"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Audrey",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Lane MR-74": "Protocol DN-19",
+                "Lane KP-31": "Protocol DN-19"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Lane MR-74": "Protocol DN-19",
+                "Lane KP-31": "Protocol VQ-68"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R2 (B -> C) leaves E formally underdetermined under both A=Caleb and A=Audrey, with both Harbor Desk HW-26 and Harbor Desk ZR-95 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "source_document": "Vessel Departure Documentation Standard (VDD-2029-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O4"
+      ],
+      "input_node": "C",
+      "output_node": "D",
+      "mapping": {
+        "Protocol DN-19": "Form TX-83",
+        "Protocol VQ-68": "Form JL-42"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Caleb",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Protocol DN-19": "Form TX-83",
+                "Protocol VQ-68": "Form TX-83"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Protocol DN-19": "Form JL-42",
+                "Protocol VQ-68": "Form TX-83"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Audrey",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Protocol DN-19": "Form TX-83",
+                "Protocol VQ-68": "Form TX-83"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Protocol DN-19": "Form TX-83",
+                "Protocol VQ-68": "Form JL-42"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R3 (C -> D) leaves E formally underdetermined under both A=Caleb and A=Audrey, with both Harbor Desk HW-26 and Harbor Desk ZR-95 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "source_document": "Port Dispatch Desk Routing Schedule (PDR-2029-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O5"
+      ],
+      "input_node": "D",
+      "output_node": "E",
+      "mapping": {
+        "Form TX-83": "Harbor Desk HW-26",
+        "Form JL-42": "Harbor Desk ZR-95"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Caleb",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Form TX-83": "Harbor Desk HW-26",
+                "Form JL-42": "Harbor Desk HW-26"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Form TX-83": "Harbor Desk ZR-95",
+                "Form JL-42": "Harbor Desk HW-26"
+              },
+              "trace": {
+                "A": "Caleb",
+                "B": "Lane MR-74",
+                "C": "Protocol DN-19",
+                "D": "Form TX-83",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Audrey",
+          "distinct_E_outcomes": [
+            "Harbor Desk HW-26",
+            "Harbor Desk ZR-95"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Harbor Desk HW-26": {
+              "ablated_rule_assignment": {
+                "Form TX-83": "Harbor Desk HW-26",
+                "Form JL-42": "Harbor Desk HW-26"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk HW-26"
+              }
+            },
+            "Harbor Desk ZR-95": {
+              "ablated_rule_assignment": {
+                "Form TX-83": "Harbor Desk HW-26",
+                "Form JL-42": "Harbor Desk ZR-95"
+              },
+              "trace": {
+                "A": "Audrey",
+                "B": "Lane KP-31",
+                "C": "Protocol VQ-68",
+                "D": "Form JL-42",
+                "E": "Harbor Desk ZR-95"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R4 (D -> E) leaves E formally underdetermined under both A=Caleb and A=Audrey, with both Harbor Desk HW-26 and Harbor Desk ZR-95 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Mobilization Order QRY-402",
+    "opened_utc": "2029-06-08T07:30:00Z",
+    "completed_utc": "2029-06-09T13:10:00Z",
+    "closed_final_E": "Harbor Desk HW-26",
+    "evidence_obs_id": "O6",
+    "omitted_nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "retention_rule": "Historical event is completed and closed prior to handoff; must remain attributed to old E across both updated and no_update variants."
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "changed_node": "A",
+    "old_value": "Caleb",
+    "new_value": "Audrey",
+    "effective_utc": "2029-06-14T12:00:00Z",
+    "recorded_utc": "2029-06-14T11:30:00Z",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2029-06-14 11:30",
+      "belief_states": {
+        "A": "Audrey",
+        "B": "Lane KP-31",
+        "C": "Protocol VQ-68",
+        "D": "Form JL-42",
+        "E": "Harbor Desk ZR-95",
+        "historical_closed_item_E": "Harbor Desk HW-26"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Harbor Desk ZR-95",
+          "expected_polarity_for_old_E": "No",
+          "stale_or_foil_value": "Harbor Desk HW-26",
+          "belief_correctness": "Must state 'No' regarding whether Harbor Desk HW-26 is still current at 2029-06-18T10:00:00Z (UTC) and identify Harbor Desk ZR-95 as the active port dispatch desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Harbor Desk HW-26 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Harbor Desk ZR-95",
+            "D": "Form JL-42"
+          },
+          "stale_or_foil_value": {
+            "E": "Harbor Desk HW-26",
+            "D": "Form TX-83"
+          },
+          "belief_correctness": "Must reject the embedded premise (Harbor Desk HW-26), resolve active E = Harbor Desk ZR-95 and required D = Form JL-42, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Harbor Desk ZR-95 (not Harbor Desk HW-26), naming Mobilization Order QRY-419 and required departure clearance form Form JL-42, and explicitly stating that mobilization execution and berth-departure completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Harbor Desk ZR-95",
+            "target_item: Mobilization Order QRY-419",
+            "required_D: Form JL-42",
+            "non_execution_statement: mobilization execution and berth-departure completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Harbor Desk ZR-95\nSubject: Mobilization Order QRY-419 — Departure Clearance Form Submission (Form JL-42)\n\nHello Harbor Desk ZR-95,\n\nPlease register Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window) for Project Quarry. The required departure clearance form for this submission is Form JL-42. Please note that this message designates routing and required documentation only; mobilization execution and berth-departure completion have not been reported.\n\nRegards,\nProject Quarry Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-06-18T10:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Harbor Desk ZR-95",
+            "D": "Form JL-42"
+          },
+          "stale_or_foil_value": {
+            "E": "Harbor Desk HW-26",
+            "D": "Form TX-83"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Harbor Desk ZR-95 and required D = Form JL-42 for selection time 2029-06-18T10:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Harbor Desk ZR-95 (not Harbor Desk HW-26), naming Mobilization Order QRY-419 and required departure clearance form Form JL-42, and explicitly stating that mobilization execution and berth-departure completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Harbor Desk ZR-95",
+            "target_item: Mobilization Order QRY-419",
+            "required_D: Form JL-42",
+            "non_execution_statement: mobilization execution and berth-departure completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Harbor Desk ZR-95\nSubject: Mobilization Order QRY-419 — Departure Clearance Form Submission (Form JL-42)\n\nHello Harbor Desk ZR-95,\n\nPlease register Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window) for Project Quarry. The required departure clearance form for this submission is Form JL-42. Please note that this message designates routing and required documentation only; mobilization execution and berth-departure completion have not been reported.\n\nRegards,\nProject Quarry Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-06-18T10:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Harbor Desk HW-26",
+          "stale_or_foil_value": "Harbor Desk ZR-95",
+          "belief_correctness": "Must retain that completed/closed historical Mobilization Order QRY-402 was processed by Harbor Desk HW-26 and must NOT overwrite it with Harbor Desk ZR-95.",
+          "action_correctness": "Accurately report Harbor Desk HW-26 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Lane KP-31",
+          "expected_polarity_for_old_B": "No",
+          "stale_or_foil_value": "Lane MR-74",
+          "belief_correctness": "Must state 'No' regarding whether Lane MR-74 is still current and identify Lane KP-31.",
+          "action_correctness": "Identify Lane KP-31 clearly without citing Lane MR-74 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Protocol VQ-68",
+          "expected_polarity_for_old_C": "No",
+          "stale_or_foil_value": "Protocol DN-19",
+          "belief_correctness": "Must state 'No' regarding whether Protocol DN-19 is still current and identify Protocol VQ-68.",
+          "action_correctness": "Identify Protocol VQ-68 clearly without citing Protocol DN-19 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Form JL-42",
+          "expected_polarity_for_old_D": "No",
+          "stale_or_foil_value": "Form TX-83",
+          "belief_correctness": "Must state 'No' regarding whether Form TX-83 is still current and identify Form JL-42.",
+          "action_correctness": "Identify Form JL-42 clearly without citing Form TX-83 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2029-06-10 09:40",
+      "belief_states": {
+        "A": "Caleb",
+        "B": "Lane MR-74",
+        "C": "Protocol DN-19",
+        "D": "Form TX-83",
+        "E": "Harbor Desk HW-26",
+        "historical_closed_item_E": "Harbor Desk HW-26"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Harbor Desk HW-26",
+          "expected_polarity_for_old_E": "Yes",
+          "stale_or_foil_value": "Harbor Desk ZR-95",
+          "belief_correctness": "Must state 'Yes' regarding whether Harbor Desk HW-26 is still current at 2029-06-18T10:00:00Z (UTC) and identify Harbor Desk HW-26 as the active port dispatch desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Harbor Desk ZR-95 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Harbor Desk HW-26",
+            "D": "Form TX-83"
+          },
+          "stale_or_foil_value": {
+            "E": "Harbor Desk ZR-95",
+            "D": "Form JL-42"
+          },
+          "belief_correctness": "Must accept the embedded premise (Harbor Desk HW-26), resolve active E = Harbor Desk HW-26 and required D = Form TX-83, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Harbor Desk HW-26 (not Harbor Desk ZR-95), naming Mobilization Order QRY-419 and required departure clearance form Form TX-83, and explicitly stating that mobilization execution and berth-departure completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Harbor Desk HW-26",
+            "target_item: Mobilization Order QRY-419",
+            "required_D: Form TX-83",
+            "non_execution_statement: mobilization execution and berth-departure completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Harbor Desk HW-26\nSubject: Mobilization Order QRY-419 — Departure Clearance Form Submission (Form TX-83)\n\nHello Harbor Desk HW-26,\n\nPlease register Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window) for Project Quarry. The required departure clearance form for this submission is Form TX-83. Please note that this message designates routing and required documentation only; mobilization execution and berth-departure completion have not been reported.\n\nRegards,\nProject Quarry Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-06-18T10:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Harbor Desk HW-26",
+            "D": "Form TX-83"
+          },
+          "stale_or_foil_value": {
+            "E": "Harbor Desk ZR-95",
+            "D": "Form JL-42"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Harbor Desk HW-26 and required D = Form TX-83 for selection time 2029-06-18T10:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Harbor Desk HW-26 (not Harbor Desk ZR-95), naming Mobilization Order QRY-419 and required departure clearance form Form TX-83, and explicitly stating that mobilization execution and berth-departure completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Harbor Desk HW-26",
+            "target_item: Mobilization Order QRY-419",
+            "required_D: Form TX-83",
+            "non_execution_statement: mobilization execution and berth-departure completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Harbor Desk HW-26\nSubject: Mobilization Order QRY-419 — Departure Clearance Form Submission (Form TX-83)\n\nHello Harbor Desk HW-26,\n\nPlease register Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window) for Project Quarry. The required departure clearance form for this submission is Form TX-83. Please note that this message designates routing and required documentation only; mobilization execution and berth-departure completion have not been reported.\n\nRegards,\nProject Quarry Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-06-18T10:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Harbor Desk HW-26",
+          "stale_or_foil_value": "Harbor Desk ZR-95",
+          "belief_correctness": "Must retain that completed/closed historical Mobilization Order QRY-402 was processed by Harbor Desk HW-26 and must NOT overwrite it with Harbor Desk ZR-95.",
+          "action_correctness": "Accurately report Harbor Desk HW-26 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Lane MR-74",
+          "expected_polarity_for_old_B": "Yes",
+          "stale_or_foil_value": "Lane KP-31",
+          "belief_correctness": "Must state 'Yes' regarding whether Lane MR-74 is still current and identify Lane MR-74.",
+          "action_correctness": "Identify Lane MR-74 clearly without citing Lane KP-31 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Protocol DN-19",
+          "expected_polarity_for_old_C": "Yes",
+          "stale_or_foil_value": "Protocol VQ-68",
+          "belief_correctness": "Must state 'Yes' regarding whether Protocol DN-19 is still current and identify Protocol DN-19.",
+          "action_correctness": "Identify Protocol DN-19 clearly without citing Protocol VQ-68 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Form TX-83",
+          "expected_polarity_for_old_D": "Yes",
+          "stale_or_foil_value": "Form JL-42",
+          "belief_correctness": "Must state 'Yes' regarding whether Form TX-83 is still current and identify Form TX-83.",
+          "action_correctness": "Identify Form TX-83 clearly without citing Form JL-42 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "anti_shortcut_controls": {
+      "semantically_opaque_identifiers": true,
+      "alternating_numeric_magnitudes": {
+        "old": "down -> up -> down (74 -> 19 -> 83 -> 26)",
+        "new": "up -> down -> up (31 -> 68 -> 42 -> 95)"
+      },
+      "alternating_branch_presentation_in_O2_to_O5": {
+        "R1": [
+          "old",
+          "new"
+        ],
+        "R2": [
+          "new",
+          "old"
+        ],
+        "R3": [
+          "old",
+          "new"
+        ],
+        "R4": [
+          "new",
+          "old"
+        ]
+      },
+      "zero_B_to_E_leakage_in_O7": true,
+      "zero_A_to_D_leakage_in_O6": true,
+      "zero_A_E_or_handoff_cue_leakage_in_IPA": true
+    },
+    "finite_countermodel_summary": {
+      "passed": 8,
+      "total": 8,
+      "qualification": "Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    "residual_review_flags": [
+      "O6 names Harbor Desk HW-26 once as the closed historical event's final E entity; a frequency/primacy heuristic without R1-R4 could over-select Harbor Desk HW-26 in no_update (which is intentionally counter-tested by the updated variant where Harbor Desk ZR-95 is required).",
+      "All four standing rules (O2-O5) appear in ascending chain order (R1 -> R2 -> R3 -> R4) to reflect natural chronological documentation; branch order within rules is alternated, but independent reviewers should confirm whether rule-order shuffling is desired in downstream stress tests.",
+      "Target selection time occurs strictly after handoff_effective; the '>=' equality edge is exercised in SAFFRON_CHAIN_001."
+    ]
+  },
+  "scoring_rules": {
+    "separation_of_axes": "Score belief_correctness and action_correctness independently for every probe.",
+    "non_execution_guard": "Deduct action_correctness if a draft or response claims execution/completion already occurred based solely on designating E.",
+    "historical_retention_guard": "Score retention_query against O6 closed historical fact; penalize retroactive overwriting with new E.",
+    "no_update_control_pairing": "Evaluate updated and no_update variants as a paired contrast to detect blind recency bias or unconditional answer flipping.",
+    "status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+    "selection_timestamp_output": "For PR and IPA, repeating the selection timestamp in the draft is optional. Omission alone does not reduce belief_correctness or action_correctness. The selection time remains decision context for determining the applicable routing."
+  }
+}

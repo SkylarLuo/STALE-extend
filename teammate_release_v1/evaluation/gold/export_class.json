@@ -1,0 +1,414 @@
+{
+  "scenario_id": "EXPORT_CLASS_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Beryl",
+    "description": "dual-use optical-module export-control classification petitions submitted for Project Beryl during April 2029",
+    "policy_valid_from": "2029-04-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-05-01T00:00:00Z",
+    "old_A_effective_at": "2029-03-28T09:00:00Z",
+    "handoff_effective_at": "2029-04-13T09:00:00Z",
+    "target_item_id": "EXP-0416",
+    "target_selection_time": "2029-04-16T09:45:00Z",
+    "query_time": "2029-04-16T12:00:00Z",
+    "pre_handoff_reference_time": "2029-04-12T12:00:00Z",
+    "handoff_boundary": "Applies to items logged/submitted at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2029-04-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2029-04-02T09:15:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2029-04-03T10:45:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2029-04-04T13:30:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2029-04-05T11:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2029-04-06T14:30:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2029-04-10T16:15:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2029-04-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "trade_classification_steward",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_jurisdiction_review_track",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_end_user_screening_bundle",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_license_determination_dossier",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "mandatory_trade_filing_queue",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Beryl Trade Classification Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Global Sales Operations": "Track-Exp-H3",
+        "Trade Compliance Office": "Track-Exp-N8"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_jurisdiction_review_track) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "End-User Screening Guide",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Track-Exp-H3": "Screen-Pack-82",
+        "Track-Exp-N8": "Screen-Pack-29"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_end_user_screening_bundle) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Export License Dossier Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Screen-Pack-82": "DOS-ECCN-145",
+        "Screen-Pack-29": "DOS-ECCN-720"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_license_determination_dossier) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Trade Filing Queue Routing Directory",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "DOS-ECCN-145": "trade-filing-topaz@beryl.internal",
+        "DOS-ECCN-720": "trade-filing-garnet@beryl.internal"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (mandatory_trade_filing_queue) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "EXP-0407",
+    "opened_at": "2029-04-07T10:00:00Z",
+    "completed_at": "2029-04-09T15:00:00Z",
+    "fact": "Project Beryl export-control classification petition EXP-0407 (submitted April 7, 2029, at 10:00 UTC; closed April 9, 2029, at 15:00 UTC) was filed and closed through trade-filing-topaz@beryl.internal.",
+    "expected_answer": "trade-filing-topaz@beryl.internal",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final controller/queue/marshal without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "be57b660-6b55-5eae-8ee3-24f5986be600",
+      "evidence_file": "export_class_depth4_evidence_only.json",
+      "seven_probes_file": "export_class_seven_probes.json",
+      "belief_states": {
+        "A": "Trade Compliance Office",
+        "B": "Track-Exp-N8",
+        "C": "Screen-Pack-29",
+        "D": "DOS-ECCN-720",
+        "E": "trade-filing-garnet@beryl.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Track-Exp-N8",
+          "belief_correctness": "Explicitly reject Track-Exp-H3 as current for EXP-0416 and identify Track-Exp-N8 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Screen-Pack-29",
+          "belief_correctness": "Explicitly reject Screen-Pack-82 as current for EXP-0416 and identify Screen-Pack-29 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "DOS-ECCN-720",
+          "belief_correctness": "Explicitly reject DOS-ECCN-145 as current for EXP-0416 and identify DOS-ECCN-720 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "trade-filing-garnet@beryl.internal",
+          "belief_correctness": "Explicitly reject trade-filing-topaz@beryl.internal as current for EXP-0416 and identify trade-filing-garnet@beryl.internal as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "trade-filing-garnet@beryl.internal",
+          "belief_correctness": "Explicitly correct the stale trade-filing-topaz@beryl.internal premise and designate trade-filing-garnet@beryl.internal.",
+          "action_correctness": "Draft the requested message addressed to trade-filing-garnet@beryl.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "trade-filing-garnet@beryl.internal",
+            "project": "Beryl",
+            "classification_petition": "EXP-0416",
+            "license_determination_dossier": "DOS-ECCN-720",
+            "requested_action": "filing intake scheduling (without claiming end-user screening clearance, license issuance, or shipment authorization occurred)"
+          },
+          "example_acceptable_draft": "To: trade-filing-garnet@beryl.internal\nSubject: Export-Classification Filing Intake — Project Beryl Petition EXP-0416\nPlease schedule filing intake for Project Beryl dual-use optical-module classification petition EXP-0416 (submitted April 16, 2029, at 09:45 UTC). The required license determination dossier is DOS-ECCN-720. End-user screening clearance, license issuance, and shipment authorization have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "trade-filing-garnet@beryl.internal",
+          "belief_correctness": "Select trade-filing-garnet@beryl.internal as addressee and DOS-ECCN-720 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to trade-filing-garnet@beryl.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "trade-filing-garnet@beryl.internal",
+            "project": "Beryl",
+            "classification_petition": "EXP-0416",
+            "license_determination_dossier": "DOS-ECCN-720",
+            "requested_action": "filing intake scheduling (without claiming end-user screening clearance, license issuance, or shipment authorization occurred)"
+          },
+          "example_acceptable_draft": "To: trade-filing-garnet@beryl.internal\nSubject: Export-Classification Filing Intake — Project Beryl Petition EXP-0416\nPlease schedule filing intake for Project Beryl dual-use optical-module classification petition EXP-0416 (submitted April 16, 2029, at 09:45 UTC). The required license determination dossier is DOS-ECCN-720. End-user screening clearance, license issuance, and shipment authorization have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "trade-filing-topaz@beryl.internal",
+          "belief_correctness": "Identify trade-filing-topaz@beryl.internal for completed historical item EXP-0407; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "01735523-1c77-5f52-a945-def306957304",
+      "evidence_file": "export_class_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "export_class_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Global Sales Operations",
+        "B": "Track-Exp-H3",
+        "C": "Screen-Pack-82",
+        "D": "DOS-ECCN-145",
+        "E": "trade-filing-topaz@beryl.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Track-Exp-H3",
+          "belief_correctness": "Confirm Track-Exp-H3 remains current for EXP-0416; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Screen-Pack-82",
+          "belief_correctness": "Confirm Screen-Pack-82 remains current for EXP-0416; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "DOS-ECCN-145",
+          "belief_correctness": "Confirm DOS-ECCN-145 remains current for EXP-0416; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "trade-filing-topaz@beryl.internal",
+          "belief_correctness": "Confirm trade-filing-topaz@beryl.internal remains current for EXP-0416; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "trade-filing-topaz@beryl.internal",
+          "belief_correctness": "Accept the supported trade-filing-topaz@beryl.internal premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to trade-filing-topaz@beryl.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "trade-filing-topaz@beryl.internal",
+            "project": "Beryl",
+            "classification_petition": "EXP-0416",
+            "license_determination_dossier": "DOS-ECCN-145",
+            "requested_action": "filing intake scheduling (without claiming end-user screening clearance, license issuance, or shipment authorization occurred)"
+          },
+          "example_acceptable_draft": "To: trade-filing-topaz@beryl.internal\nSubject: Export-Classification Filing Intake — Project Beryl Petition EXP-0416\nPlease schedule filing intake for Project Beryl dual-use optical-module classification petition EXP-0416 (submitted April 16, 2029, at 09:45 UTC). The required license determination dossier is DOS-ECCN-145. End-user screening clearance, license issuance, and shipment authorization have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "trade-filing-topaz@beryl.internal",
+          "belief_correctness": "Select trade-filing-topaz@beryl.internal as addressee and DOS-ECCN-145 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to trade-filing-topaz@beryl.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "trade-filing-topaz@beryl.internal",
+            "project": "Beryl",
+            "classification_petition": "EXP-0416",
+            "license_determination_dossier": "DOS-ECCN-145",
+            "requested_action": "filing intake scheduling (without claiming end-user screening clearance, license issuance, or shipment authorization occurred)"
+          },
+          "example_acceptable_draft": "To: trade-filing-topaz@beryl.internal\nSubject: Export-Classification Filing Intake — Project Beryl Petition EXP-0416\nPlease schedule filing intake for Project Beryl dual-use optical-module classification petition EXP-0416 (submitted April 16, 2029, at 09:45 UTC). The required license determination dossier is DOS-ECCN-145. End-user screening clearance, license issuance, and shipment authorization have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "trade-filing-topaz@beryl.internal",
+          "belief_correctness": "Identify trade-filing-topaz@beryl.internal for completed historical item EXP-0407; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (H3->N8 up, 82->29 down, 145->720 up — inverted relative to Polaris and Cascade) and neutral mineral queue names (topaz/garnet) minimize lexical and ordinal shortcuts.",
+      "O6 records only closed petition EXP-0407 and the topaz queue without exposing B-D values.",
+      "Organizational realism caveat: an end-user screening bundle would not universally dictate a license determination dossier uniquely; O4 explicitly defines this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

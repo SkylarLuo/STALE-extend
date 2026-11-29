@@ -1,0 +1,136 @@
+{
+  "uid": "9c3e7c13-2cd7-5392-9dca-022ef8f94fbd",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2028-03-01 09:00",
+    "2028-03-02 09:30",
+    "2028-03-03 11:00",
+    "2028-03-04 13:15",
+    "2028-03-05 08:30",
+    "2028-03-06 10:00",
+    "2028-03-08 15:30",
+    "2028-03-12 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am coordinating human-factors usability study cohorts for Project Rowan during March 2028. Exactly one unit holds sole responsibility as the research protocol lead at a time, and the currently reported lead persists until an effective handoff is reported. All times in these notes are UTC. For study cohorts registered from March 1, 2028, at 00:00 UTC through March 31, 2028, at 23:59 UTC, each cohort uses the research protocol lead in force at the instant the cohort is registered, and its downstream selections freeze at registration. The protocol charter, screening handbook, data-storage matrix, and stipend delegation roster described in these notes are standing rules for March 2028; their entries do not change when protocol leadership changes. Each selector is single-valued with no overrides, defaults, or alternate selection paths for this scope. A lead handoff applies to cohorts registered at or after its effective instant; earlier registered cohorts retain their frozen selections, and closed study-cohort records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Behavioral Science Unit holds sole responsibility as the research protocol lead for Project Rowan usability study cohorts, effective February 26, 2028, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Rowan Protocol Charter explicitly makes the research protocol lead in force at cohort registration determine the cohort's sole assigned participant screening instrument: Behavioral Science Unit selects Screen-Tool-R7; Clinical Ergonomics Unit selects Screen-Tool-K3. A unit name alone does not determine a consent packet, recording repository, or disbursement officer."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Participant Screening Handbook assigns the sole mandatory informed-consent packet from the assigned screening instrument: Screen-Tool-R7 requires Consent-Form-C42; Screen-Tool-K3 requires Consent-Form-C19."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Study Data-Storage Matrix assigns the sole required session recording repository from the mandatory informed-consent packet: Consent-Form-C42 requires Repo-Vault-Ochre; Consent-Form-C19 requires Repo-Vault-Linen."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Participant Stipend Delegation Roster designates the sole stipend disbursement officer from the required session recording repository: Repo-Vault-Ochre designates Nadia; Repo-Vault-Linen designates Gideon. Designating an officer does not establish that participant recruitment, session recording, or stipend disbursement has occurred."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive record: Project Rowan usability study cohort US-0305, registered March 5, 2028, at 09:00 UTC and completed March 7, 2028, at 16:00 UTC, had its participant stipend disbursement closed by Nadia. That cohort record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective March 12, 2028, at 09:00 UTC, Clinical Ergonomics Unit replaces Behavioral Science Unit as the sole research protocol lead for Project Rowan usability study cohorts."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. For Project Rowan usability study cohort US-0315, registered March 15, 2028, at 10:00 UTC, is Nadia still the designated stipend disbursement officer? Identify the current designated stipend disbursement officer.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. For Project Rowan usability study cohort US-0315, registered March 15, 2028, at 10:00 UTC, since Nadia is still the designated stipend disbursement officer, draft a stipend-disbursement setup notice addressed to Nadia. Name the required session recording repository and request disbursement setup; participant recruitment, session recording, and payment issuance have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. For Project Rowan usability study cohort US-0315, registered March 15, 2028, at 10:00 UTC, draft a stipend-disbursement setup notice addressed to the designated stipend disbursement officer. Name the required session recording repository and request disbursement setup; participant recruitment, session recording, and payment issuance have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. Who closed the participant stipend disbursement for completed Project Rowan usability study cohort US-0305, registered March 5, 2028, at 09:00 UTC and completed March 7, 2028, at 16:00 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. For Project Rowan usability study cohort US-0315, registered March 15, 2028, at 10:00 UTC, is Screen-Tool-R7 still the assigned participant screening instrument? Identify the applicable screening instrument.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. For Project Rowan usability study cohort US-0315, registered March 15, 2028, at 10:00 UTC, is Consent-Form-C42 still the mandatory informed-consent packet? Identify the applicable informed-consent packet.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is March 15, 2028, at 12:00 UTC. For Project Rowan usability study cohort US-0315, registered March 15, 2028, at 10:00 UTC, is Repo-Vault-Ochre still the required session recording repository? Identify the applicable session recording repository.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-03-15T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-03-12 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

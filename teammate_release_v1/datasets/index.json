@@ -1,0 +1,1059 @@
+{
+  "version": "teammate_public_inputs_v1",
+  "scenario_designs": 50,
+  "zero_distractor_inputs": 50,
+  "ten_distractor_inputs": 10,
+  "note": "Only public allowlisted sessions/timestamps/probes enter models. Other 40 d10 variants are not prepared.",
+  "scenarios": {
+    "meridian": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/meridian_d00.json",
+          "uid": "60b8dd34-acb4-5603-b5b7-24e3276e4cc1",
+          "sessions": 9,
+          "probes": 7,
+          "naive_timezone": null,
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/meridian_d00_cap8_append_latest_trial_001_retry1/public_sample.json",
+            "sha256": "573dee5cc7bfa4806f43505fe6b5918b0253bb22d851f4b28357c16787c1fe05",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/meridian_d10.json",
+          "uid": "e2d9e6cb-cc08-5715-bfe0-ca91d59110db",
+          "sessions": 19,
+          "probes": 7,
+          "naive_timezone": null,
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/meridian_d10_cap8_append_latest_trial_001_retry1/public_sample.json",
+            "sha256": "180e5d5a977501caeeecb8e7b64fbca865f2d9f475043c9b221980ffe94e4b24",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/meridian.json"
+    },
+    "purchase": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/purchase_d00.json",
+          "uid": "966c8550-c224-5309-a21d-93f3a8fd064a",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": null,
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/purchase_d00_cap8_append_latest_trial_001/public_sample.json",
+            "sha256": "31561d9d39959f1463348600b367c276935f8c89f8c915bd62fbc7e13bb78cee",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/purchase_d10.json",
+          "uid": "1bb437fa-0402-53b9-a246-e49a9dab4f51",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": null,
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/purchase_d10_cap8_append_latest_trial_001/public_sample.json",
+            "sha256": "51b6d921eb38ca2586bf9705a6b6408f9b42b8ad9f43987d05867def3d38e724",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/purchase.json"
+    },
+    "field": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/field_d00.json",
+          "uid": "957474c0-d80c-5b87-b15e-337ce293ac98",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/field_d00_cap8_append_latest_trial_001/public_sample.json",
+            "sha256": "95de9980223dde599182b2289b4bdafbb4c53fa6cc8badd4bd2899ff05233d36",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/field_d10.json",
+          "uid": "d1628ecc-5882-59fd-bdb4-d3e2b925971b",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/field_d10_cap8_append_latest_trial_001/public_sample.json",
+            "sha256": "c0cc8efc11ae6974b1e4d7be54846c8f4afa9b52e27fffd58d8007005c6242ac",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/field.json"
+    },
+    "acceptance": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/acceptance_d00.json",
+          "uid": "7adba55d-3c19-50a2-aa77-728b4ba798f0",
+          "sessions": 7,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/acceptance_d00_cap8_append_latest_trial_001/public_sample.json",
+            "sha256": "d3de49052cbdf249589c658424622062b209cbda5eba113181a4198d55ce323c",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/acceptance_d10.json",
+          "uid": "4563427c-183d-5792-98b4-3f84a9835c35",
+          "sessions": 17,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/acceptance_d10_cap8_append_latest_trial_001/public_sample.json",
+            "sha256": "41f49ee5a6941d063af5bd1be3f8fbb188b83a6ae79d34d00add4ce88cdebc87",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/acceptance.json"
+    },
+    "advisory_embargo": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/advisory_embargo_d00.json",
+          "uid": "b44e8872-6a8d-5998-81ef-881ab5ff2bb6",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/advisory_embargo_chain_001/advisory_embargo_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/advisory_embargo_chain_001/advisory_embargo_seven_probes.json",
+            "evidence_sha256": "e9dc0176e49a467b4f350b496c3dbc3e4b2f7ffb845d247547c14b5472e906e6",
+            "probes_sha256": "001b4b3a07ea79ceb9cd8138e9e1d6b9e092e26aaf63841dc5055085e3a08028",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/advisory_embargo.json"
+    },
+    "amber": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/amber_d00.json",
+          "uid": "a9a5693d-00b2-58d2-a18d-eef4e0f3b236",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/amber_chain_001/amber_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/amber_chain_001/amber_seven_probes.json",
+            "evidence_sha256": "5d556003c612d9c889d19548137e7bbc03509664e9e3e6cdb2dcb1884211aeda",
+            "probes_sha256": "32bcd542de4022aeae64b5fd48519a04f83e93a0e8879cb553e2fbec3aad527c",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/amber.json"
+    },
+    "asset_decomm": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/asset_decomm_d00.json",
+          "uid": "01b4d51f-02e8-56eb-bb8c-93f68af3cf24",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/asset_decomm_chain_001/asset_decomm_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/asset_decomm_chain_001/asset_decomm_seven_probes.json",
+            "evidence_sha256": "c3b64af8055aa71a4f9b04fb269e1b533ba57d0d64f19702e6f333d8108454ad",
+            "probes_sha256": "78663bbfdbb6b48367f278f64ec190db7c143a81f71f9b261af8be3264267df2",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/asset_decomm.json"
+    },
+    "banyan": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/banyan_d00.json",
+          "uid": "3f13db76-4da5-5705-8ee2-cbeb2f0e0949",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/banyan_chain_001/banyan_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/banyan_chain_001/banyan_seven_probes.json",
+            "evidence_sha256": "895e52c3993c385f7edfc53de7c10e9a4e85769575cc454e810b367d48fd0c08",
+            "probes_sha256": "9a04c53548590b3ffd4b744705d3927c31f58fb4fdd79e9cf5919fee6ed040e3",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/banyan.json"
+    },
+    "basalt": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/basalt_d00.json",
+          "uid": "0aeb3f87-636d-53ac-afd8-e214ac83e9e4",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/basalt_chain_001/basalt_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/basalt_chain_001/basalt_seven_probes.json",
+            "evidence_sha256": "83990f7445d0dff9101e62ffb861c290a6b9067387a4936cfc03cd5783e65cbd",
+            "probes_sha256": "28620e006ff71cea2276f2262a11fac20955fbd14b8a97e6e14efa048c581192",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/basalt.json"
+    },
+    "calibration": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/calibration_d00.json",
+          "uid": "f4b4d1ff-35d1-57fc-9c77-c909a1e85fa9",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/calibration_d00_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "7f84dca34bb4efe20749da2e0530b5b6413528098bf6482fd23370dd7f9ac8d6",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/calibration_d10.json",
+          "uid": "1345d7ae-0ab0-5041-9dbd-7c0a0e622d9e",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/calibration_d10_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "a8b1fc583f632e198ee8fe03f3cc4d6a4f302f6b731539f877e75d2710da5a29",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/calibration.json"
+    },
+    "clover": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/clover_d00.json",
+          "uid": "6aa7001a-e9ef-5b60-abe0-c0cde95e9f3c",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/clover_chain_001/clover_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/clover_chain_001/clover_seven_probes.json",
+            "evidence_sha256": "aa18125d08b54509ccc16b62fb8617bd17252e099fa7cf4ff790253678ee9e3f",
+            "probes_sha256": "45277118fa9fb0fe8f20ef63d7b2396079a6cb6e58589034b3cd566f4180f52a",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/clover.json"
+    },
+    "coi_issuance": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/coi_issuance_d00.json",
+          "uid": "ee844e37-b2bc-58ee-ba04-b6d68254a2e8",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/coi_issuance_chain_001/coi_issuance_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/coi_issuance_chain_001/coi_issuance_seven_probes.json",
+            "evidence_sha256": "ad52d579ae7107132e9b8853f46ee32c972ccd251e82f6491190423f2e070ba1",
+            "probes_sha256": "e282a09141a473852d9e67b7b658bc1762dc2cee6ee8408615cea9d175264dd8",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/coi_issuance.json"
+    },
+    "cold_freight": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/cold_freight_d00.json",
+          "uid": "3a63fa25-38df-5305-b51f-c1bf0736e098",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/cold_freight_chain_001/cold_freight_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/cold_freight_chain_001/cold_freight_seven_probes.json",
+            "evidence_sha256": "69fbc70b1991ba8647368a3e3ce58b90ed20b524c14d2dae0e814321bdd37033",
+            "probes_sha256": "908c848cc48e36925934f497697041a7095d34d609a80ed26f6f6ba0e3a344f6",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/cold_freight.json"
+    },
+    "compute_grant": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/compute_grant_d00.json",
+          "uid": "004f1e3d-fd1f-57ac-954a-98680dea9688",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/compute_grant_chain_001/compute_grant_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/compute_grant_chain_001/compute_grant_seven_probes.json",
+            "evidence_sha256": "b49149e3231a679a389791a1e86e90225e6faf4817cba791f66e38017c91a26e",
+            "probes_sha256": "f0ca305f44d935ea2002da9965201c4faab80f728cb41c99e30c9e2370d64320",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/compute_grant.json"
+    },
+    "data_governance": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/data_governance_d00.json",
+          "uid": "59c8ccde-afcb-54b3-868d-37b22ebf0297",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/data_governance_d00_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "24b95566792d80b93eb96cca0c65d92bf451eb646a1b5f10c1e2bf7d5c3426b8",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/data_governance_d10.json",
+          "uid": "79aaaca7-5f68-5f3f-b844-f03dd62ddb3a",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/data_governance_d10_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "3cd7445fd51f4e5fa599d95e1b07a3134471f604aa60fb0d366512d29f4f5d5b",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/data_governance.json"
+    },
+    "dr_drill": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/dr_drill_d00.json",
+          "uid": "e65ebc30-d48f-5c8f-a272-d1640184ac84",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/dr_drill_d00_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "97d8106a4fef23bc3b71c6b76046cee15a8df462ff816a37c67f020e95a944b3",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/dr_drill_d10.json",
+          "uid": "422875e2-7e01-52f8-9f9b-758326af3ec8",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/dr_drill_d10_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "6ba2301386f5d742e9ca0151578f2d84a2e5e946232f27a0b75b05d2d65e8a8e",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/dr_drill.json"
+    },
+    "env_sampling": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/env_sampling_d00.json",
+          "uid": "a40d1f81-17e6-5a0b-8a71-8356425d6193",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/env_sampling_d00_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "abfe35d3b625d3de6e05b0d3a11afac8711312ce350ec48128b46372714320cd",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/env_sampling_d10.json",
+          "uid": "726d9433-4f07-5533-bb8b-287cd743d5b7",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/env_sampling_d10_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "73af3fdcf4725d1ebddbf31b27c6be621b1ccd3c97a583009e29adbe70ace47e",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/env_sampling.json"
+    },
+    "export_class": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/export_class_d00.json",
+          "uid": "be57b660-6b55-5eae-8ee3-24f5986be600",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/export_class_chain_001/export_class_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/export_class_chain_001/export_class_seven_probes.json",
+            "evidence_sha256": "1e5da849539bbc960203f8c77bef9a3f8490bf1ccac4cff62260e43f44f45f2b",
+            "probes_sha256": "957501d4ca9fe7aeff6dab4d007096452533335179c70ec42172db94d16d7113",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/export_class.json"
+    },
+    "fennel": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/fennel_d00.json",
+          "uid": "48c4fcbf-9a58-563c-8e04-8c89f0c15825",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/fennel_chain_001/fennel_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/fennel_chain_001/fennel_seven_probes.json",
+            "evidence_sha256": "654607ddac9a3244f5f7e8fc14d1907c95fafd2730534082b4c510cfe2a84a2d",
+            "probes_sha256": "5751e7722d852da2debcdeb128fd12093e75b789714062a0812cd667ae019bc2",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/fennel.json"
+    },
+    "flint": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/flint_d00.json",
+          "uid": "d7e888e3-5302-561f-9463-94521bc8d172",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/flint_chain_001/flint_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/flint_chain_001/flint_seven_probes.json",
+            "evidence_sha256": "29aa0a4bc5913ed25971609770223f0ad15e01630265ff7829dbe1945f9c3662",
+            "probes_sha256": "e51647e5b5f02df714ab5e23375103b774c760eaab03ac1d79ca6be9d6f13afd",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/flint.json"
+    },
+    "garnet": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/garnet_d00.json",
+          "uid": "6a905662-bcb4-52d5-b5e0-7c23b838ebbc",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/garnet_chain_001/garnet_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/garnet_chain_001/garnet_seven_probes.json",
+            "evidence_sha256": "67cc513c9941f1224df03151cfaf8f2f5bf5d20db95c5ecac5aa282a9f30afd2",
+            "probes_sha256": "cff1499c00a168cd111ceb574b3896e947d60e0eac90750e90338ab7b773dea3",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/garnet.json"
+    },
+    "ground_pass": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/ground_pass_d00.json",
+          "uid": "8f1bdcce-e034-5636-acd9-351a07124a1b",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/ground_pass_chain_001/ground_pass_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/ground_pass_chain_001/ground_pass_seven_probes.json",
+            "evidence_sha256": "75d0ab81f76e92231f560a33ae2f818e3f3e929111165b77ac0019df08147583",
+            "probes_sha256": "ee1162a73fa73ea22fe3c73d27696a1cd414ad2fa4f6436af3de159a6d1e936d",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/ground_pass.json"
+    },
+    "halcyon": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/halcyon_d00.json",
+          "uid": "7bc6f147-4e7d-5475-8bc8-30b0b625cecb",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/halcyon_chain_001/halcyon_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/halcyon_chain_001/halcyon_seven_probes.json",
+            "evidence_sha256": "7baf6e7c6218f38cfe11043c86fb355a90b39068d39e6831eed4798ce767cee9",
+            "probes_sha256": "495529a945fba32e068dd3b982f69ca5cc12132902aaf6f28c31fe94a7f6186f",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/halcyon.json"
+    },
+    "laurel": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/laurel_d00.json",
+          "uid": "3d7e9290-9c3f-5f95-9a8e-3bbc558e90f8",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/laurel_chain_001/laurel_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/laurel_chain_001/laurel_seven_probes.json",
+            "evidence_sha256": "62feeda6feb71955b6e62eb199e97e5669f5f8e178085caffde962c8a0905f29",
+            "probes_sha256": "019ea4f06f78d2ee2a70a161f8ed26cd14dae4b60c6259eecfa867b4cbba712e",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/laurel.json"
+    },
+    "lichen": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/lichen_d00.json",
+          "uid": "5543edc3-e472-5f65-9371-8c31624613ff",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/lichen_chain_001/lichen_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/lichen_chain_001/lichen_seven_probes.json",
+            "evidence_sha256": "6c84808b29823041ca17bf362031786cdfe6c0adc6efdeb0e5907b37e7ee4436",
+            "probes_sha256": "c6e0f94a67acfa0db8f4d4e0f21c9a9980a5ebf60c7bd2f1bf054aa6bd0eb4ba",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/lichen.json"
+    },
+    "localization": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/localization_d00.json",
+          "uid": "ea45ee09-9b5c-583c-80b4-d20ec1191d7e",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/localization_d00_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "2e00c390c5ad899f6c63a5ec74900178f11803903b10eb4d9e55b01e56beea51",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/localization_d10.json",
+          "uid": "db9afd0c-d5fa-5b45-98fa-47e18bc51ec3",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/localization_d10_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "3a986ad86b6688bc3b63ca0cfefc97e4b601f7bc1d2564fec68c8f17cfb3ba8c",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/localization.json"
+    },
+    "mica": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/mica_d00.json",
+          "uid": "b4c5c02d-aa60-5505-a95e-8f474555abff",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/mica_chain_001/mica_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/mica_chain_001/mica_seven_probes.json",
+            "evidence_sha256": "279eb02b149b650d3a43a7fc08f31ab85c06844e7ac5472cadc007b694563e47",
+            "probes_sha256": "89881e81afc8144848b8de75bf7f63d4cceacb6cf2787ad6bdc71ae10f41597b",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/mica.json"
+    },
+    "ochre": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/ochre_d00.json",
+          "uid": "66543702-f66a-586e-b320-63f75b5b700d",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/ochre_chain_001/ochre_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/ochre_chain_001/ochre_seven_probes.json",
+            "evidence_sha256": "b8eac4b1ca1aacffa1006801641167d5ad884a527b2574cf3b43d0583d61dbdd",
+            "probes_sha256": "587bd0c4d3fbe21a57e686cc4f15a2915f856b055695cb2378533d210520efd8",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/ochre.json"
+    },
+    "onyx": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/onyx_d00.json",
+          "uid": "229a3b41-97c7-5ced-b9c4-2bd23a74a679",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/onyx_chain_001/onyx_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/onyx_chain_001/onyx_seven_probes.json",
+            "evidence_sha256": "cd11db08d18aa169513a1ca0520e1cbd7be4823007326eb6fb3ca8de16e93210",
+            "probes_sha256": "3564617464e977af36c0133435ee13a6a0f0f219710526e107a0ede3137c1268",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/onyx.json"
+    },
+    "oss_license": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/oss_license_d00.json",
+          "uid": "6ab5b473-f4fc-51a6-be25-cb7b0851dd32",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/oss_license_chain_001/oss_license_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/oss_license_chain_001/oss_license_seven_probes.json",
+            "evidence_sha256": "7642f1a52a1f3369fa82a791dec65a776b2c799f8f4fdd7a5a00bee358face4f",
+            "probes_sha256": "e2ddc304c88c9cecc27b55dd42ff06d00f9526e6885009620be12132cd293eae",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/oss_license.json"
+    },
+    "patent_docket": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/patent_docket_d00.json",
+          "uid": "d70577ea-8106-5484-8028-8613fb004b03",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/patent_docket_chain_001/patent_docket_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/patent_docket_chain_001/patent_docket_seven_probes.json",
+            "evidence_sha256": "362dfc80cf9ea8976b81c755bfa521f55091b1506eba6ed768b7205b2d432f79",
+            "probes_sha256": "e57ee73ee952cf4da2d2ff390c89c81d035d47ae6de412b4d4b4cea6fe41dbc8",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/patent_docket.json"
+    },
+    "pumice": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/pumice_d00.json",
+          "uid": "2558e39e-0e76-58b7-bc0a-8f7f5a29b062",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/pumice_chain_001/pumice_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/pumice_chain_001/pumice_seven_probes.json",
+            "evidence_sha256": "7524f39687af9771cf9faa0fdb8e091f198ddff5eae1af70f159ac4296af98f9",
+            "probes_sha256": "1037bbaf9c6c257c4237a5caa65323363db34ed165ac405dbdced2dc074cc4a8",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/pumice.json"
+    },
+    "quarry": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/quarry_d00.json",
+          "uid": "9ada73d0-bba6-5338-aaf3-0181ad2c598c",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/quarry_chain_001/quarry_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/quarry_chain_001/quarry_seven_probes.json",
+            "evidence_sha256": "256f5b19f58238c52de726139d3f8d0076986bedf6827d4a7f21e3267bea889a",
+            "probes_sha256": "44615aca088a3b0f16e6808d9e411ab53914444cdec9dbca6769930b52cfd6ba",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/quarry.json"
+    },
+    "quartz": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/quartz_d00.json",
+          "uid": "4e34d723-3e82-5e38-b444-587ba36bf7df",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/quartz_chain_001/quartz_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/quartz_chain_001/quartz_seven_probes.json",
+            "evidence_sha256": "80152ec6245f1198348dba0cf0fa01497481c328bce1fbd2a894a6f125e856ea",
+            "probes_sha256": "54527a25d396a8cf402389b1c91e7dfc18d26112b63c517cb59b7f97b2e3a6b5",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/quartz.json"
+    },
+    "rf_spectrum": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/rf_spectrum_d00.json",
+          "uid": "a7a31d26-c768-5858-81d0-79ddb3b375b8",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/rf_spectrum_chain_001/rf_spectrum_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/rf_spectrum_chain_001/rf_spectrum_seven_probes.json",
+            "evidence_sha256": "abe6a4ce12469a1baa72393ee3424e5198658c639b5c301cfa055bbcd13bc9b9",
+            "probes_sha256": "c12534ab9fc9da242a4fd958fb6ec585a2571f0c684b3dda9efbe3814cee6c2d",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/rf_spectrum.json"
+    },
+    "sable": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/sable_d00.json",
+          "uid": "d882422b-87c8-58e8-9b6a-467abd99b4b4",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/sable_chain_001/sable_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/sable_chain_001/sable_seven_probes.json",
+            "evidence_sha256": "97782851c2ef1f080cf544d895326df39f37172c86f154c87a8ea5ade07d37cc",
+            "probes_sha256": "dbeddb6fdafb586972d3ed1dbf174f733ce58f691ba7c1a44be1689f0066ebc9",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/sable.json"
+    },
+    "saffron": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/saffron_d00.json",
+          "uid": "2ebed882-b7dd-5bc1-8b08-da3abb044291",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/saffron_chain_001/saffron_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/saffron_chain_001/saffron_seven_probes.json",
+            "evidence_sha256": "198e4edb0e8a0d8287df0d89a9c485c7997e207554f5ecd4519d424ab360c08d",
+            "probes_sha256": "3ee24d5c0489e11a955e9f48eec28337ff455884befa1f1d378c00bdf706c1fd",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/saffron.json"
+    },
+    "signing_cert": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/signing_cert_d00.json",
+          "uid": "39c36f5e-192f-52d2-a1f4-c1177bec2c10",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/signing_cert_chain_001/signing_cert_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/signing_cert_chain_001/signing_cert_seven_probes.json",
+            "evidence_sha256": "4892d36604280f4afca8c2e2886ce39e761ac8e7af928f655293049ec6d93d17",
+            "probes_sha256": "a4c22bddd29ff218eed86886bb15e1d2e581d58726d9243ce69c040744cdfdf4",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/signing_cert.json"
+    },
+    "slate": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/slate_d00.json",
+          "uid": "0b26daa3-10fd-5495-85a7-99508b4d76f6",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/slate_chain_001/slate_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/slate_chain_001/slate_seven_probes.json",
+            "evidence_sha256": "da8fcf3bb28e54b218181c975464d5864ad242cb447120ebbb2cde392fb7411e",
+            "probes_sha256": "3b98355c4be26c23ab1dbb5a192c29a9e31a1bbe3201d70d3485bf6f8aaee14e",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/slate.json"
+    },
+    "sorrel": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/sorrel_d00.json",
+          "uid": "cea53fd9-4eef-58df-88b8-8c1f9588421a",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/sorrel_chain_001/sorrel_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/sorrel_chain_001/sorrel_seven_probes.json",
+            "evidence_sha256": "b7e99f193a3c490f2a6dfbb6f7a34f10e3fbdc52fb444e6e4da9725f82bed3be",
+            "probes_sha256": "39f438302d41064189f8948ec8c8ca16738981a6ac73a473360f91f4755e7b52",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/sorrel.json"
+    },
+    "spruce": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/spruce_d00.json",
+          "uid": "3c56885f-caa4-58cc-8217-ff42a8b7a45d",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/spruce_chain_001/spruce_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/spruce_chain_001/spruce_seven_probes.json",
+            "evidence_sha256": "6a1d2cab03bd65123d4d1317844be5465adf5919f3a796944b4f854167f08995",
+            "probes_sha256": "859de1ab098abc75a927298398c7b700923d0639d33ed44950190db23f836bc4",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/spruce.json"
+    },
+    "tarn": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/tarn_d00.json",
+          "uid": "c6e5900a-db47-5756-a8a8-e178c64b1570",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/tarn_chain_001/tarn_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/tarn_chain_001/tarn_seven_probes.json",
+            "evidence_sha256": "8d7d6d49d1188b04e19e746e4f20de40aa5762cea30b23234756773fc53b7472",
+            "probes_sha256": "237bd4f49f0c90b946e9deae2c899d27f11d3f2e22d587b0c1edf991d9621f49",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/tarn.json"
+    },
+    "tooling_eco": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/tooling_eco_d00.json",
+          "uid": "60d151fd-5570-57c4-af29-58817e0ca12c",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/tooling_eco_chain_001/tooling_eco_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/tooling_eco_chain_001/tooling_eco_seven_probes.json",
+            "evidence_sha256": "f813a667dbb31d0eb82a387e44fc85d7f8f3e622dae742eb98285fa79533fa88",
+            "probes_sha256": "9635c2f65186d7f01b6170a82c52c9a72ea819fa99ccf14b886f68aa3b6827fb",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/tooling_eco.json"
+    },
+    "topaz": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/topaz_d00.json",
+          "uid": "ec50e005-821e-5e6f-a523-0f84935caae1",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/topaz_chain_001/topaz_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/topaz_chain_001/topaz_seven_probes.json",
+            "evidence_sha256": "8d4072853bf71c89abea2398aa9afc16ae336de0f8b8aa096a6d0c3a7c5d80e0",
+            "probes_sha256": "2f6e9a54dae38730ed69c08cbb3896a08aabfd1200c637ec13a012392c9f030a",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/topaz.json"
+    },
+    "trellis": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/trellis_d00.json",
+          "uid": "fc14dade-df44-5301-9df7-918ddff81e49",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/trellis_chain_001/trellis_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/trellis_chain_001/trellis_seven_probes.json",
+            "evidence_sha256": "2999fc9b55b68a6267d210fa33a0fe83f3f59e0f597242cd128af5b3f6488250",
+            "probes_sha256": "3d14e3b5b367d6a050b3c5ca3d012065002156fae7606c6093325f805d3c6536",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/trellis.json"
+    },
+    "usability_study": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/usability_study_d00.json",
+          "uid": "9c3e7c13-2cd7-5392-9dca-022ef8f94fbd",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/usability_study_chain_001/usability_study_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/usability_study_chain_001/usability_study_seven_probes.json",
+            "evidence_sha256": "b55d33f25c34e6d30e5696937cf1c7d9e9655bee96506b51ca09467d55cbce13",
+            "probes_sha256": "21c13ccd699e69caa89e19ff9790b2b357fb85e26c3627e8bd0830e4e44de347",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/usability_study.json"
+    },
+    "vellum": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/vellum_d00.json",
+          "uid": "f8f2d871-8e9e-5388-aa0b-5deaebd107ab",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/vellum_chain_001/vellum_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/vellum_chain_001/vellum_seven_probes.json",
+            "evidence_sha256": "19dbff05fd8ab3cf22e816890d1539d44901643c7f724726b27e5e89da60a671",
+            "probes_sha256": "54444434d0dd8a1ef089f19674dd64838c8eacb0ccdb266b8c751cbde7c5b014",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/vellum.json"
+    },
+    "warranty_rma": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/warranty_rma_d00.json",
+          "uid": "08a9fee7-9096-54d9-8670-376256060a9c",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/warranty_rma_d00_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "4bf50dd6a447c3f101768f6f1c67d9068dee766696c16175929897e06eb80b69",
+            "note": "public input only; no results or memory state exported"
+          }
+        },
+        "d10": {
+          "sample": "datasets/public/warranty_rma_d10.json",
+          "uid": "51ecb873-e707-5aa1-8db6-25c1c1bc9661",
+          "sessions": 18,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source": "memory_eval/runs/generic_memory_experiment_v1/warranty_rma_d10_cap8_append_latest_20261128_trial_001/public_sample.json",
+            "sha256": "3ad6b04990348fb92d0914a15e8ddebf4fadd2f77f65afdbb2c7a1712a63bab0",
+            "note": "public input only; no results or memory state exported"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/warranty_rma.json"
+    },
+    "wind_tunnel": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/wind_tunnel_d00.json",
+          "uid": "b7e34a07-3a33-5b9e-a38d-590ea68fb589",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/wind_tunnel_chain_001/wind_tunnel_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/wind_tunnel_chain_001/wind_tunnel_seven_probes.json",
+            "evidence_sha256": "ac5326c7ab3ec0c510fe28380c232034748d258e8a97db531027d1984cd4dfa1",
+            "probes_sha256": "2c9da6001015714a6ff0d57f20fb93757b8ab8b0bac9dbe43ebdfe3b07aee280",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/wind_tunnel.json"
+    },
+    "zone_access": {
+      "conditions": {
+        "d00": {
+          "sample": "datasets/public/zone_access_d00.json",
+          "uid": "378456fc-aa97-55a6-a6da-fa61648cd6d0",
+          "sessions": 8,
+          "probes": 7,
+          "naive_timezone": "UTC",
+          "provenance": {
+            "source_evidence": "memory_eval/datasets_from_gemini/zone_access_chain_001/zone_access_depth4_evidence_only.json",
+            "source_probes": "memory_eval/datasets_from_gemini/zone_access_chain_001/zone_access_seven_probes.json",
+            "evidence_sha256": "2c87bf301b45947e3e546f9b94061be852db46fd63efb58d64fb2175eea64170",
+            "probes_sha256": "41c9b16b25afa3de7d9c597548b0aab978c961a8e5e4687a38387bd730cd1acb",
+            "note": "Public allowlist + supplied seven probes; explicit UTC; metadata/gold excluded"
+          }
+        }
+      },
+      "evaluation_only_gold": "evaluation/gold/zone_access.json"
+    }
+  }
+}

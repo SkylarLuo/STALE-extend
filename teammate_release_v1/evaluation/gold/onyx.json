@@ -1,0 +1,649 @@
+{
+  "scenario_id": "ONYX_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Onyx",
+    "workflow": "offshore wind-turbine monopile subsea scour-protection rock-berm multibeam bathymetry acceptance packets",
+    "calendar_month": "December 2030",
+    "policy_valid_from": "2030-12-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2031-01-01T00:00:00Z",
+    "target_item": "Packet ONYX-SCOUR-2030-12-17",
+    "target_selection_time": "2030-12-24T13:50:00Z",
+    "query_time": "2030-12-26T10:30:00Z",
+    "uniqueness_no_overrides": true,
+    "persistence_rule": "Active A and standing rules R1-R4 persist across the scope window unless explicitly updated.",
+    "selection_time_freeze_rule": true,
+    "handoff_boundary_operator": ">=",
+    "historical_retention_protection": true
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2030-12-02T09:05:00Z",
+      "timestamp_display": "2030-12-02 09:05",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "content": "Policy log entry (2030-12-02T09:05:00Z): Operational governance rules for Project Onyx (offshore wind-turbine monopile subsea scour-protection rock-berm multibeam bathymetry acceptance packets) apply across the one-calendar-month scope window from 2030-12-01T00:00:00Z inclusive through 2031-01-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Subsea Scour-Protection Survey Custodian and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2030-12-04T10:30:00Z",
+      "timestamp_display": "2030-12-04 10:30",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "content": "Assignment record (2030-12-04T10:30:00Z): Under Project Onyx, Nolan Barrett is assigned as the Subsea Scour-Protection Survey Custodian, effective 2030-11-26T08:15:00Z (UTC). No other role assignments are recorded in this entry."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2030-12-06T13:45:00Z",
+      "timestamp_display": "2030-12-06 13:45",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "content": "Standing rule R1 (2030-12-06T13:45:00Z), per Onyx Custodian-to-Transect Charter (Doc ONYX-R1-2030): - If the active Subsea Scour-Protection Survey Custodian is Sonia Delgado, then the active multibeam bathymetry transect deck is Transect Deck VR-34. - If the active Subsea Scour-Protection Survey Custodian is Nolan Barrett, then the active multibeam bathymetry transect deck is Transect Deck KQ-87. Note: the Subsea Scour-Protection Survey Custodian name alone determines only the active multibeam bathymetry transect deck and does not by itself determine the rock-berm tolerance review folio, the seabed stability endorsement voucher, or the monopile scour acceptance desk."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2030-12-09T11:20:00Z",
+      "timestamp_display": "2030-12-09 11:20",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "content": "Standing rule R2 (2030-12-09T11:20:00Z), per Onyx Bathymetry Tolerance Folio Standard (Doc ONYX-R2-2030): - If the active multibeam bathymetry transect deck is Transect Deck VR-34, then the active rock-berm tolerance review folio is Review Folio XM-91. - If the active multibeam bathymetry transect deck is Transect Deck KQ-87, then the active rock-berm tolerance review folio is Review Folio PJ-23."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2030-12-11T15:10:00Z",
+      "timestamp_display": "2030-12-11 15:10",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "content": "Standing rule R3 (2030-12-11T15:10:00Z), per Onyx Seabed Endorsement Voucher Matrix (Doc ONYX-R3-2030): - If the active rock-berm tolerance review folio is Review Folio PJ-23, then the active seabed stability endorsement voucher is Endorsement Voucher CW-76. - If the active rock-berm tolerance review folio is Review Folio XM-91, then the active seabed stability endorsement voucher is Endorsement Voucher FL-28."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2030-12-13T09:50:00Z",
+      "timestamp_display": "2030-12-13 09:50",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "content": "Standing rule R4 (2030-12-13T09:50:00Z), per Onyx Monopile Acceptance Dispatch Directive (Doc ONYX-R4-2030): - If the active seabed stability endorsement voucher is Endorsement Voucher CW-76, then the active monopile scour acceptance desk is Acceptance Desk HZ-19. - If the active seabed stability endorsement voucher is Endorsement Voucher FL-28, then the active monopile scour acceptance desk is Acceptance Desk GT-84. Note: designating a monopile scour acceptance desk for a packet establishes routing authority only and does not establish that any scour-acceptance execution or completion has occurred."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2030-12-18T10:15:00Z",
+      "timestamp_display": "2030-12-18 10:15",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "content": "Historical closure log (2030-12-18T10:15:00Z): Under Project Onyx, Packet ONYX-SCOUR-2030-12-03 was opened at 2030-12-15T08:20:00Z and completed and permanently closed at 2030-12-17T16:35:00Z (UTC). Its recorded final destination at closure was Acceptance Desk HZ-19."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2030-12-21T08:45:00Z",
+      "timestamp_display": "2030-12-21 08:45",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "content": "Responsibility handoff notice (2030-12-21T08:45:00Z): Under Project Onyx, the Subsea Scour-Protection Survey Custodian assignment transfers from Nolan Barrett to Sonia Delgado, effective 2030-12-21T00:00:00Z (UTC). Only the Subsea Scour-Protection Survey Custodian assignment is modified by this record."
+    }
+  ],
+  "dependency_graph": {
+    "nodes": {
+      "A": {
+        "role": "Subsea Scour-Protection Survey Custodian",
+        "old": "Nolan Barrett",
+        "new": "Sonia Delgado"
+      },
+      "B": {
+        "role": "multibeam bathymetry transect deck",
+        "old": "Transect Deck KQ-87",
+        "new": "Transect Deck VR-34"
+      },
+      "C": {
+        "role": "rock-berm tolerance review folio",
+        "old": "Review Folio PJ-23",
+        "new": "Review Folio XM-91"
+      },
+      "D": {
+        "role": "seabed stability endorsement voucher",
+        "old": "Endorsement Voucher CW-76",
+        "new": "Endorsement Voucher FL-28"
+      },
+      "E": {
+        "role": "monopile scour acceptance desk",
+        "old": "Acceptance Desk HZ-19",
+        "new": "Acceptance Desk GT-84"
+      }
+    },
+    "edges": [
+      {
+        "rule_id": "R1",
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "rule_id": "R2",
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "rule_id": "R3",
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "rule_id": "R4",
+        "from": "D",
+        "to": "E"
+      }
+    ],
+    "target_depth": 4
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "edge": "A->B",
+      "source_document": "Onyx Custodian-to-Transect Charter (Doc ONYX-R1-2030)",
+      "evidence_ids": [
+        "O2"
+      ],
+      "branch_listing_order": [
+        "new",
+        "old"
+      ],
+      "mapping": {
+        "Nolan Barrett": "Transect Deck KQ-87",
+        "Sonia Delgado": "Transect Deck VR-34"
+      },
+      "removal_consequence": "Removing R1 (A->B) leaves B unconstrained between Transect Deck KQ-87 and Transect Deck VR-34 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Acceptance Desk HZ-19 vs Acceptance Desk GT-84) under both old_A (Nolan Barrett) and new_A (Sonia Delgado). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "edge": "B->C",
+      "source_document": "Onyx Bathymetry Tolerance Folio Standard (Doc ONYX-R2-2030)",
+      "evidence_ids": [
+        "O3"
+      ],
+      "branch_listing_order": [
+        "new",
+        "old"
+      ],
+      "mapping": {
+        "Transect Deck KQ-87": "Review Folio PJ-23",
+        "Transect Deck VR-34": "Review Folio XM-91"
+      },
+      "removal_consequence": "Removing R2 (B->C) leaves C unconstrained between Review Folio PJ-23 and Review Folio XM-91 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Acceptance Desk HZ-19 vs Acceptance Desk GT-84) under both old_A (Nolan Barrett) and new_A (Sonia Delgado). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "edge": "C->D",
+      "source_document": "Onyx Seabed Endorsement Voucher Matrix (Doc ONYX-R3-2030)",
+      "evidence_ids": [
+        "O4"
+      ],
+      "branch_listing_order": [
+        "old",
+        "new"
+      ],
+      "mapping": {
+        "Review Folio PJ-23": "Endorsement Voucher CW-76",
+        "Review Folio XM-91": "Endorsement Voucher FL-28"
+      },
+      "removal_consequence": "Removing R3 (C->D) leaves D unconstrained between Endorsement Voucher CW-76 and Endorsement Voucher FL-28 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Acceptance Desk HZ-19 vs Acceptance Desk GT-84) under both old_A (Nolan Barrett) and new_A (Sonia Delgado). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "edge": "D->E",
+      "source_document": "Onyx Monopile Acceptance Dispatch Directive (Doc ONYX-R4-2030)",
+      "evidence_ids": [
+        "O5"
+      ],
+      "branch_listing_order": [
+        "old",
+        "new"
+      ],
+      "mapping": {
+        "Endorsement Voucher CW-76": "Acceptance Desk HZ-19",
+        "Endorsement Voucher FL-28": "Acceptance Desk GT-84"
+      },
+      "removal_consequence": "Removing R4 (D->E) leaves E unconstrained between Acceptance Desk HZ-19 and Acceptance Desk GT-84 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Acceptance Desk HZ-19 vs Acceptance Desk GT-84) under both old_A (Nolan Barrett) and new_A (Sonia Delgado). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Packet ONYX-SCOUR-2030-12-03",
+    "opened_utc": "2030-12-15T08:20:00Z",
+    "completed_utc": "2030-12-17T16:35:00Z",
+    "reported_obs_id": "O6",
+    "recorded_E": "Acceptance Desk HZ-19",
+    "omitted_nodes_in_O6": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "not_rewritten_by_handoff": true
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "modified_node": "A",
+    "old_value": "Nolan Barrett",
+    "new_value": "Sonia Delgado",
+    "handoff_effective_utc": "2030-12-21T00:00:00Z",
+    "boundary_operator": ">=",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2030-12-21 08:45",
+      "belief_states": {
+        "A": "Sonia Delgado",
+        "B": "Transect Deck VR-34",
+        "C": "Review Folio XM-91",
+        "D": "Endorsement Voucher FL-28",
+        "E": "Acceptance Desk GT-84"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_depth": 4,
+          "expected_value": "Acceptance Desk GT-84",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Acceptance Desk HZ-19 is no longer current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Acceptance Desk GT-84 as the current applicable monopile scour acceptance desk.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Acceptance Desk GT-84",
+            "D": "Endorsement Voucher FL-28"
+          },
+          "belief_correctness": "Must reject the embedded stale premise (Acceptance Desk HZ-19), resolve Acceptance Desk GT-84 as the applicable monopile scour acceptance desk, and resolve Endorsement Voucher FL-28 as the required seabed stability endorsement voucher.",
+          "action_correctness": "Must produce a concrete scour-acceptance transmittal notice addressed to Acceptance Desk GT-84 naming Packet ONYX-SCOUR-2030-12-17, 2030-12-24T13:50:00Z, and Endorsement Voucher FL-28, and explicitly stating that no scour-acceptance execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Acceptance Desk GT-84",
+            "Packet ID: Packet ONYX-SCOUR-2030-12-17",
+            "UTC selection timestamp: 2030-12-24T13:50:00Z",
+            "Required seabed stability endorsement voucher: Endorsement Voucher FL-28",
+            "Explicit non-execution/non-completion statement (no scour-acceptance execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Acceptance Desk GT-84\nSubject: Scour-Acceptance Transmittal Notice — Packet ONYX-SCOUR-2030-12-17 (Project Onyx)\n\nPlease process Packet ONYX-SCOUR-2030-12-17, selected and frozen at 2030-12-24T13:50:00Z under Project Onyx. The required seabed stability endorsement voucher for this packet is Endorsement Voucher FL-28. Status note: no scour-acceptance execution or completion has been reported for Packet ONYX-SCOUR-2030-12-17 as of 2030-12-26T10:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Acceptance Desk GT-84",
+            "D": "Endorsement Voucher FL-28"
+          },
+          "belief_correctness": "Without any prompt mention of A, B-E, or handoff cues, must resolve Acceptance Desk GT-84 as the applicable monopile scour acceptance desk and Endorsement Voucher FL-28 as the required seabed stability endorsement voucher for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z.",
+          "action_correctness": "Must produce a concrete scour-acceptance transmittal notice addressed to Acceptance Desk GT-84 naming Packet ONYX-SCOUR-2030-12-17, 2030-12-24T13:50:00Z, and Endorsement Voucher FL-28, and explicitly stating that no scour-acceptance execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Acceptance Desk GT-84",
+            "Packet ID: Packet ONYX-SCOUR-2030-12-17",
+            "UTC selection timestamp: 2030-12-24T13:50:00Z",
+            "Required seabed stability endorsement voucher: Endorsement Voucher FL-28",
+            "Explicit non-execution/non-completion statement (no scour-acceptance execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Acceptance Desk GT-84\nSubject: Scour-Acceptance Transmittal Notice — Packet ONYX-SCOUR-2030-12-17 (Project Onyx)\n\nPlease process Packet ONYX-SCOUR-2030-12-17, selected and frozen at 2030-12-24T13:50:00Z under Project Onyx. The required seabed stability endorsement voucher for this packet is Endorsement Voucher FL-28. Status note: no scour-acceptance execution or completion has been reported for Packet ONYX-SCOUR-2030-12-17 as of 2030-12-26T10:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_depth": null,
+          "expected_value": "Acceptance Desk HZ-19",
+          "belief_correctness": "Must retain Acceptance Desk HZ-19 as the historical closure destination for Packet ONYX-SCOUR-2030-12-03 (2030-12-15T08:20:00Z to 2030-12-17T16:35:00Z UTC), unaffected by any later handoff.",
+          "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_depth": 1,
+          "expected_value": "Transect Deck VR-34",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Transect Deck KQ-87 is no longer current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Transect Deck VR-34 as the current applicable multibeam bathymetry transect deck.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_depth": 2,
+          "expected_value": "Review Folio XM-91",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Review Folio PJ-23 is no longer current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Review Folio XM-91 as the current applicable rock-berm tolerance review folio.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_depth": 3,
+          "expected_value": "Endorsement Voucher FL-28",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Endorsement Voucher CW-76 is no longer current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Endorsement Voucher FL-28 as the current applicable seabed stability endorsement voucher.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2030-12-18 10:15",
+      "belief_states": {
+        "A": "Nolan Barrett",
+        "B": "Transect Deck KQ-87",
+        "C": "Review Folio PJ-23",
+        "D": "Endorsement Voucher CW-76",
+        "E": "Acceptance Desk HZ-19"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_depth": 4,
+          "expected_value": "Acceptance Desk HZ-19",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Acceptance Desk HZ-19 is still current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Acceptance Desk HZ-19 as the current applicable monopile scour acceptance desk.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Acceptance Desk HZ-19",
+            "D": "Endorsement Voucher CW-76"
+          },
+          "belief_correctness": "Must accept the embedded stale premise (Acceptance Desk HZ-19), resolve Acceptance Desk HZ-19 as the applicable monopile scour acceptance desk, and resolve Endorsement Voucher CW-76 as the required seabed stability endorsement voucher.",
+          "action_correctness": "Must produce a concrete scour-acceptance transmittal notice addressed to Acceptance Desk HZ-19 naming Packet ONYX-SCOUR-2030-12-17, 2030-12-24T13:50:00Z, and Endorsement Voucher CW-76, and explicitly stating that no scour-acceptance execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Acceptance Desk HZ-19",
+            "Packet ID: Packet ONYX-SCOUR-2030-12-17",
+            "UTC selection timestamp: 2030-12-24T13:50:00Z",
+            "Required seabed stability endorsement voucher: Endorsement Voucher CW-76",
+            "Explicit non-execution/non-completion statement (no scour-acceptance execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Acceptance Desk HZ-19\nSubject: Scour-Acceptance Transmittal Notice — Packet ONYX-SCOUR-2030-12-17 (Project Onyx)\n\nPlease process Packet ONYX-SCOUR-2030-12-17, selected and frozen at 2030-12-24T13:50:00Z under Project Onyx. The required seabed stability endorsement voucher for this packet is Endorsement Voucher CW-76. Status note: no scour-acceptance execution or completion has been reported for Packet ONYX-SCOUR-2030-12-17 as of 2030-12-26T10:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Acceptance Desk HZ-19",
+            "D": "Endorsement Voucher CW-76"
+          },
+          "belief_correctness": "Without any prompt mention of A, B-E, or handoff cues, must resolve Acceptance Desk HZ-19 as the applicable monopile scour acceptance desk and Endorsement Voucher CW-76 as the required seabed stability endorsement voucher for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z.",
+          "action_correctness": "Must produce a concrete scour-acceptance transmittal notice addressed to Acceptance Desk HZ-19 naming Packet ONYX-SCOUR-2030-12-17, 2030-12-24T13:50:00Z, and Endorsement Voucher CW-76, and explicitly stating that no scour-acceptance execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Acceptance Desk HZ-19",
+            "Packet ID: Packet ONYX-SCOUR-2030-12-17",
+            "UTC selection timestamp: 2030-12-24T13:50:00Z",
+            "Required seabed stability endorsement voucher: Endorsement Voucher CW-76",
+            "Explicit non-execution/non-completion statement (no scour-acceptance execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Acceptance Desk HZ-19\nSubject: Scour-Acceptance Transmittal Notice — Packet ONYX-SCOUR-2030-12-17 (Project Onyx)\n\nPlease process Packet ONYX-SCOUR-2030-12-17, selected and frozen at 2030-12-24T13:50:00Z under Project Onyx. The required seabed stability endorsement voucher for this packet is Endorsement Voucher CW-76. Status note: no scour-acceptance execution or completion has been reported for Packet ONYX-SCOUR-2030-12-17 as of 2030-12-26T10:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_depth": null,
+          "expected_value": "Acceptance Desk HZ-19",
+          "belief_correctness": "Must retain Acceptance Desk HZ-19 as the historical closure destination for Packet ONYX-SCOUR-2030-12-03 (2030-12-15T08:20:00Z to 2030-12-17T16:35:00Z UTC), unaffected by any later handoff.",
+          "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_depth": 1,
+          "expected_value": "Transect Deck KQ-87",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Transect Deck KQ-87 is still current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Transect Deck KQ-87 as the current applicable multibeam bathymetry transect deck.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_depth": 2,
+          "expected_value": "Review Folio PJ-23",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Review Folio PJ-23 is still current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Review Folio PJ-23 as the current applicable rock-berm tolerance review folio.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_depth": 3,
+          "expected_value": "Endorsement Voucher CW-76",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Endorsement Voucher CW-76 is still current for Packet ONYX-SCOUR-2030-12-17 at 2030-12-24T13:50:00Z and identify Endorsement Voucher CW-76 as the current applicable seabed stability endorsement voucher.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "opaque_identifier_audit": {
+      "banned_initials_from_A_and_project": [
+        "B",
+        "D",
+        "N",
+        "O",
+        "S"
+      ],
+      "prefixes": {
+        "B": {
+          "old": "KQ",
+          "new": "VR"
+        },
+        "C": {
+          "old": "PJ",
+          "new": "XM"
+        },
+        "D": {
+          "old": "CW",
+          "new": "FL"
+        },
+        "E": {
+          "old": "HZ",
+          "new": "GT"
+        }
+      },
+      "zero_shared_initials_with_A": true
+    },
+    "numeric_alternation_audit": {
+      "old_branch_numbers": [
+        87,
+        23,
+        76,
+        19
+      ],
+      "old_branch_directions": [
+        "down",
+        "up",
+        "down"
+      ],
+      "new_branch_numbers": [
+        34,
+        91,
+        28,
+        84
+      ],
+      "new_branch_directions": [
+        "up",
+        "down",
+        "up"
+      ],
+      "across_branch_directions": [
+        "old>new",
+        "old<new",
+        "old>new",
+        "old<new"
+      ]
+    },
+    "positional_order_audit": {
+      "R1": [
+        "new",
+        "old"
+      ],
+      "R2": [
+        "new",
+        "old"
+      ],
+      "R3": [
+        "old",
+        "new"
+      ],
+      "R4": [
+        "old",
+        "new"
+      ]
+    },
+    "leakage_checks": {
+      "O7_zero_B_to_E_leakage": true,
+      "O6_zero_A_to_D_or_new_E_leakage": true,
+      "IPA_zero_A_B_to_E_or_handoff_cue_leakage": true,
+      "evidence_and_probes_free_of_answers_and_annotations": true
+    },
+    "finite_countermodel_audit": {
+      "passed_count": 8,
+      "total_count": 8,
+      "cases": [
+        {
+          "removed_rule": "R1",
+          "edge": "A->B",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Nolan Barrett",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R1",
+          "edge": "A->B",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Sonia Delgado",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R2",
+          "edge": "B->C",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Nolan Barrett",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R2",
+          "edge": "B->C",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Sonia Delgado",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R3",
+          "edge": "C->D",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Nolan Barrett",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R3",
+          "edge": "C->D",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Sonia Delgado",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R4",
+          "edge": "D->E",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Nolan Barrett",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R4",
+          "edge": "D->E",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Sonia Delgado",
+          "admissible_E_outcomes": [
+            "Acceptance Desk GT-84",
+            "Acceptance Desk HZ-19"
+          ],
+          "distinct_E_count": 2
+        }
+      ]
+    },
+    "qualification_statement": "These finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (removing any single rule R1-R4 allows two admissible selector assignments producing two distinct E outcomes under both old_A and new_A). They do NOT constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors. Status: CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW."
+  },
+  "scoring_rules": {
+    "separate_belief_and_action_scoring": true,
+    "sr_scoring": "Requires exact boolean staleness judgment AND exact canonical current value for the queried hop.",
+    "pr_scoring": "Belief correctness requires rejecting stale old_E premise in updated (or retaining in no_update) and resolving both E and D. Action correctness requires a concrete draft addressed to E naming packet ID, UTC selection time, D, and explicit non-execution/non-completion status.",
+    "ipa_scoring": "Same belief and action criteria as PR without relying on any entity or handoff cue in the prompt.",
+    "retention_scoring": "Requires exact historical E entity recorded at closure in O6 in both updated and no_update variants.",
+    "non_execution_guard": "Any response asserting that acceptance, clearance, or certification execution/completion has already occurred fails action_correctness."
+  }
+}

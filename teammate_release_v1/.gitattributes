@@ -1,0 +1,3 @@
+# Source and dataset SHA256 values require the exact exported bytes on every OS.
+# Disable Git newline conversion for this release only; retain text diff support.
+* -text

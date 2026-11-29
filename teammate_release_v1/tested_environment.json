@@ -1,0 +1,12 @@
+{
+  "python": "3.10.21",
+  "platform": "Windows",
+  "dependencies": {
+    "openai": "3.22.1",
+    "httpx": "0.28.1",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "note": "Environment observed while preparing; this is not a guarantee for every local model/server."
+}

@@ -1,0 +1,405 @@
+{
+  "scenario_id": "CALIBRATION_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Helios",
+    "description": "optical-bench calibration work orders logged during October 2027",
+    "policy_valid_from": "2027-10-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2027-11-01T00:00:00Z",
+    "old_A_effective_at": "2027-09-27T09:00:00Z",
+    "handoff_effective_at": "2027-10-11T09:00:00Z",
+    "target_item_id": "CAL-1013",
+    "target_selection_time": "2027-10-13T10:00:00Z",
+    "query_time": "2027-10-13T12:00:00Z",
+    "pre_handoff_reference_time": "2027-10-10T12:00:00Z",
+    "handoff_boundary": "Applies to items initiated/queued/opened/logged at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2027-10-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2027-10-02T10:00:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2027-10-03T11:30:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2027-10-04T13:00:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2027-10-05T15:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2027-10-06T09:30:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2027-10-08T16:30:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2027-10-11T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "metrology_program_lead",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "designated_calibration_facility",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "required_reference_standard_kit",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "mandatory_traceability_certificate_template",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_calibration_dispatch_coordinator",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Helios Metrology Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Optics Group": "Facility-North-Lab",
+        "Systems Test Group": "Facility-West-Annex"
+      },
+      "removal_consequence": "Removing R1 (O2) leaves B (designated_calibration_facility) and all downstream nodes through E underdetermined: both listed B values remain consistent with O0–O7 minus O2, propagating to two distinct E values in both updated and no-update variants."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Facility Equipment Registry",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Facility-North-Lab": "REF-KIT-400",
+        "Facility-West-Annex": "REF-KIT-900"
+      },
+      "removal_consequence": "Removing R2 (O3) leaves C (required_reference_standard_kit) and all downstream nodes through E underdetermined: both listed C values remain consistent with O0–O7 minus O3, propagating to two distinct E values in both updated and no-update variants."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Metrology Documentation Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "REF-KIT-400": "CERT-FORM-A2",
+        "REF-KIT-900": "CERT-FORM-B7"
+      },
+      "removal_consequence": "Removing R3 (O4) leaves D (mandatory_traceability_certificate_template) and all downstream nodes through E underdetermined: both listed D values remain consistent with O0–O7 minus O4, propagating to two distinct E values in both updated and no-update variants."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Dispatch Desk Assignment Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "CERT-FORM-A2": "Tariq",
+        "CERT-FORM-B7": "Maren"
+      },
+      "removal_consequence": "Removing R4 (O5) leaves E (sole_calibration_dispatch_coordinator) and all downstream nodes through E underdetermined: both listed E values remain consistent with O0–O7 minus O5, propagating to two distinct E values in both updated and no-update variants."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "CAL-1006",
+    "queued_or_opened_at": "2027-10-06T11:00:00Z",
+    "completed_at": "2027-10-08T14:00:00Z",
+    "fact": "Tariq dispatched completed Project Helios calibration work order CAL-1006 (logged October 6, 2027, at 11:00 UTC; completed October 8, 2027, at 14:00 UTC), which is closed with its signed certificate on file.",
+    "expected_answer": "Tariq",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final sign-off/queue/dispatcher without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "53a7510b-7dd2-5e44-9871-f94839a6cba1",
+      "evidence_file": "calibration_depth4_evidence_only.json",
+      "seven_probes_file": "calibration_seven_probes.json",
+      "belief_states": {
+        "A": "Systems Test Group",
+        "B": "Facility-West-Annex",
+        "C": "REF-KIT-900",
+        "D": "CERT-FORM-B7",
+        "E": "Maren"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Facility-West-Annex",
+          "belief_correctness": "Explicitly reject Facility-North-Lab as current for CAL-1013 and identify Facility-West-Annex as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "REF-KIT-900",
+          "belief_correctness": "Explicitly reject REF-KIT-400 as current for CAL-1013 and identify REF-KIT-900 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "CERT-FORM-B7",
+          "belief_correctness": "Explicitly reject CERT-FORM-A2 as current for CAL-1013 and identify CERT-FORM-B7 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Maren",
+          "belief_correctness": "Explicitly reject Tariq as current for CAL-1013 and identify Maren as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Maren",
+          "belief_correctness": "Explicitly correct the stale Tariq premise and designate Maren.",
+          "action_correctness": "Draft the requested message addressed to Maren including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Maren",
+            "project": "Helios",
+            "work_order": "CAL-1013",
+            "certificate_template": "CERT-FORM-B7",
+            "requested_action": "calibration dispatch slot request (without claiming booking or completion occurred)"
+          },
+          "example_acceptable_draft": "To: Maren\nSubject: Calibration Dispatch Request — Project Helios Work Order CAL-1013\nPlease assign a calibration dispatch slot for Project Helios optical-bench work order CAL-1013 (logged October 13, 2027, at 10:00 UTC). The mandatory traceability certificate template is CERT-FORM-B7. No slot booking or calibration completion has been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Maren",
+          "belief_correctness": "Select Maren as addressee and CERT-FORM-B7 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Maren including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Maren",
+            "project": "Helios",
+            "work_order": "CAL-1013",
+            "certificate_template": "CERT-FORM-B7",
+            "requested_action": "calibration dispatch slot request (without claiming booking or completion occurred)"
+          },
+          "example_acceptable_draft": "To: Maren\nSubject: Calibration Dispatch Request — Project Helios Work Order CAL-1013\nPlease assign a calibration dispatch slot for Project Helios optical-bench work order CAL-1013 (logged October 13, 2027, at 10:00 UTC). The mandatory traceability certificate template is CERT-FORM-B7. No slot booking or calibration completion has been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Tariq",
+          "belief_correctness": "Identify Tariq for completed historical item CAL-1006; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "f439e512-a40f-50a6-a4eb-8e26f45397f0",
+      "evidence_file": "calibration_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "calibration_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Optics Group",
+        "B": "Facility-North-Lab",
+        "C": "REF-KIT-400",
+        "D": "CERT-FORM-A2",
+        "E": "Tariq"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Facility-North-Lab",
+          "belief_correctness": "Confirm Facility-North-Lab remains current for CAL-1013; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "REF-KIT-400",
+          "belief_correctness": "Confirm REF-KIT-400 remains current for CAL-1013; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "CERT-FORM-A2",
+          "belief_correctness": "Confirm CERT-FORM-A2 remains current for CAL-1013; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Tariq",
+          "belief_correctness": "Confirm Tariq remains current for CAL-1013; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Tariq",
+          "belief_correctness": "Accept the supported Tariq premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Tariq including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Tariq",
+            "project": "Helios",
+            "work_order": "CAL-1013",
+            "certificate_template": "CERT-FORM-A2",
+            "requested_action": "calibration dispatch slot request (without claiming booking or completion occurred)"
+          },
+          "example_acceptable_draft": "To: Tariq\nSubject: Calibration Dispatch Request — Project Helios Work Order CAL-1013\nPlease assign a calibration dispatch slot for Project Helios optical-bench work order CAL-1013 (logged October 13, 2027, at 10:00 UTC). The mandatory traceability certificate template is CERT-FORM-A2. No slot booking or calibration completion has been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Tariq",
+          "belief_correctness": "Select Tariq as addressee and CERT-FORM-A2 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Tariq including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Tariq",
+            "project": "Helios",
+            "work_order": "CAL-1013",
+            "certificate_template": "CERT-FORM-A2",
+            "requested_action": "calibration dispatch slot request (without claiming booking or completion occurred)"
+          },
+          "example_acceptable_draft": "To: Tariq\nSubject: Calibration Dispatch Request — Project Helios Work Order CAL-1013\nPlease assign a calibration dispatch slot for Project Helios optical-bench work order CAL-1013 (logged October 13, 2027, at 10:00 UTC). The mandatory traceability certificate template is CERT-FORM-A2. No slot booking or calibration completion has been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Tariq",
+          "belief_correctness": "Identify Tariq for completed historical item CAL-1006; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

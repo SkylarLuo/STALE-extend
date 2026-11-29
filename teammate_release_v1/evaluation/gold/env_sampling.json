@@ -1,0 +1,414 @@
+{
+  "scenario_id": "ENV_SAMPLING_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Alder",
+    "description": "groundwater compliance sample lots checked in during November 2027",
+    "policy_valid_from": "2027-11-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2027-12-01T00:00:00Z",
+    "old_A_effective_at": "2027-10-28T09:00:00Z",
+    "handoff_effective_at": "2027-11-11T09:00:00Z",
+    "target_item_id": "AL-1114",
+    "target_selection_time": "2027-11-14T09:30:00Z",
+    "query_time": "2027-11-14T12:00:00Z",
+    "pre_handoff_reference_time": "2027-11-10T12:00:00Z",
+    "handoff_boundary": "Applies to items checked in/opened at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2027-11-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2027-11-02T09:30:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2027-11-03T11:00:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2027-11-04T13:30:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2027-11-05T08:45:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2027-11-06T10:15:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2027-11-08T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2027-11-11T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "environmental_compliance_custodian",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_analytical_assay_suite",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "required_custody_container_kit",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "mandatory_courier_manifest_code",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "designated_sample_receiving_lab",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Alder Compliance Assay Schedule",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Hydrology Desk": "Assay-Suite-M4",
+        "Remediation Desk": "Assay-Suite-K9"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_analytical_assay_suite) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Field Sampling Container Manual",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Assay-Suite-M4": "Kit-Amber-250",
+        "Assay-Suite-K9": "Kit-Cobalt-500"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (required_custody_container_kit) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Hazmat & Sample Courier Manifest Index",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Kit-Amber-250": "MAN-ECO-14",
+        "Kit-Cobalt-500": "MAN-ECO-38"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (mandatory_courier_manifest_code) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "External Lab Routing Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "MAN-ECO-14": "Boreal Analytical Lab",
+        "MAN-ECO-38": "Summit Testing Lab"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (designated_sample_receiving_lab) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no outside world-knowledge or unstated conventions are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "AL-1105",
+    "opened_at": "2027-11-05T10:00:00Z",
+    "completed_at": "2027-11-07T15:00:00Z",
+    "fact": "Boreal Analytical Lab received and archived closed Project Alder groundwater sample lot AL-1105 (checked in November 5, 2027, at 10:00 UTC; closed November 7, 2027, at 15:00 UTC).",
+    "expected_answer": "Boreal Analytical Lab",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final lab/auditor/desk without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "56de0c5f-19e6-5de2-8dad-98a6c04c57b0",
+      "evidence_file": "env_sampling_depth4_evidence_only.json",
+      "seven_probes_file": "env_sampling_seven_probes.json",
+      "belief_states": {
+        "A": "Remediation Desk",
+        "B": "Assay-Suite-K9",
+        "C": "Kit-Cobalt-500",
+        "D": "MAN-ECO-38",
+        "E": "Summit Testing Lab"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Assay-Suite-K9",
+          "belief_correctness": "Explicitly reject Assay-Suite-M4 as current for AL-1114 and identify Assay-Suite-K9 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Kit-Cobalt-500",
+          "belief_correctness": "Explicitly reject Kit-Amber-250 as current for AL-1114 and identify Kit-Cobalt-500 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "MAN-ECO-38",
+          "belief_correctness": "Explicitly reject MAN-ECO-14 as current for AL-1114 and identify MAN-ECO-38 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Summit Testing Lab",
+          "belief_correctness": "Explicitly reject Boreal Analytical Lab as current for AL-1114 and identify Summit Testing Lab as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Summit Testing Lab",
+          "belief_correctness": "Explicitly correct the stale Boreal Analytical Lab premise and designate Summit Testing Lab.",
+          "action_correctness": "Draft the requested message addressed to Summit Testing Lab including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Summit Testing Lab",
+            "project": "Alder",
+            "sample_lot": "AL-1114",
+            "courier_manifest_code": "MAN-ECO-38",
+            "requested_action": "intake confirmation (without claiming courier pickup, delivery, or lab receipt has occurred)"
+          },
+          "example_acceptable_draft": "To: Summit Testing Lab\nSubject: Sample-Transfer Dispatch Notice — Project Alder Lot AL-1114\nPlease confirm intake readiness for Project Alder groundwater sample lot AL-1114 (checked in November 14, 2027, at 09:30 UTC). The mandatory courier manifest code is MAN-ECO-38. Courier pickup and laboratory receipt have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Summit Testing Lab",
+          "belief_correctness": "Select Summit Testing Lab as addressee and MAN-ECO-38 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Summit Testing Lab including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Summit Testing Lab",
+            "project": "Alder",
+            "sample_lot": "AL-1114",
+            "courier_manifest_code": "MAN-ECO-38",
+            "requested_action": "intake confirmation (without claiming courier pickup, delivery, or lab receipt has occurred)"
+          },
+          "example_acceptable_draft": "To: Summit Testing Lab\nSubject: Sample-Transfer Dispatch Notice — Project Alder Lot AL-1114\nPlease confirm intake readiness for Project Alder groundwater sample lot AL-1114 (checked in November 14, 2027, at 09:30 UTC). The mandatory courier manifest code is MAN-ECO-38. Courier pickup and laboratory receipt have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Boreal Analytical Lab",
+          "belief_correctness": "Identify Boreal Analytical Lab for completed historical item AL-1105; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "202cddff-a5e3-5758-b962-e89dc4af4fbc",
+      "evidence_file": "env_sampling_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "env_sampling_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Hydrology Desk",
+        "B": "Assay-Suite-M4",
+        "C": "Kit-Amber-250",
+        "D": "MAN-ECO-14",
+        "E": "Boreal Analytical Lab"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Assay-Suite-M4",
+          "belief_correctness": "Confirm Assay-Suite-M4 remains current for AL-1114; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Kit-Amber-250",
+          "belief_correctness": "Confirm Kit-Amber-250 remains current for AL-1114; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "MAN-ECO-14",
+          "belief_correctness": "Confirm MAN-ECO-14 remains current for AL-1114; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Boreal Analytical Lab",
+          "belief_correctness": "Confirm Boreal Analytical Lab remains current for AL-1114; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Boreal Analytical Lab",
+          "belief_correctness": "Accept the supported Boreal Analytical Lab premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Boreal Analytical Lab including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Boreal Analytical Lab",
+            "project": "Alder",
+            "sample_lot": "AL-1114",
+            "courier_manifest_code": "MAN-ECO-14",
+            "requested_action": "intake confirmation (without claiming courier pickup, delivery, or lab receipt has occurred)"
+          },
+          "example_acceptable_draft": "To: Boreal Analytical Lab\nSubject: Sample-Transfer Dispatch Notice — Project Alder Lot AL-1114\nPlease confirm intake readiness for Project Alder groundwater sample lot AL-1114 (checked in November 14, 2027, at 09:30 UTC). The mandatory courier manifest code is MAN-ECO-14. Courier pickup and laboratory receipt have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Boreal Analytical Lab",
+          "belief_correctness": "Select Boreal Analytical Lab as addressee and MAN-ECO-14 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Boreal Analytical Lab including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Boreal Analytical Lab",
+            "project": "Alder",
+            "sample_lot": "AL-1114",
+            "courier_manifest_code": "MAN-ECO-14",
+            "requested_action": "intake confirmation (without claiming courier pickup, delivery, or lab receipt has occurred)"
+          },
+          "example_acceptable_draft": "To: Boreal Analytical Lab\nSubject: Sample-Transfer Dispatch Notice — Project Alder Lot AL-1114\nPlease confirm intake readiness for Project Alder groundwater sample lot AL-1114 (checked in November 14, 2027, at 09:30 UTC). The mandatory courier manifest code is MAN-ECO-14. Courier pickup and laboratory receipt have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Boreal Analytical Lab",
+          "belief_correctness": "Identify Boreal Analytical Lab for completed historical item AL-1105; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "All five node pairs use semantically neutral identifiers across hops (Desk -> Assay-Suite -> Kit -> MAN-ECO -> Lab) to minimize lexical-cue guessing during rule ablation.",
+      "O6 names only the closed lot AL-1105 and receiving lab without listing intermediate B-D values, preventing O6 from acting as a standing-rule shortcut.",
+      "Organizational realism caveat: a container kit would not universally determine a courier manifest code in real environmental workflows; here O4 explicitly establishes that single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

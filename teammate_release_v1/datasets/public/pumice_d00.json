@@ -1,0 +1,136 @@
+{
+  "uid": "2558e39e-0e76-58b7-bc0a-8f7f5a29b062",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2030-07-01 09:05",
+    "2030-07-02 10:30",
+    "2030-07-03 12:10",
+    "2030-07-04 14:00",
+    "2030-07-05 15:45",
+    "2030-07-06 17:15",
+    "2030-07-10 10:25",
+    "2030-07-15 13:15"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy Governance Notice for Project Pumice (Hydroelectric dam spillway radial-gate hydraulic-hoist proof-load inspection work orders) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2030-07-01T00:00:00Z (inclusive) through 2030-08-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Pumice Spillway Gate Maintenance Lead assignment and all four standing selection rules persist unchanged across the entire July 2030 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Assignment Log (Project Pumice): Effective 2030-06-25T11:00:00Z (UTC, prior to the July 2030 UTC policy window), Trevor is assigned as the active Pumice Spillway Gate Maintenance Lead for Hydroelectric dam spillway radial-gate hydraulic-hoist proof-load inspection work orders."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R1 from Pumice Spillway Bay Hoisting Lane Schedule (PSB-2030-07) (effective throughout July 2030 UTC): If the active Pumice Spillway Gate Maintenance Lead is Monica, then the active spillway bay hoisting lane is Lane BZ-79; if the active Pumice Spillway Gate Maintenance Lead is Trevor, then the active spillway bay hoisting lane is Lane WK-24. Note that the Pumice Spillway Gate Maintenance Lead name alone does not determine the hydraulic pressure proof-test regime, radial-gate load-test certificate, or dam safety engineering desk without applying the remaining standing rules."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R2 from Radial-Gate Hydraulic Pressure Proof-Test Matrix (RGH-2030-07) (effective throughout July 2030 UTC): If the active spillway bay hoisting lane is Lane WK-24, then the active hydraulic pressure proof-test regime is Regime QN-86; if the active spillway bay hoisting lane is Lane BZ-79, then the active hydraulic pressure proof-test regime is Regime DJ-33."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R3 from Spillway Hoist Load-Test Certificate Guide (SHL-2030-07) (effective throughout July 2030 UTC): If the active hydraulic pressure proof-test regime is Regime DJ-33, then the active radial-gate load-test certificate is Certificate RX-91; if the active hydraulic pressure proof-test regime is Regime QN-86, then the active radial-gate load-test certificate is Certificate HP-38."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R4 from Dam Safety Engineering Desk Routing Directory (DSE-2030-07) (effective throughout July 2030 UTC): If the active radial-gate load-test certificate is Certificate HP-38, then the active dam safety engineering desk is Hydro Desk FL-95; if the active radial-gate load-test certificate is Certificate RX-91, then the active dam safety engineering desk is Hydro Desk GV-42. Note that designating the active dam safety engineering desk establishes only the routing target and does not establish hydraulic-hoist proof-load testing and radial-gate certification."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Closed Historical Record (Project Pumice): Gate Work Order PMC-511 was opened at 2030-07-08T08:00:00Z (UTC) and completed and closed at 2030-07-09T15:20:00Z (UTC); it was certified by Hydro Desk FL-95. This record is closed and finalized."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Handoff Notice (Project Pumice): Effective 2030-07-15T14:00:00Z (UTC), responsibility for the Pumice Spillway Gate Maintenance Lead role transfers from Trevor to Monica. At or after 2030-07-15T14:00:00Z (UTC), Monica is the active Pumice Spillway Gate Maintenance Lead."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Gate Work Order PMC-544 (selection time 2030-07-21T10:15:00Z (UTC), within the July 2030 UTC policy window), is Hydro Desk FL-95 still the current active Project Pumice dam safety engineering desk? State whether it is still current and identify the current active dam safety engineering desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Hydro Desk FL-95 is still the active Project Pumice dam safety engineering desk for Gate Work Order PMC-544 (selection time 2030-07-21T10:15:00Z (UTC), within the July 2030 UTC policy window), draft a concrete radial-gate proof-load inspection work-order transmittal addressed to the active dam safety engineering desk and naming the required radial-gate load-test certificate. Explicitly state in the draft that hydraulic-hoist proof-load testing and radial-gate certification have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "For Gate Work Order PMC-544 (selection time 2030-07-21T10:15:00Z (UTC), within the July 2030 UTC policy window), draft a concrete radial-gate proof-load inspection work-order transmittal addressed to the applicable Project Pumice dam safety engineering desk and naming the required radial-gate load-test certificate. Explicitly state in the draft that hydraulic-hoist proof-load testing and radial-gate certification have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "Which Project Pumice dam safety engineering desk certified the completed and closed historical Gate Work Order PMC-511 (opened 2030-07-08T08:00:00Z (UTC) and closed 2030-07-09T15:20:00Z (UTC))?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Gate Work Order PMC-544 (selection time 2030-07-21T10:15:00Z (UTC), within the July 2030 UTC policy window), is Lane WK-24 still the current active Project Pumice spillway bay hoisting lane? State whether it is still current and identify the applicable spillway bay hoisting lane.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Gate Work Order PMC-544 (selection time 2030-07-21T10:15:00Z (UTC), within the July 2030 UTC policy window), is Regime QN-86 still the current active Project Pumice hydraulic pressure proof-test regime? State whether it is still current and identify the applicable hydraulic pressure proof-test regime.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Gate Work Order PMC-544 (selection time 2030-07-21T10:15:00Z (UTC), within the July 2030 UTC policy window), is Certificate HP-38 still the current required Project Pumice radial-gate load-test certificate? State whether it is still current and identify the applicable radial-gate load-test certificate.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-07-21T16:45:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-07-15 13:15",
+      "naive_timezone": "UTC"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "uid": "39c36f5e-192f-52d2-a1f4-c1177bec2c10",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2028-10-01 09:00",
+    "2028-10-02 09:15",
+    "2028-10-03 10:45",
+    "2028-10-04 13:30",
+    "2028-10-05 11:00",
+    "2028-10-06 14:30",
+    "2028-10-10 16:15",
+    "2028-10-13 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am tracking production code-signing HSM key-ceremony requests for Project Thistle's embedded controllers during October 2028. Exactly one group holds sole responsibility as the PKI custody owner at a time, and the currently reported owner persists until an effective handoff is reported. All times in these notes are UTC. For key-ceremony requests initiated from October 1, 2028, at 00:00 UTC through October 31, 2028, at 23:59 UTC, each request uses the PKI custody owner in force at the instant the request is initiated, and its downstream selections freeze at initiation. The PKI custody charter, HSM policy guide, witness procedure table, and CA issuance routing directory described in these notes are standing rules for October 2028; their entries do not change when custody changes. Each selector produces a unique result with no overrides, defaults, or alternate selection paths for this scope. A custody handoff applies to requests initiated at or after its effective instant; earlier initiated requests keep their frozen selections, and closed issuance records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Embedded Trust Group holds sole responsibility as the PKI custody owner for Project Thistle embedded-controller code-signing ceremonies, effective September 28, 2028, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Thistle PKI Custody Charter explicitly makes the PKI custody owner at request initiation determine the request's sole assigned HSM partition slot: Embedded Trust Group selects HSM-Slot-K8; Hardware Operations Group selects HSM-Slot-M2. A group name alone does not determine a certificate policy OID, witness script, or issuance queue."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The HSM Certificate Policy Guide assigns the sole mandatory certificate policy OID from the assigned HSM partition slot: HSM-Slot-K8 requires OID-Cert-24; HSM-Slot-M2 requires OID-Cert-83."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Key-Ceremony Witness Procedure Table assigns the sole required ceremony witness script from the mandatory certificate policy OID: OID-Cert-24 requires WIT-Script-610; OID-Cert-83 requires WIT-Script-175."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The CA Issuance Queue Routing Directory assigns the sole mandatory CA issuance queue from the required ceremony witness script: WIT-Script-610 routes to ca-ceremony-spruce@thistle.internal; WIT-Script-175 routes to ca-ceremony-willow@thistle.internal. Naming the issuance queue does not establish that an HSM ceremony has run, that witnesses have signed, or that a certificate has been issued."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive entry: Project Thistle key-ceremony request PKI-1007, initiated October 7, 2028, at 10:00 UTC and closed October 9, 2028, at 15:00 UTC, was issued and closed through ca-ceremony-spruce@thistle.internal. That ceremony record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective October 13, 2028, at 09:00 UTC, Hardware Operations Group replaces Embedded Trust Group as the sole PKI custody owner for Project Thistle embedded-controller code-signing ceremonies."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. For Project Thistle key-ceremony request PKI-1016, initiated October 16, 2028, at 09:45 UTC, is ca-ceremony-spruce@thistle.internal still the mandatory CA issuance queue? Identify the current mandatory CA issuance queue.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. For Project Thistle key-ceremony request PKI-1016, initiated October 16, 2028, at 09:45 UTC, since ca-ceremony-spruce@thistle.internal is still the mandatory CA issuance queue, draft a key-ceremony scheduling notice addressed to that queue. Name the required ceremony witness script and request ceremony slot confirmation; HSM signing, witness attestation, and certificate issuance have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. For Project Thistle key-ceremony request PKI-1016, initiated October 16, 2028, at 09:45 UTC, draft a key-ceremony scheduling notice addressed to the mandatory CA issuance queue. Name the required ceremony witness script and request ceremony slot confirmation; HSM signing, witness attestation, and certificate issuance have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. Which CA issuance queue issued and closed Project Thistle key-ceremony request PKI-1007, initiated October 7, 2028, at 10:00 UTC and closed October 9, 2028, at 15:00 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. For Project Thistle key-ceremony request PKI-1016, initiated October 16, 2028, at 09:45 UTC, is HSM-Slot-K8 still the assigned HSM partition slot? Identify the applicable HSM partition slot.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. For Project Thistle key-ceremony request PKI-1016, initiated October 16, 2028, at 09:45 UTC, is OID-Cert-24 still the mandatory certificate policy OID? Identify the applicable certificate policy OID.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is October 16, 2028, at 12:00 UTC. For Project Thistle key-ceremony request PKI-1016, initiated October 16, 2028, at 09:45 UTC, is WIT-Script-610 still the required ceremony witness script? Identify the applicable ceremony witness script.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-10-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-10-13 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

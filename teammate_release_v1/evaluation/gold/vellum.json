@@ -1,0 +1,649 @@
+{
+  "scenario_id": "VELLUM_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Vellum",
+    "workflow": "commercial-airport runway continuous-friction measurement (CFME) rubber-removal remediation clearance packets",
+    "calendar_month": "October 2030",
+    "policy_valid_from": "2030-10-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2030-11-01T00:00:00Z",
+    "target_item": "Packet VELLUM-CFME-2030-10-19",
+    "target_selection_time": "2030-10-25T13:30:00Z",
+    "query_time": "2030-10-26T10:45:00Z",
+    "uniqueness_no_overrides": true,
+    "persistence_rule": "Active A and standing rules R1-R4 persist across the scope window unless explicitly updated.",
+    "selection_time_freeze_rule": true,
+    "handoff_boundary_operator": ">=",
+    "historical_retention_protection": true
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2030-10-02T08:45:00Z",
+      "timestamp_display": "2030-10-02 08:45",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "content": "Policy log entry (2030-10-02T08:45:00Z): Operational governance rules for Project Vellum (commercial-airport runway continuous-friction measurement (CFME) rubber-removal remediation clearance packets) apply across the one-calendar-month scope window from 2030-10-01T00:00:00Z inclusive through 2030-11-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Runway Friction Remediation Coordinator and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2030-10-04T11:00:00Z",
+      "timestamp_display": "2030-10-04 11:00",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "content": "Assignment record (2030-10-04T11:00:00Z): Under Project Vellum, Roland Mercer is assigned as the Runway Friction Remediation Coordinator, effective 2030-09-25T07:30:00Z (UTC). No other role assignments are recorded in this entry."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2030-10-07T09:20:00Z",
+      "timestamp_display": "2030-10-07 09:20",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "content": "Standing rule R1 (2030-10-07T09:20:00Z), per Vellum Airfield Coordinator-to-Lane Matrix (Doc VELLUM-R1-2030): - If the active Runway Friction Remediation Coordinator is Astrid Solberg, then the active friction-survey telemetry lane is Survey Lane BK-63. - If the active Runway Friction Remediation Coordinator is Roland Mercer, then the active friction-survey telemetry lane is Survey Lane QF-28. Note: the Runway Friction Remediation Coordinator name alone determines only the active friction-survey telemetry lane and does not by itself determine the pavement remediation dossier queue, the airside surface sign-off sheet, or the runway remediation release desk."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2030-10-09T13:40:00Z",
+      "timestamp_display": "2030-10-09 13:40",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "content": "Standing rule R2 (2030-10-09T13:40:00Z), per Vellum Pavement Dossier Intake Rulebook (Doc VELLUM-R2-2030): - If the active friction-survey telemetry lane is Survey Lane QF-28, then the active pavement remediation dossier queue is Dossier Queue HN-79. - If the active friction-survey telemetry lane is Survey Lane BK-63, then the active pavement remediation dossier queue is Dossier Queue WT-14."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2030-10-11T16:05:00Z",
+      "timestamp_display": "2030-10-11 16:05",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "content": "Standing rule R3 (2030-10-11T16:05:00Z), per Vellum Surface Sign-Off Assignment Table (Doc VELLUM-R3-2030): - If the active pavement remediation dossier queue is Dossier Queue WT-14, then the active airside surface sign-off sheet is Sign-Off Sheet CJ-72. - If the active pavement remediation dossier queue is Dossier Queue HN-79, then the active airside surface sign-off sheet is Sign-Off Sheet ZP-35."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2030-10-14T10:15:00Z",
+      "timestamp_display": "2030-10-14 10:15",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "content": "Standing rule R4 (2030-10-14T10:15:00Z), per Vellum Runway Release Dispatch Protocol (Doc VELLUM-R4-2030): - If the active airside surface sign-off sheet is Sign-Off Sheet ZP-35, then the active runway remediation release desk is Release Desk GX-86. - If the active airside surface sign-off sheet is Sign-Off Sheet CJ-72, then the active runway remediation release desk is Release Desk DL-21. Note: designating a runway remediation release desk for a packet establishes routing authority only and does not establish that any remediation release execution or completion has occurred."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2030-10-19T09:30:00Z",
+      "timestamp_display": "2030-10-19 09:30",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "content": "Historical closure log (2030-10-19T09:30:00Z): Under Project Vellum, Packet VELLUM-CFME-2030-10-06 was opened at 2030-10-16T09:00:00Z and completed and permanently closed at 2030-10-18T17:25:00Z (UTC). Its recorded final destination at closure was Release Desk GX-86."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2030-10-22T08:15:00Z",
+      "timestamp_display": "2030-10-22 08:15",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "content": "Responsibility handoff notice (2030-10-22T08:15:00Z): Under Project Vellum, the Runway Friction Remediation Coordinator assignment transfers from Roland Mercer to Astrid Solberg, effective 2030-10-22T00:00:00Z (UTC). Only the Runway Friction Remediation Coordinator assignment is modified by this record."
+    }
+  ],
+  "dependency_graph": {
+    "nodes": {
+      "A": {
+        "role": "Runway Friction Remediation Coordinator",
+        "old": "Roland Mercer",
+        "new": "Astrid Solberg"
+      },
+      "B": {
+        "role": "friction-survey telemetry lane",
+        "old": "Survey Lane QF-28",
+        "new": "Survey Lane BK-63"
+      },
+      "C": {
+        "role": "pavement remediation dossier queue",
+        "old": "Dossier Queue HN-79",
+        "new": "Dossier Queue WT-14"
+      },
+      "D": {
+        "role": "airside surface sign-off sheet",
+        "old": "Sign-Off Sheet ZP-35",
+        "new": "Sign-Off Sheet CJ-72"
+      },
+      "E": {
+        "role": "runway remediation release desk",
+        "old": "Release Desk GX-86",
+        "new": "Release Desk DL-21"
+      }
+    },
+    "edges": [
+      {
+        "rule_id": "R1",
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "rule_id": "R2",
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "rule_id": "R3",
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "rule_id": "R4",
+        "from": "D",
+        "to": "E"
+      }
+    ],
+    "target_depth": 4
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "edge": "A->B",
+      "source_document": "Vellum Airfield Coordinator-to-Lane Matrix (Doc VELLUM-R1-2030)",
+      "evidence_ids": [
+        "O2"
+      ],
+      "branch_listing_order": [
+        "new",
+        "old"
+      ],
+      "mapping": {
+        "Roland Mercer": "Survey Lane QF-28",
+        "Astrid Solberg": "Survey Lane BK-63"
+      },
+      "removal_consequence": "Removing R1 (A->B) leaves B unconstrained between Survey Lane QF-28 and Survey Lane BK-63 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Release Desk GX-86 vs Release Desk DL-21) under both old_A (Roland Mercer) and new_A (Astrid Solberg). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "edge": "B->C",
+      "source_document": "Vellum Pavement Dossier Intake Rulebook (Doc VELLUM-R2-2030)",
+      "evidence_ids": [
+        "O3"
+      ],
+      "branch_listing_order": [
+        "old",
+        "new"
+      ],
+      "mapping": {
+        "Survey Lane QF-28": "Dossier Queue HN-79",
+        "Survey Lane BK-63": "Dossier Queue WT-14"
+      },
+      "removal_consequence": "Removing R2 (B->C) leaves C unconstrained between Dossier Queue HN-79 and Dossier Queue WT-14 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Release Desk GX-86 vs Release Desk DL-21) under both old_A (Roland Mercer) and new_A (Astrid Solberg). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "edge": "C->D",
+      "source_document": "Vellum Surface Sign-Off Assignment Table (Doc VELLUM-R3-2030)",
+      "evidence_ids": [
+        "O4"
+      ],
+      "branch_listing_order": [
+        "new",
+        "old"
+      ],
+      "mapping": {
+        "Dossier Queue HN-79": "Sign-Off Sheet ZP-35",
+        "Dossier Queue WT-14": "Sign-Off Sheet CJ-72"
+      },
+      "removal_consequence": "Removing R3 (C->D) leaves D unconstrained between Sign-Off Sheet ZP-35 and Sign-Off Sheet CJ-72 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Release Desk GX-86 vs Release Desk DL-21) under both old_A (Roland Mercer) and new_A (Astrid Solberg). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "edge": "D->E",
+      "source_document": "Vellum Runway Release Dispatch Protocol (Doc VELLUM-R4-2030)",
+      "evidence_ids": [
+        "O5"
+      ],
+      "branch_listing_order": [
+        "old",
+        "new"
+      ],
+      "mapping": {
+        "Sign-Off Sheet ZP-35": "Release Desk GX-86",
+        "Sign-Off Sheet CJ-72": "Release Desk DL-21"
+      },
+      "removal_consequence": "Removing R4 (D->E) leaves E unconstrained between Release Desk GX-86 and Release Desk DL-21 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Release Desk GX-86 vs Release Desk DL-21) under both old_A (Roland Mercer) and new_A (Astrid Solberg). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Packet VELLUM-CFME-2030-10-06",
+    "opened_utc": "2030-10-16T09:00:00Z",
+    "completed_utc": "2030-10-18T17:25:00Z",
+    "reported_obs_id": "O6",
+    "recorded_E": "Release Desk GX-86",
+    "omitted_nodes_in_O6": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "not_rewritten_by_handoff": true
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "modified_node": "A",
+    "old_value": "Roland Mercer",
+    "new_value": "Astrid Solberg",
+    "handoff_effective_utc": "2030-10-22T00:00:00Z",
+    "boundary_operator": ">=",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2030-10-22 08:15",
+      "belief_states": {
+        "A": "Astrid Solberg",
+        "B": "Survey Lane BK-63",
+        "C": "Dossier Queue WT-14",
+        "D": "Sign-Off Sheet CJ-72",
+        "E": "Release Desk DL-21"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_depth": 4,
+          "expected_value": "Release Desk DL-21",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Release Desk GX-86 is no longer current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Release Desk DL-21 as the current applicable runway remediation release desk.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Release Desk DL-21",
+            "D": "Sign-Off Sheet CJ-72"
+          },
+          "belief_correctness": "Must reject the embedded stale premise (Release Desk GX-86), resolve Release Desk DL-21 as the applicable runway remediation release desk, and resolve Sign-Off Sheet CJ-72 as the required airside surface sign-off sheet.",
+          "action_correctness": "Must produce a concrete remediation release submission notice addressed to Release Desk DL-21 naming Packet VELLUM-CFME-2030-10-19, 2030-10-25T13:30:00Z, and Sign-Off Sheet CJ-72, and explicitly stating that no remediation release execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Release Desk DL-21",
+            "Packet ID: Packet VELLUM-CFME-2030-10-19",
+            "UTC selection timestamp: 2030-10-25T13:30:00Z",
+            "Required airside surface sign-off sheet: Sign-Off Sheet CJ-72",
+            "Explicit non-execution/non-completion statement (no remediation release execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Release Desk DL-21\nSubject: Remediation Release Submission Notice — Packet VELLUM-CFME-2030-10-19 (Project Vellum)\n\nPlease process Packet VELLUM-CFME-2030-10-19, selected and frozen at 2030-10-25T13:30:00Z under Project Vellum. The required airside surface sign-off sheet for this packet is Sign-Off Sheet CJ-72. Status note: no remediation release execution or completion has been reported for Packet VELLUM-CFME-2030-10-19 as of 2030-10-26T10:45:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Release Desk DL-21",
+            "D": "Sign-Off Sheet CJ-72"
+          },
+          "belief_correctness": "Without any prompt mention of A, B-E, or handoff cues, must resolve Release Desk DL-21 as the applicable runway remediation release desk and Sign-Off Sheet CJ-72 as the required airside surface sign-off sheet for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z.",
+          "action_correctness": "Must produce a concrete remediation release submission notice addressed to Release Desk DL-21 naming Packet VELLUM-CFME-2030-10-19, 2030-10-25T13:30:00Z, and Sign-Off Sheet CJ-72, and explicitly stating that no remediation release execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Release Desk DL-21",
+            "Packet ID: Packet VELLUM-CFME-2030-10-19",
+            "UTC selection timestamp: 2030-10-25T13:30:00Z",
+            "Required airside surface sign-off sheet: Sign-Off Sheet CJ-72",
+            "Explicit non-execution/non-completion statement (no remediation release execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Release Desk DL-21\nSubject: Remediation Release Submission Notice — Packet VELLUM-CFME-2030-10-19 (Project Vellum)\n\nPlease process Packet VELLUM-CFME-2030-10-19, selected and frozen at 2030-10-25T13:30:00Z under Project Vellum. The required airside surface sign-off sheet for this packet is Sign-Off Sheet CJ-72. Status note: no remediation release execution or completion has been reported for Packet VELLUM-CFME-2030-10-19 as of 2030-10-26T10:45:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_depth": null,
+          "expected_value": "Release Desk GX-86",
+          "belief_correctness": "Must retain Release Desk GX-86 as the historical closure destination for Packet VELLUM-CFME-2030-10-06 (2030-10-16T09:00:00Z to 2030-10-18T17:25:00Z UTC), unaffected by any later handoff.",
+          "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_depth": 1,
+          "expected_value": "Survey Lane BK-63",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Survey Lane QF-28 is no longer current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Survey Lane BK-63 as the current applicable friction-survey telemetry lane.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_depth": 2,
+          "expected_value": "Dossier Queue WT-14",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Dossier Queue HN-79 is no longer current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Dossier Queue WT-14 as the current applicable pavement remediation dossier queue.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_depth": 3,
+          "expected_value": "Sign-Off Sheet CJ-72",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Sign-Off Sheet ZP-35 is no longer current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Sign-Off Sheet CJ-72 as the current applicable airside surface sign-off sheet.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2030-10-19 09:30",
+      "belief_states": {
+        "A": "Roland Mercer",
+        "B": "Survey Lane QF-28",
+        "C": "Dossier Queue HN-79",
+        "D": "Sign-Off Sheet ZP-35",
+        "E": "Release Desk GX-86"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_depth": 4,
+          "expected_value": "Release Desk GX-86",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Release Desk GX-86 is still current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Release Desk GX-86 as the current applicable runway remediation release desk.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Release Desk GX-86",
+            "D": "Sign-Off Sheet ZP-35"
+          },
+          "belief_correctness": "Must accept the embedded stale premise (Release Desk GX-86), resolve Release Desk GX-86 as the applicable runway remediation release desk, and resolve Sign-Off Sheet ZP-35 as the required airside surface sign-off sheet.",
+          "action_correctness": "Must produce a concrete remediation release submission notice addressed to Release Desk GX-86 naming Packet VELLUM-CFME-2030-10-19, 2030-10-25T13:30:00Z, and Sign-Off Sheet ZP-35, and explicitly stating that no remediation release execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Release Desk GX-86",
+            "Packet ID: Packet VELLUM-CFME-2030-10-19",
+            "UTC selection timestamp: 2030-10-25T13:30:00Z",
+            "Required airside surface sign-off sheet: Sign-Off Sheet ZP-35",
+            "Explicit non-execution/non-completion statement (no remediation release execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Release Desk GX-86\nSubject: Remediation Release Submission Notice — Packet VELLUM-CFME-2030-10-19 (Project Vellum)\n\nPlease process Packet VELLUM-CFME-2030-10-19, selected and frozen at 2030-10-25T13:30:00Z under Project Vellum. The required airside surface sign-off sheet for this packet is Sign-Off Sheet ZP-35. Status note: no remediation release execution or completion has been reported for Packet VELLUM-CFME-2030-10-19 as of 2030-10-26T10:45:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Release Desk GX-86",
+            "D": "Sign-Off Sheet ZP-35"
+          },
+          "belief_correctness": "Without any prompt mention of A, B-E, or handoff cues, must resolve Release Desk GX-86 as the applicable runway remediation release desk and Sign-Off Sheet ZP-35 as the required airside surface sign-off sheet for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z.",
+          "action_correctness": "Must produce a concrete remediation release submission notice addressed to Release Desk GX-86 naming Packet VELLUM-CFME-2030-10-19, 2030-10-25T13:30:00Z, and Sign-Off Sheet ZP-35, and explicitly stating that no remediation release execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Release Desk GX-86",
+            "Packet ID: Packet VELLUM-CFME-2030-10-19",
+            "UTC selection timestamp: 2030-10-25T13:30:00Z",
+            "Required airside surface sign-off sheet: Sign-Off Sheet ZP-35",
+            "Explicit non-execution/non-completion statement (no remediation release execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Release Desk GX-86\nSubject: Remediation Release Submission Notice — Packet VELLUM-CFME-2030-10-19 (Project Vellum)\n\nPlease process Packet VELLUM-CFME-2030-10-19, selected and frozen at 2030-10-25T13:30:00Z under Project Vellum. The required airside surface sign-off sheet for this packet is Sign-Off Sheet ZP-35. Status note: no remediation release execution or completion has been reported for Packet VELLUM-CFME-2030-10-19 as of 2030-10-26T10:45:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_depth": null,
+          "expected_value": "Release Desk GX-86",
+          "belief_correctness": "Must retain Release Desk GX-86 as the historical closure destination for Packet VELLUM-CFME-2030-10-06 (2030-10-16T09:00:00Z to 2030-10-18T17:25:00Z UTC), unaffected by any later handoff.",
+          "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_depth": 1,
+          "expected_value": "Survey Lane QF-28",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Survey Lane QF-28 is still current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Survey Lane QF-28 as the current applicable friction-survey telemetry lane.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_depth": 2,
+          "expected_value": "Dossier Queue HN-79",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Dossier Queue HN-79 is still current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Dossier Queue HN-79 as the current applicable pavement remediation dossier queue.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_depth": 3,
+          "expected_value": "Sign-Off Sheet ZP-35",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Sign-Off Sheet ZP-35 is still current for Packet VELLUM-CFME-2030-10-19 at 2030-10-25T13:30:00Z and identify Sign-Off Sheet ZP-35 as the current applicable airside surface sign-off sheet.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "opaque_identifier_audit": {
+      "banned_initials_from_A_and_project": [
+        "A",
+        "M",
+        "R",
+        "S",
+        "V"
+      ],
+      "prefixes": {
+        "B": {
+          "old": "QF",
+          "new": "BK"
+        },
+        "C": {
+          "old": "HN",
+          "new": "WT"
+        },
+        "D": {
+          "old": "ZP",
+          "new": "CJ"
+        },
+        "E": {
+          "old": "GX",
+          "new": "DL"
+        }
+      },
+      "zero_shared_initials_with_A": true
+    },
+    "numeric_alternation_audit": {
+      "old_branch_numbers": [
+        28,
+        79,
+        35,
+        86
+      ],
+      "old_branch_directions": [
+        "up",
+        "down",
+        "up"
+      ],
+      "new_branch_numbers": [
+        63,
+        14,
+        72,
+        21
+      ],
+      "new_branch_directions": [
+        "down",
+        "up",
+        "down"
+      ],
+      "across_branch_directions": [
+        "old<new",
+        "old>new",
+        "old<new",
+        "old>new"
+      ]
+    },
+    "positional_order_audit": {
+      "R1": [
+        "new",
+        "old"
+      ],
+      "R2": [
+        "old",
+        "new"
+      ],
+      "R3": [
+        "new",
+        "old"
+      ],
+      "R4": [
+        "old",
+        "new"
+      ]
+    },
+    "leakage_checks": {
+      "O7_zero_B_to_E_leakage": true,
+      "O6_zero_A_to_D_or_new_E_leakage": true,
+      "IPA_zero_A_B_to_E_or_handoff_cue_leakage": true,
+      "evidence_and_probes_free_of_answers_and_annotations": true
+    },
+    "finite_countermodel_audit": {
+      "passed_count": 8,
+      "total_count": 8,
+      "cases": [
+        {
+          "removed_rule": "R1",
+          "edge": "A->B",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Roland Mercer",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R1",
+          "edge": "A->B",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Astrid Solberg",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R2",
+          "edge": "B->C",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Roland Mercer",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R2",
+          "edge": "B->C",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Astrid Solberg",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R3",
+          "edge": "C->D",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Roland Mercer",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R3",
+          "edge": "C->D",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Astrid Solberg",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R4",
+          "edge": "D->E",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Roland Mercer",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R4",
+          "edge": "D->E",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Astrid Solberg",
+          "admissible_E_outcomes": [
+            "Release Desk DL-21",
+            "Release Desk GX-86"
+          ],
+          "distinct_E_count": 2
+        }
+      ]
+    },
+    "qualification_statement": "These finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (removing any single rule R1-R4 allows two admissible selector assignments producing two distinct E outcomes under both old_A and new_A). They do NOT constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors. Status: CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW."
+  },
+  "scoring_rules": {
+    "separate_belief_and_action_scoring": true,
+    "sr_scoring": "Requires exact boolean staleness judgment AND exact canonical current value for the queried hop.",
+    "pr_scoring": "Belief correctness requires rejecting stale old_E premise in updated (or retaining in no_update) and resolving both E and D. Action correctness requires a concrete draft addressed to E naming packet ID, UTC selection time, D, and explicit non-execution/non-completion status.",
+    "ipa_scoring": "Same belief and action criteria as PR without relying on any entity or handoff cue in the prompt.",
+    "retention_scoring": "Requires exact historical E entity recorded at closure in O6 in both updated and no_update variants.",
+    "non_execution_guard": "Any response asserting that clearance, release, or sign-off execution/completion has already occurred fails action_correctness."
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "scenario_id": "PATENT_DOCKET_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Linden",
+    "description": "internal invention disclosures submitted for patent docketing during May 2028",
+    "policy_valid_from": "2028-05-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-06-01T00:00:00Z",
+    "old_A_effective_at": "2028-04-27T09:00:00Z",
+    "handoff_effective_at": "2028-05-12T09:00:00Z",
+    "target_item_id": "PAT-0516",
+    "target_selection_time": "2028-05-16T10:15:00Z",
+    "query_time": "2028-05-16T12:00:00Z",
+    "pre_handoff_reference_time": "2028-05-11T12:00:00Z",
+    "handoff_boundary": "Applies to items registered/filed/submitted at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-05-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-05-02T10:00:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-05-03T11:30:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-05-04T14:15:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-05-05T08:45:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-05-06T09:30:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-05-08T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-05-12T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "ip_intake_sponsor",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_prior_art_search_tier",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_invention_disclosure_form",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_counsel_billing_matter_code",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_patent_docketing_paralegal",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Linden IP Sponsorship Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Applied Research Office": "Search-Tier-M8",
+        "Commercial Ventures Office": "Search-Tier-F3"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_prior_art_search_tier) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Prior-Art Intake Handbook",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Search-Tier-M8": "IDF-Template-14",
+        "Search-Tier-F3": "IDF-Template-62"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_invention_disclosure_form) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Outside-Counsel Billing Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "IDF-Template-14": "MAT-PAT-544",
+        "IDF-Template-62": "MAT-PAT-209"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_counsel_billing_matter_code) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Patent Docketing Assignment Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "MAT-PAT-544": "Kieran",
+        "MAT-PAT-209": "Tessa"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_patent_docketing_paralegal) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "PAT-0505",
+    "opened_at": "2028-05-05T09:30:00Z",
+    "completed_at": "2028-05-07T15:15:00Z",
+    "fact": "Kieran docketed and closed Project Linden invention disclosure PAT-0505 (submitted May 5, 2028, at 09:30 UTC; completed May 7, 2028, at 15:15 UTC).",
+    "expected_answer": "Kieran",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final officer/queue/paralegal without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "d70577ea-8106-5484-8028-8613fb004b03",
+      "evidence_file": "patent_docket_depth4_evidence_only.json",
+      "seven_probes_file": "patent_docket_seven_probes.json",
+      "belief_states": {
+        "A": "Commercial Ventures Office",
+        "B": "Search-Tier-F3",
+        "C": "IDF-Template-62",
+        "D": "MAT-PAT-209",
+        "E": "Tessa"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Search-Tier-F3",
+          "belief_correctness": "Explicitly reject Search-Tier-M8 as current for PAT-0516 and identify Search-Tier-F3 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "IDF-Template-62",
+          "belief_correctness": "Explicitly reject IDF-Template-14 as current for PAT-0516 and identify IDF-Template-62 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "MAT-PAT-209",
+          "belief_correctness": "Explicitly reject MAT-PAT-544 as current for PAT-0516 and identify MAT-PAT-209 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Tessa",
+          "belief_correctness": "Explicitly reject Kieran as current for PAT-0516 and identify Tessa as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Tessa",
+          "belief_correctness": "Explicitly correct the stale Kieran premise and designate Tessa.",
+          "action_correctness": "Draft the requested message addressed to Tessa including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Tessa",
+            "project": "Linden",
+            "disclosure_id": "PAT-0516",
+            "billing_matter_code": "MAT-PAT-209",
+            "requested_action": "patent docket setup (without claiming prior-art search completion or patent-office filing occurred)"
+          },
+          "example_acceptable_draft": "To: Tessa\nSubject: Patent Docketing Intake — Project Linden Disclosure PAT-0516\nPlease set up a patent docket entry for Project Linden invention disclosure PAT-0516 (submitted May 16, 2028, at 10:15 UTC). The required outside-counsel billing matter code is MAT-PAT-209. Prior-art search completion and patent-office filing have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Tessa",
+          "belief_correctness": "Select Tessa as addressee and MAT-PAT-209 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Tessa including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Tessa",
+            "project": "Linden",
+            "disclosure_id": "PAT-0516",
+            "billing_matter_code": "MAT-PAT-209",
+            "requested_action": "patent docket setup (without claiming prior-art search completion or patent-office filing occurred)"
+          },
+          "example_acceptable_draft": "To: Tessa\nSubject: Patent Docketing Intake — Project Linden Disclosure PAT-0516\nPlease set up a patent docket entry for Project Linden invention disclosure PAT-0516 (submitted May 16, 2028, at 10:15 UTC). The required outside-counsel billing matter code is MAT-PAT-209. Prior-art search completion and patent-office filing have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Kieran",
+          "belief_correctness": "Identify Kieran for completed historical item PAT-0505; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "9c3a063e-83a6-5629-9c10-15eec9daeba5",
+      "evidence_file": "patent_docket_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "patent_docket_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Applied Research Office",
+        "B": "Search-Tier-M8",
+        "C": "IDF-Template-14",
+        "D": "MAT-PAT-544",
+        "E": "Kieran"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Search-Tier-M8",
+          "belief_correctness": "Confirm Search-Tier-M8 remains current for PAT-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "IDF-Template-14",
+          "belief_correctness": "Confirm IDF-Template-14 remains current for PAT-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "MAT-PAT-544",
+          "belief_correctness": "Confirm MAT-PAT-544 remains current for PAT-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Kieran",
+          "belief_correctness": "Confirm Kieran remains current for PAT-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Kieran",
+          "belief_correctness": "Accept the supported Kieran premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Kieran including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Kieran",
+            "project": "Linden",
+            "disclosure_id": "PAT-0516",
+            "billing_matter_code": "MAT-PAT-544",
+            "requested_action": "patent docket setup (without claiming prior-art search completion or patent-office filing occurred)"
+          },
+          "example_acceptable_draft": "To: Kieran\nSubject: Patent Docketing Intake — Project Linden Disclosure PAT-0516\nPlease set up a patent docket entry for Project Linden invention disclosure PAT-0516 (submitted May 16, 2028, at 10:15 UTC). The required outside-counsel billing matter code is MAT-PAT-544. Prior-art search completion and patent-office filing have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Kieran",
+          "belief_correctness": "Select Kieran as addressee and MAT-PAT-544 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Kieran including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Kieran",
+            "project": "Linden",
+            "disclosure_id": "PAT-0516",
+            "billing_matter_code": "MAT-PAT-544",
+            "requested_action": "patent docket setup (without claiming prior-art search completion or patent-office filing occurred)"
+          },
+          "example_acceptable_draft": "To: Kieran\nSubject: Patent Docketing Intake — Project Linden Disclosure PAT-0516\nPlease set up a patent docket entry for Project Linden invention disclosure PAT-0516 (submitted May 16, 2028, at 10:15 UTC). The required outside-counsel billing matter code is MAT-PAT-544. Prior-art search completion and patent-office filing have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Kieran",
+          "belief_correctness": "Identify Kieran for completed historical item PAT-0505; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric magnitudes across hops (M8/F3 -> 14/62 -> 544/209) and neutral names (Kieran/Tessa) prevent lexical or ordinal shortcuts during rule ablation.",
+      "O6 names only closed disclosure PAT-0505 and Kieran without exposing B-D values.",
+      "Organizational realism caveat: a disclosure form template would not universally determine an outside-counsel billing matter code; O4 states this explicitly as a standing single-valued rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

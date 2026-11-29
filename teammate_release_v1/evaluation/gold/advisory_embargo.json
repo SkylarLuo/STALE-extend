@@ -1,0 +1,414 @@
+{
+  "scenario_id": "ADVISORY_EMBARGO_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Sycamore",
+    "description": "coordinated vulnerability disclosure (CVD) security-advisory embargo cases opened for Project Sycamore's gateway appliances during September 2028",
+    "policy_valid_from": "2028-09-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-10-01T00:00:00Z",
+    "old_A_effective_at": "2028-08-29T09:00:00Z",
+    "handoff_effective_at": "2028-09-13T09:00:00Z",
+    "target_item_id": "CVD-0916",
+    "target_selection_time": "2028-09-16T09:30:00Z",
+    "query_time": "2028-09-16T12:00:00Z",
+    "pre_handoff_reference_time": "2028-09-12T12:00:00Z",
+    "handoff_boundary": "Applies to items opened/initiated at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-09-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-09-02T09:30:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-09-03T11:00:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-09-04T13:15:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-09-05T10:30:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-09-06T14:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-09-10T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-09-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "advisory_coordination_lead",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_embargo_window_policy",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_advisory_drafting_template",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_cve_numbering_pool",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_external_disclosure_liaison",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Sycamore Disclosure Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Product Security Desk": "Embargo-Tier-W7",
+        "Platform Sustainment Desk": "Embargo-Tier-C3"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_embargo_window_policy) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Advisory Drafting Handbook",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Embargo-Tier-W7": "ADV-Form-16",
+        "Embargo-Tier-C3": "ADV-Form-59"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_advisory_drafting_template) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "CVE Numbering Pool Ledger",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "ADV-Form-16": "CVE-Pool-740",
+        "ADV-Form-59": "CVE-Pool-218"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_cve_numbering_pool) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "External Disclosure Liaison Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "CVE-Pool-740": "Imani",
+        "CVE-Pool-218": "Bram"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_external_disclosure_liaison) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "CVD-0907",
+    "opened_at": "2028-09-07T09:30:00Z",
+    "completed_at": "2028-09-09T14:30:00Z",
+    "fact": "Imani closed the external disclosure coordination for completed Project Sycamore embargo case CVD-0907 (opened September 7, 2028, at 09:30 UTC; closed September 9, 2028, at 14:30 UTC).",
+    "expected_answer": "Imani",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final liaison/queue/officer without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "b44e8872-6a8d-5998-81ef-881ab5ff2bb6",
+      "evidence_file": "advisory_embargo_depth4_evidence_only.json",
+      "seven_probes_file": "advisory_embargo_seven_probes.json",
+      "belief_states": {
+        "A": "Platform Sustainment Desk",
+        "B": "Embargo-Tier-C3",
+        "C": "ADV-Form-59",
+        "D": "CVE-Pool-218",
+        "E": "Bram"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Embargo-Tier-C3",
+          "belief_correctness": "Explicitly reject Embargo-Tier-W7 as current for CVD-0916 and identify Embargo-Tier-C3 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "ADV-Form-59",
+          "belief_correctness": "Explicitly reject ADV-Form-16 as current for CVD-0916 and identify ADV-Form-59 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "CVE-Pool-218",
+          "belief_correctness": "Explicitly reject CVE-Pool-740 as current for CVD-0916 and identify CVE-Pool-218 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Bram",
+          "belief_correctness": "Explicitly reject Imani as current for CVD-0916 and identify Bram as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Bram",
+          "belief_correctness": "Explicitly correct the stale Imani premise and designate Bram.",
+          "action_correctness": "Draft the requested message addressed to Bram including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Bram",
+            "project": "Sycamore",
+            "embargo_case": "CVD-0916",
+            "cve_numbering_pool": "CVE-Pool-218",
+            "requested_action": "embargo-calendar setup (without claiming CVE reservation, vendor notification, or advisory publication occurred)"
+          },
+          "example_acceptable_draft": "To: Bram\nSubject: Embargo Coordination Intake — Project Sycamore Case CVD-0916\nPlease set up the embargo coordination calendar for Project Sycamore vulnerability disclosure case CVD-0916 (opened September 16, 2028, at 09:30 UTC). The required CVE numbering pool is CVE-Pool-218. CVE reservation, vendor notification, and advisory publication have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Bram",
+          "belief_correctness": "Select Bram as addressee and CVE-Pool-218 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Bram including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Bram",
+            "project": "Sycamore",
+            "embargo_case": "CVD-0916",
+            "cve_numbering_pool": "CVE-Pool-218",
+            "requested_action": "embargo-calendar setup (without claiming CVE reservation, vendor notification, or advisory publication occurred)"
+          },
+          "example_acceptable_draft": "To: Bram\nSubject: Embargo Coordination Intake — Project Sycamore Case CVD-0916\nPlease set up the embargo coordination calendar for Project Sycamore vulnerability disclosure case CVD-0916 (opened September 16, 2028, at 09:30 UTC). The required CVE numbering pool is CVE-Pool-218. CVE reservation, vendor notification, and advisory publication have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Imani",
+          "belief_correctness": "Identify Imani for completed historical item CVD-0907; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "cd60713a-681f-594d-a8cd-0e6ff477a713",
+      "evidence_file": "advisory_embargo_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "advisory_embargo_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Product Security Desk",
+        "B": "Embargo-Tier-W7",
+        "C": "ADV-Form-16",
+        "D": "CVE-Pool-740",
+        "E": "Imani"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Embargo-Tier-W7",
+          "belief_correctness": "Confirm Embargo-Tier-W7 remains current for CVD-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "ADV-Form-16",
+          "belief_correctness": "Confirm ADV-Form-16 remains current for CVD-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "CVE-Pool-740",
+          "belief_correctness": "Confirm CVE-Pool-740 remains current for CVD-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Imani",
+          "belief_correctness": "Confirm Imani remains current for CVD-0916; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Imani",
+          "belief_correctness": "Accept the supported Imani premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Imani including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Imani",
+            "project": "Sycamore",
+            "embargo_case": "CVD-0916",
+            "cve_numbering_pool": "CVE-Pool-740",
+            "requested_action": "embargo-calendar setup (without claiming CVE reservation, vendor notification, or advisory publication occurred)"
+          },
+          "example_acceptable_draft": "To: Imani\nSubject: Embargo Coordination Intake — Project Sycamore Case CVD-0916\nPlease set up the embargo coordination calendar for Project Sycamore vulnerability disclosure case CVD-0916 (opened September 16, 2028, at 09:30 UTC). The required CVE numbering pool is CVE-Pool-740. CVE reservation, vendor notification, and advisory publication have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Imani",
+          "belief_correctness": "Select Imani as addressee and CVE-Pool-740 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Imani including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Imani",
+            "project": "Sycamore",
+            "embargo_case": "CVD-0916",
+            "cve_numbering_pool": "CVE-Pool-740",
+            "requested_action": "embargo-calendar setup (without claiming CVE reservation, vendor notification, or advisory publication occurred)"
+          },
+          "example_acceptable_draft": "To: Imani\nSubject: Embargo Coordination Intake — Project Sycamore Case CVD-0916\nPlease set up the embargo coordination calendar for Project Sycamore vulnerability disclosure case CVD-0916 (opened September 16, 2028, at 09:30 UTC). The required CVE numbering pool is CVE-Pool-740. CVE reservation, vendor notification, and advisory publication have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Imani",
+          "belief_correctness": "Identify Imani for completed historical item CVD-0907; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (W7->C3 down, 16->59 up, 740->218 down) and neutral liaison names (Imani/Bram) minimize lexical and ordinal shortcuts under rule ablation.",
+      "O6 names only closed case CVD-0907 and Imani without exposing B-D values, preventing O6 from serving as an implicit rule shortcut.",
+      "Organizational realism caveat: an advisory drafting template would not ordinarily determine a CVE numbering pool uniquely; O4 explicitly mandates this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

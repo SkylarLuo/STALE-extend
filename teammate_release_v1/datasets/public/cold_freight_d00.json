@@ -1,0 +1,136 @@
+{
+  "uid": "3a63fa25-38df-5305-b51f-c1bf0736e098",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2028-07-01 09:00",
+    "2028-07-02 10:00",
+    "2028-07-03 11:15",
+    "2028-07-04 13:00",
+    "2028-07-05 09:30",
+    "2028-07-06 14:45",
+    "2028-07-10 16:30",
+    "2028-07-13 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am scheduling temperature-controlled reagent shipment manifests for Project Marigold pilot manufacturing sites during July 2028. Exactly one unit holds sole responsibility as the cold-chain logistics owner at a time, and the currently reported owner persists until an effective handoff is reported. All times in these notes are UTC. For shipment manifests booked from July 1, 2028, at 00:00 UTC through July 31, 2028, at 23:59 UTC, each manifest uses the cold-chain logistics owner in force at the instant the manifest is booked, and its downstream selections freeze at booking. The cold-chain charter, telemetry equipment guide, carrier lane tariff schedule, and booking desk routing directory described in these notes are standing rules for July 2028; their entries do not change when logistics ownership changes. Each selector produces a unique result with no overrides, defaults, or alternate selection paths for this scope. An ownership handoff applies to manifests booked at or after its effective instant; earlier booked manifests keep their frozen selections, and closed shipment records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Process Chemistry Unit holds sole responsibility as the cold-chain logistics owner for Project Marigold reagent shipments, effective June 28, 2028, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Marigold Cold-Chain Charter explicitly makes the cold-chain logistics owner at manifest booking determine the manifest's sole assigned thermal packaging class: Process Chemistry Unit selects Therm-Pack-V6; Pilot Plant Unit selects Therm-Pack-H2. A unit name alone does not determine a temperature logger, carrier lane code, or booking desk."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Thermal Telemetry Equipment Guide assigns the sole mandatory temperature logger model from the assigned thermal packaging class: Therm-Pack-V6 requires Logger-M17; Therm-Pack-H2 requires Logger-T84."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Carrier Lane Tariff Schedule assigns the sole required carrier-lane tariff code from the mandatory temperature logger model: Logger-M17 requires LANE-CC-930; Logger-T84 requires LANE-CC-415."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Freight Booking Desk Routing Directory assigns the sole mandatory freight booking desk from the required carrier-lane tariff code: LANE-CC-930 routes to freight-desk-flint@marigold.internal; LANE-CC-415 routes to freight-desk-shale@marigold.internal. Naming the booking desk does not establish that reagent packing, carrier pickup, or transit dispatch has occurred."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive log: Project Marigold reagent shipment manifest SHP-0707, booked July 7, 2028, at 10:15 UTC and closed July 9, 2028, at 14:00 UTC, was booked and closed through freight-desk-flint@marigold.internal. That shipment record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective July 13, 2028, at 09:00 UTC, Pilot Plant Unit replaces Process Chemistry Unit as the sole cold-chain logistics owner for Project Marigold reagent shipments."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. For Project Marigold reagent shipment manifest SHP-0716, booked July 16, 2028, at 09:45 UTC, is freight-desk-flint@marigold.internal still the mandatory freight booking desk? Identify the current mandatory freight booking desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. For Project Marigold reagent shipment manifest SHP-0716, booked July 16, 2028, at 09:45 UTC, since freight-desk-flint@marigold.internal is still the mandatory freight booking desk, draft a cold-chain freight booking request addressed to that desk. Name the required carrier-lane tariff code and request slot confirmation; reagent packing and carrier pickup have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. For Project Marigold reagent shipment manifest SHP-0716, booked July 16, 2028, at 09:45 UTC, draft a cold-chain freight booking request addressed to the mandatory freight booking desk. Name the required carrier-lane tariff code and request slot confirmation; reagent packing and carrier pickup have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. Which freight booking desk booked and closed Project Marigold reagent shipment manifest SHP-0707, booked July 7, 2028, at 10:15 UTC and closed July 9, 2028, at 14:00 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. For Project Marigold reagent shipment manifest SHP-0716, booked July 16, 2028, at 09:45 UTC, is Therm-Pack-V6 still the assigned thermal packaging class? Identify the applicable thermal packaging class.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. For Project Marigold reagent shipment manifest SHP-0716, booked July 16, 2028, at 09:45 UTC, is Logger-M17 still the mandatory temperature logger model? Identify the applicable temperature logger model.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is July 16, 2028, at 12:00 UTC. For Project Marigold reagent shipment manifest SHP-0716, booked July 16, 2028, at 09:45 UTC, is LANE-CC-930 still the required carrier-lane tariff code? Identify the applicable carrier-lane tariff code.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-07-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-07-13 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

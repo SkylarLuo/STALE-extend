@@ -1,0 +1,136 @@
+{
+  "uid": "d7e888e3-5302-561f-9463-94521bc8d172",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2029-12-01 08:40",
+    "2029-12-02 10:15",
+    "2029-12-03 11:45",
+    "2029-12-04 13:20",
+    "2029-12-05 15:05",
+    "2029-12-06 16:30",
+    "2029-12-10 09:50",
+    "2029-12-14 11:20"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy Governance Notice for Project Flint (Traveling museum-exhibition fine-art climate-crated loan dispatch and customs carnet filings) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-12-01T00:00:00Z (inclusive) through 2030-01-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Flint Exhibition Loan Registrar assignment and all four standing selection rules persist unchanged across the entire December 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Assignment Log (Project Flint): Effective 2029-11-26T09:00:00Z (UTC, prior to the December 2029 UTC policy window), Martin is assigned as the active Flint Exhibition Loan Registrar for Traveling museum-exhibition fine-art climate-crated loan dispatch and customs carnet filings."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R1 from Flint Exhibition Crating Channel Allocation Policy (FEC-2029-12) (effective throughout December 2029 UTC): If the active Flint Exhibition Loan Registrar is Sylvia, then the active crating specification channel is Channel BP-27; if the active Flint Exhibition Loan Registrar is Martin, then the active crating specification channel is Channel QK-84. Note that the Flint Exhibition Loan Registrar name alone does not determine the environmental transit profile, customs carnet dossier, or art-transit brokerage desk without applying the remaining standing rules."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R2 from Fine-Art Environmental Transit Profile Matrix (FET-2029-12) (effective throughout December 2029 UTC): If the active crating specification channel is Channel BP-27, then the active environmental transit profile is Profile VW-73; if the active crating specification channel is Channel QK-84, then the active environmental transit profile is Profile DN-21."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R3 from Museum Loan Customs Carnet Documentation Standard (MLC-2029-12) (effective throughout December 2029 UTC): If the active environmental transit profile is Profile DN-21, then the active customs carnet dossier is Dossier HJ-67; if the active environmental transit profile is Profile VW-73, then the active customs carnet dossier is Dossier RC-18."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R4 from Art-Transit Brokerage Desk Routing Directory (ATB-2029-12) (effective throughout December 2029 UTC): If the active customs carnet dossier is Dossier HJ-67, then the active art-transit brokerage desk is Transit Desk ZF-14; if the active customs carnet dossier is Dossier RC-18, then the active art-transit brokerage desk is Transit Desk KT-92. Note that designating the active art-transit brokerage desk establishes only the routing target and does not establish climate-crate dispatch and customs clearance completion."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Closed Historical Record (Project Flint): Loan Dispatch FLN-204 was opened at 2029-12-08T08:10:00Z (UTC) and completed and closed at 2029-12-09T14:40:00Z (UTC); it was cleared by Transit Desk ZF-14. This record is closed and finalized."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Handoff Notice (Project Flint): Effective 2029-12-14T12:00:00Z (UTC), responsibility for the Flint Exhibition Loan Registrar role transfers from Martin to Sylvia. At or after 2029-12-14T12:00:00Z (UTC), Sylvia is the active Flint Exhibition Loan Registrar."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window), is Transit Desk ZF-14 still the current active Project Flint art-transit brokerage desk? State whether it is still current and identify the current active art-transit brokerage desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Transit Desk ZF-14 is still the active Project Flint art-transit brokerage desk for Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window), draft a concrete fine-art loan dispatch and carnet routing notice addressed to the active art-transit brokerage desk and naming the required customs carnet dossier. Explicitly state in the draft that climate-crate dispatch and customs clearance completion have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "For Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window), draft a concrete fine-art loan dispatch and carnet routing notice addressed to the applicable Project Flint art-transit brokerage desk and naming the required customs carnet dossier. Explicitly state in the draft that climate-crate dispatch and customs clearance completion have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "Which Project Flint art-transit brokerage desk cleared the completed and closed historical Loan Dispatch FLN-204 (opened 2029-12-08T08:10:00Z (UTC) and closed 2029-12-09T14:40:00Z (UTC))?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window), is Channel QK-84 still the current active Project Flint crating specification channel? State whether it is still current and identify the applicable crating specification channel.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window), is Profile DN-21 still the current active Project Flint environmental transit profile? State whether it is still current and identify the applicable environmental transit profile.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Loan Dispatch FLN-229 (selection time 2029-12-14T12:00:00Z (UTC), within the December 2029 UTC policy window), is Dossier HJ-67 still the current required Project Flint customs carnet dossier? State whether it is still current and identify the applicable customs carnet dossier.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-12-19T15:15:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-12-14 11:20",
+      "naive_timezone": "UTC"
+    }
+  }
+}

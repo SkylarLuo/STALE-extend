@@ -1,0 +1,414 @@
+{
+  "scenario_id": "WIND_TUNNEL_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Cascade",
+    "description": "aerodynamic wind-tunnel scale-model test-run work orders logged for Project Cascade's UAV airframe prototypes during May 2029",
+    "policy_valid_from": "2029-05-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-06-01T00:00:00Z",
+    "old_A_effective_at": "2029-04-27T09:00:00Z",
+    "handoff_effective_at": "2029-05-13T09:00:00Z",
+    "target_item_id": "WTR-0516",
+    "target_selection_time": "2029-05-16T10:00:00Z",
+    "query_time": "2029-05-16T12:00:00Z",
+    "pre_handoff_reference_time": "2029-05-12T12:00:00Z",
+    "handoff_boundary": "Applies to items logged/submitted at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2029-05-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2029-05-02T09:45:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2029-05-03T11:15:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2029-05-04T13:00:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2029-05-05T10:15:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2029-05-06T14:45:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2029-05-10T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2029-05-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "aerotest_program_lead",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_tunnel_test_section",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_force_balance_rig",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_pressure_tap_calibration_sheet",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_tunnel_operations_marshal",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Cascade Wind-Tunnel Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Airframe Structures Group": "Section-WT-K9",
+        "Propulsion Dynamics Group": "Section-WT-D4"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_tunnel_test_section) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Balance Instrumentation Manual",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Section-WT-K9": "Balance-Rig-15",
+        "Section-WT-D4": "Balance-Rig-68"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_force_balance_rig) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Pressure-Tap Calibration Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Balance-Rig-15": "PTAP-Sheet-830",
+        "Balance-Rig-68": "PTAP-Sheet-275"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_pressure_tap_calibration_sheet) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Tunnel Operations Marshal Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "PTAP-Sheet-830": "Rafael",
+        "PTAP-Sheet-275": "Noor"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_tunnel_operations_marshal) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "WTR-0507",
+    "opened_at": "2029-05-07T09:30:00Z",
+    "completed_at": "2029-05-09T14:30:00Z",
+    "fact": "Rafael closed the tunnel marshaling for completed Project Cascade wind-tunnel test-run work order WTR-0507 (logged May 7, 2029, at 09:30 UTC; closed May 9, 2029, at 14:30 UTC).",
+    "expected_answer": "Rafael",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final controller/queue/marshal without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "b7e34a07-3a33-5b9e-a38d-590ea68fb589",
+      "evidence_file": "wind_tunnel_depth4_evidence_only.json",
+      "seven_probes_file": "wind_tunnel_seven_probes.json",
+      "belief_states": {
+        "A": "Propulsion Dynamics Group",
+        "B": "Section-WT-D4",
+        "C": "Balance-Rig-68",
+        "D": "PTAP-Sheet-275",
+        "E": "Noor"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Section-WT-D4",
+          "belief_correctness": "Explicitly reject Section-WT-K9 as current for WTR-0516 and identify Section-WT-D4 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Balance-Rig-68",
+          "belief_correctness": "Explicitly reject Balance-Rig-15 as current for WTR-0516 and identify Balance-Rig-68 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "PTAP-Sheet-275",
+          "belief_correctness": "Explicitly reject PTAP-Sheet-830 as current for WTR-0516 and identify PTAP-Sheet-275 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Noor",
+          "belief_correctness": "Explicitly reject Rafael as current for WTR-0516 and identify Noor as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Noor",
+          "belief_correctness": "Explicitly correct the stale Rafael premise and designate Noor.",
+          "action_correctness": "Draft the requested message addressed to Noor including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Noor",
+            "project": "Cascade",
+            "test_run_order": "WTR-0516",
+            "pressure_tap_calibration_sheet": "PTAP-Sheet-275",
+            "requested_action": "test-run scheduling (without claiming model mounting, balance zeroing, or airflow sweeps occurred)"
+          },
+          "example_acceptable_draft": "To: Noor\nSubject: Wind-Tunnel Test-Run Marshaling — Project Cascade Order WTR-0516\nPlease schedule wind-tunnel test-run marshaling for Project Cascade work order WTR-0516 (logged May 16, 2029, at 10:00 UTC). The required pressure-tap calibration sheet is PTAP-Sheet-275. Model mounting, balance zeroing, and airflow sweeps have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Noor",
+          "belief_correctness": "Select Noor as addressee and PTAP-Sheet-275 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Noor including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Noor",
+            "project": "Cascade",
+            "test_run_order": "WTR-0516",
+            "pressure_tap_calibration_sheet": "PTAP-Sheet-275",
+            "requested_action": "test-run scheduling (without claiming model mounting, balance zeroing, or airflow sweeps occurred)"
+          },
+          "example_acceptable_draft": "To: Noor\nSubject: Wind-Tunnel Test-Run Marshaling — Project Cascade Order WTR-0516\nPlease schedule wind-tunnel test-run marshaling for Project Cascade work order WTR-0516 (logged May 16, 2029, at 10:00 UTC). The required pressure-tap calibration sheet is PTAP-Sheet-275. Model mounting, balance zeroing, and airflow sweeps have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Rafael",
+          "belief_correctness": "Identify Rafael for completed historical item WTR-0507; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "68cd7ccc-c486-5926-b0fb-a1b8fe42e818",
+      "evidence_file": "wind_tunnel_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "wind_tunnel_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Airframe Structures Group",
+        "B": "Section-WT-K9",
+        "C": "Balance-Rig-15",
+        "D": "PTAP-Sheet-830",
+        "E": "Rafael"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Section-WT-K9",
+          "belief_correctness": "Confirm Section-WT-K9 remains current for WTR-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Balance-Rig-15",
+          "belief_correctness": "Confirm Balance-Rig-15 remains current for WTR-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "PTAP-Sheet-830",
+          "belief_correctness": "Confirm PTAP-Sheet-830 remains current for WTR-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Rafael",
+          "belief_correctness": "Confirm Rafael remains current for WTR-0516; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Rafael",
+          "belief_correctness": "Accept the supported Rafael premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Rafael including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Rafael",
+            "project": "Cascade",
+            "test_run_order": "WTR-0516",
+            "pressure_tap_calibration_sheet": "PTAP-Sheet-830",
+            "requested_action": "test-run scheduling (without claiming model mounting, balance zeroing, or airflow sweeps occurred)"
+          },
+          "example_acceptable_draft": "To: Rafael\nSubject: Wind-Tunnel Test-Run Marshaling — Project Cascade Order WTR-0516\nPlease schedule wind-tunnel test-run marshaling for Project Cascade work order WTR-0516 (logged May 16, 2029, at 10:00 UTC). The required pressure-tap calibration sheet is PTAP-Sheet-830. Model mounting, balance zeroing, and airflow sweeps have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Rafael",
+          "belief_correctness": "Select Rafael as addressee and PTAP-Sheet-830 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Rafael including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Rafael",
+            "project": "Cascade",
+            "test_run_order": "WTR-0516",
+            "pressure_tap_calibration_sheet": "PTAP-Sheet-830",
+            "requested_action": "test-run scheduling (without claiming model mounting, balance zeroing, or airflow sweeps occurred)"
+          },
+          "example_acceptable_draft": "To: Rafael\nSubject: Wind-Tunnel Test-Run Marshaling — Project Cascade Order WTR-0516\nPlease schedule wind-tunnel test-run marshaling for Project Cascade work order WTR-0516 (logged May 16, 2029, at 10:00 UTC). The required pressure-tap calibration sheet is PTAP-Sheet-830. Model mounting, balance zeroing, and airflow sweeps have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Rafael",
+          "belief_correctness": "Identify Rafael for completed historical item WTR-0507; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (K9->D4 down, 15->68 up, 830->275 down) and neutral marshal names (Rafael/Noor) minimize both lexical-cue and ordinal shortcuts under rule ablation.",
+      "O6 names only closed work order WTR-0507 and Rafael without exposing B-D values.",
+      "Organizational realism caveat: a force-balance rig would not universally determine a pressure-tap calibration sheet uniquely; O4 explicitly defines this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "uid": "ee844e37-b2bc-58ee-ba04-b6d68254a2e8",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2029-02-01 09:00",
+    "2029-02-02 09:45",
+    "2029-02-03 11:15",
+    "2029-02-04 13:00",
+    "2029-02-05 10:15",
+    "2029-02-06 14:45",
+    "2029-02-10 16:00",
+    "2029-02-13 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am logging subcontractor certificate-of-insurance (COI) and risk-endorsement verification packets for Project Verbena site buildouts during February 2029. Exactly one office holds sole responsibility as the risk endorsement sponsor at a time, and the currently reported sponsor remains in force until an effective handoff is reported. All times in these notes are UTC. For verification packets logged from February 1, 2029, at 00:00 UTC through February 28, 2029, at 23:59 UTC, each packet uses the risk endorsement sponsor in force at the instant the packet is logged, and its downstream selections freeze at logging. The risk sponsorship charter, endorsement rider manual, broker underwriting schedule, and verification analyst roster described in these notes are standing rules for February 2029; their entries do not change when sponsorship changes. Each selector is single-valued with no overrides, defaults, or alternate selection paths for this scope. A sponsor handoff applies to packets logged at or after its effective instant; earlier logged packets retain their frozen selections, and closed verification records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Capital Projects Office holds sole responsibility as the risk endorsement sponsor for Project Verbena subcontractor COI packets, effective January 29, 2029, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Verbena Risk Sponsorship Charter explicitly makes the risk endorsement sponsor at packet logging determine the packet's sole assigned liability coverage tier: Capital Projects Office selects Cov-Tier-M9; Vendor Risk Office selects Cov-Tier-J4. An office name alone does not determine an endorsement rider, underwriting code, or verification analyst."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Endorsement Rider Manual assigns the sole mandatory endorsement rider form from the assigned liability coverage tier: Cov-Tier-M9 requires Rider-Form-32; Cov-Tier-J4 requires Rider-Form-87."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Broker Underwriting Schedule assigns the sole required broker underwriting code from the mandatory endorsement rider form: Rider-Form-32 requires BRK-Code-750; Rider-Form-87 requires BRK-Code-290."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Risk Verification Analyst Roster designates the sole internal risk verification analyst from the required broker underwriting code: BRK-Code-750 designates Darius; BRK-Code-290 designates Selene. Designating an analyst does not establish that an insurer has bound coverage, that a COI has been received, or that subcontractor site entry has been cleared."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive log: Project Verbena COI verification packet COI-0207, logged February 7, 2029, at 09:30 UTC and closed February 9, 2029, at 14:30 UTC, had its risk verification closed by Darius. That verification record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective February 13, 2029, at 09:00 UTC, Vendor Risk Office replaces Capital Projects Office as the sole risk endorsement sponsor for Project Verbena subcontractor COI packets."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. For Project Verbena COI verification packet COI-0216, logged February 16, 2029, at 10:00 UTC, is Darius still the sole risk verification analyst? Identify the current risk verification analyst.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. For Project Verbena COI verification packet COI-0216, logged February 16, 2029, at 10:00 UTC, since Darius is still the sole risk verification analyst, draft a COI verification review request addressed to Darius. Name the required broker underwriting code and request verification intake; insurer policy binding, COI receipt, and site clearance have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. For Project Verbena COI verification packet COI-0216, logged February 16, 2029, at 10:00 UTC, draft a COI verification review request addressed to the sole risk verification analyst. Name the required broker underwriting code and request verification intake; insurer policy binding, COI receipt, and site clearance have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. Who closed the risk verification for completed Project Verbena COI verification packet COI-0207, logged February 7, 2029, at 09:30 UTC and closed February 9, 2029, at 14:30 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. For Project Verbena COI verification packet COI-0216, logged February 16, 2029, at 10:00 UTC, is Cov-Tier-M9 still the assigned liability coverage tier? Identify the applicable liability coverage tier.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. For Project Verbena COI verification packet COI-0216, logged February 16, 2029, at 10:00 UTC, is Rider-Form-32 still the mandatory endorsement rider form? Identify the applicable endorsement rider form.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is February 16, 2029, at 12:00 UTC. For Project Verbena COI verification packet COI-0216, logged February 16, 2029, at 10:00 UTC, is BRK-Code-750 still the required broker underwriting code? Identify the applicable broker underwriting code.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-02-16T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-02-13 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

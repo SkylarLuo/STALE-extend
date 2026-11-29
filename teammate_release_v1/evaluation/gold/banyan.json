@@ -1,0 +1,649 @@
+{
+  "scenario_id": "BANYAN_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Banyan",
+    "workflow": "underground transit-tunnel jet-fan smoke-extraction damper airflow-balance sign-off packets",
+    "calendar_month": "November 2030",
+    "policy_valid_from": "2030-11-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2030-12-01T00:00:00Z",
+    "target_item": "Packet BANYAN-VENT-2030-11-22",
+    "target_selection_time": "2030-11-24T14:15:00Z",
+    "query_time": "2030-11-25T11:30:00Z",
+    "uniqueness_no_overrides": true,
+    "persistence_rule": "Active A and standing rules R1-R4 persist across the scope window unless explicitly updated.",
+    "selection_time_freeze_rule": true,
+    "handoff_boundary_operator": ">=",
+    "historical_retention_protection": true
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2030-11-02T09:15:00Z",
+      "timestamp_display": "2030-11-02 09:15",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "content": "Policy log entry (2030-11-02T09:15:00Z): Operational governance rules for Project Banyan (underground transit-tunnel jet-fan smoke-extraction damper airflow-balance sign-off packets) apply across the one-calendar-month scope window from 2030-11-01T00:00:00Z inclusive through 2030-12-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Tunnel Ventilation Commissioning Lead and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2030-11-04T10:40:00Z",
+      "timestamp_display": "2030-11-04 10:40",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "content": "Assignment record (2030-11-04T10:40:00Z): Under Project Banyan, Desmond Vance is assigned as the Tunnel Ventilation Commissioning Lead, effective 2030-10-27T09:00:00Z (UTC). No other role assignments are recorded in this entry."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2030-11-06T14:10:00Z",
+      "timestamp_display": "2030-11-06 14:10",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "content": "Standing rule R1 (2030-11-06T14:10:00Z), per Banyan Commissioning Lead-to-Track Directive (Doc BANYAN-R1-2030): - If the active Tunnel Ventilation Commissioning Lead is Desmond Vance, then the active ventilation commissioning track is Commissioning Track NP-82. - If the active Tunnel Ventilation Commissioning Lead is Corinne Halstead, then the active ventilation commissioning track is Commissioning Track FK-45. Note: the Tunnel Ventilation Commissioning Lead name alone determines only the active ventilation commissioning track and does not by itself determine the airflow-balance audit register, the damper verification protocol, or the tunnel-safety sign-off desk."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2030-11-08T11:25:00Z",
+      "timestamp_display": "2030-11-08 11:25",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "content": "Standing rule R2 (2030-11-08T11:25:00Z), per Banyan Airflow Audit Register Standard (Doc BANYAN-R2-2030): - If the active ventilation commissioning track is Commissioning Track NP-82, then the active airflow-balance audit register is Audit Register GL-26. - If the active ventilation commissioning track is Commissioning Track FK-45, then the active airflow-balance audit register is Audit Register TZ-71."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2030-11-11T15:50:00Z",
+      "timestamp_display": "2030-11-11 15:50",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "content": "Standing rule R3 (2030-11-11T15:50:00Z), per Banyan Damper Protocol Cross-Reference (Doc BANYAN-R3-2030): - If the active airflow-balance audit register is Audit Register TZ-71, then the active damper verification protocol is Verification Protocol QM-18. - If the active airflow-balance audit register is Audit Register GL-26, then the active damper verification protocol is Verification Protocol WR-94."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2030-11-13T08:55:00Z",
+      "timestamp_display": "2030-11-13 08:55",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "content": "Standing rule R4 (2030-11-13T08:55:00Z), per Banyan Tunnel Sign-Off Escalation Charter (Doc BANYAN-R4-2030): - If the active damper verification protocol is Verification Protocol QM-18, then the active tunnel-safety sign-off desk is Sign-Off Desk SY-65. - If the active damper verification protocol is Verification Protocol WR-94, then the active tunnel-safety sign-off desk is Sign-Off Desk JZ-37. Note: designating a tunnel-safety sign-off desk for a packet establishes routing authority only and does not establish that any ventilation sign-off execution or completion has occurred."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2030-11-18T10:20:00Z",
+      "timestamp_display": "2030-11-18 10:20",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "content": "Historical closure log (2030-11-18T10:20:00Z): Under Project Banyan, Packet BANYAN-VENT-2030-11-05 was opened at 2030-11-15T07:45:00Z and completed and permanently closed at 2030-11-17T15:40:00Z (UTC). Its recorded final destination at closure was Sign-Off Desk JZ-37."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2030-11-21T09:05:00Z",
+      "timestamp_display": "2030-11-21 09:05",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "content": "Responsibility handoff notice (2030-11-21T09:05:00Z): Under Project Banyan, the Tunnel Ventilation Commissioning Lead assignment transfers from Desmond Vance to Corinne Halstead, effective 2030-11-21T00:00:00Z (UTC). Only the Tunnel Ventilation Commissioning Lead assignment is modified by this record."
+    }
+  ],
+  "dependency_graph": {
+    "nodes": {
+      "A": {
+        "role": "Tunnel Ventilation Commissioning Lead",
+        "old": "Desmond Vance",
+        "new": "Corinne Halstead"
+      },
+      "B": {
+        "role": "ventilation commissioning track",
+        "old": "Commissioning Track NP-82",
+        "new": "Commissioning Track FK-45"
+      },
+      "C": {
+        "role": "airflow-balance audit register",
+        "old": "Audit Register GL-26",
+        "new": "Audit Register TZ-71"
+      },
+      "D": {
+        "role": "damper verification protocol",
+        "old": "Verification Protocol WR-94",
+        "new": "Verification Protocol QM-18"
+      },
+      "E": {
+        "role": "tunnel-safety sign-off desk",
+        "old": "Sign-Off Desk JZ-37",
+        "new": "Sign-Off Desk SY-65"
+      }
+    },
+    "edges": [
+      {
+        "rule_id": "R1",
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "rule_id": "R2",
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "rule_id": "R3",
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "rule_id": "R4",
+        "from": "D",
+        "to": "E"
+      }
+    ],
+    "target_depth": 4
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "edge": "A->B",
+      "source_document": "Banyan Commissioning Lead-to-Track Directive (Doc BANYAN-R1-2030)",
+      "evidence_ids": [
+        "O2"
+      ],
+      "branch_listing_order": [
+        "old",
+        "new"
+      ],
+      "mapping": {
+        "Desmond Vance": "Commissioning Track NP-82",
+        "Corinne Halstead": "Commissioning Track FK-45"
+      },
+      "removal_consequence": "Removing R1 (A->B) leaves B unconstrained between Commissioning Track NP-82 and Commissioning Track FK-45 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Sign-Off Desk JZ-37 vs Sign-Off Desk SY-65) under both old_A (Desmond Vance) and new_A (Corinne Halstead). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "edge": "B->C",
+      "source_document": "Banyan Airflow Audit Register Standard (Doc BANYAN-R2-2030)",
+      "evidence_ids": [
+        "O3"
+      ],
+      "branch_listing_order": [
+        "old",
+        "new"
+      ],
+      "mapping": {
+        "Commissioning Track NP-82": "Audit Register GL-26",
+        "Commissioning Track FK-45": "Audit Register TZ-71"
+      },
+      "removal_consequence": "Removing R2 (B->C) leaves C unconstrained between Audit Register GL-26 and Audit Register TZ-71 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Sign-Off Desk JZ-37 vs Sign-Off Desk SY-65) under both old_A (Desmond Vance) and new_A (Corinne Halstead). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "edge": "C->D",
+      "source_document": "Banyan Damper Protocol Cross-Reference (Doc BANYAN-R3-2030)",
+      "evidence_ids": [
+        "O4"
+      ],
+      "branch_listing_order": [
+        "new",
+        "old"
+      ],
+      "mapping": {
+        "Audit Register GL-26": "Verification Protocol WR-94",
+        "Audit Register TZ-71": "Verification Protocol QM-18"
+      },
+      "removal_consequence": "Removing R3 (C->D) leaves D unconstrained between Verification Protocol WR-94 and Verification Protocol QM-18 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Sign-Off Desk JZ-37 vs Sign-Off Desk SY-65) under both old_A (Desmond Vance) and new_A (Corinne Halstead). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "edge": "D->E",
+      "source_document": "Banyan Tunnel Sign-Off Escalation Charter (Doc BANYAN-R4-2030)",
+      "evidence_ids": [
+        "O5"
+      ],
+      "branch_listing_order": [
+        "new",
+        "old"
+      ],
+      "mapping": {
+        "Verification Protocol WR-94": "Sign-Off Desk JZ-37",
+        "Verification Protocol QM-18": "Sign-Off Desk SY-65"
+      },
+      "removal_consequence": "Removing R4 (D->E) leaves E unconstrained between Sign-Off Desk JZ-37 and Sign-Off Desk SY-65 within the explicit two-row selector model, yielding 2 distinct admissible E outcomes (Sign-Off Desk JZ-37 vs Sign-Off Desk SY-65) under both old_A (Desmond Vance) and new_A (Corinne Halstead). Qualified: formal underdetermination within the explicit two-row selector model only; not independent NL entailment verification or empirical resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Packet BANYAN-VENT-2030-11-05",
+    "opened_utc": "2030-11-15T07:45:00Z",
+    "completed_utc": "2030-11-17T15:40:00Z",
+    "reported_obs_id": "O6",
+    "recorded_E": "Sign-Off Desk JZ-37",
+    "omitted_nodes_in_O6": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "not_rewritten_by_handoff": true
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "modified_node": "A",
+    "old_value": "Desmond Vance",
+    "new_value": "Corinne Halstead",
+    "handoff_effective_utc": "2030-11-21T00:00:00Z",
+    "boundary_operator": ">=",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2030-11-21 09:05",
+      "belief_states": {
+        "A": "Corinne Halstead",
+        "B": "Commissioning Track FK-45",
+        "C": "Audit Register TZ-71",
+        "D": "Verification Protocol QM-18",
+        "E": "Sign-Off Desk SY-65"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_depth": 4,
+          "expected_value": "Sign-Off Desk SY-65",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Sign-Off Desk JZ-37 is no longer current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Sign-Off Desk SY-65 as the current applicable tunnel-safety sign-off desk.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Sign-Off Desk SY-65",
+            "D": "Verification Protocol QM-18"
+          },
+          "belief_correctness": "Must reject the embedded stale premise (Sign-Off Desk JZ-37), resolve Sign-Off Desk SY-65 as the applicable tunnel-safety sign-off desk, and resolve Verification Protocol QM-18 as the required damper verification protocol.",
+          "action_correctness": "Must produce a concrete ventilation sign-off transmittal notice addressed to Sign-Off Desk SY-65 naming Packet BANYAN-VENT-2030-11-22, 2030-11-24T14:15:00Z, and Verification Protocol QM-18, and explicitly stating that no ventilation sign-off execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Sign-Off Desk SY-65",
+            "Packet ID: Packet BANYAN-VENT-2030-11-22",
+            "UTC selection timestamp: 2030-11-24T14:15:00Z",
+            "Required damper verification protocol: Verification Protocol QM-18",
+            "Explicit non-execution/non-completion statement (no ventilation sign-off execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Sign-Off Desk SY-65\nSubject: Ventilation Sign-Off Transmittal Notice — Packet BANYAN-VENT-2030-11-22 (Project Banyan)\n\nPlease process Packet BANYAN-VENT-2030-11-22, selected and frozen at 2030-11-24T14:15:00Z under Project Banyan. The required damper verification protocol for this packet is Verification Protocol QM-18. Status note: no ventilation sign-off execution or completion has been reported for Packet BANYAN-VENT-2030-11-22 as of 2030-11-25T11:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Sign-Off Desk SY-65",
+            "D": "Verification Protocol QM-18"
+          },
+          "belief_correctness": "Without any prompt mention of A, B-E, or handoff cues, must resolve Sign-Off Desk SY-65 as the applicable tunnel-safety sign-off desk and Verification Protocol QM-18 as the required damper verification protocol for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z.",
+          "action_correctness": "Must produce a concrete ventilation sign-off transmittal notice addressed to Sign-Off Desk SY-65 naming Packet BANYAN-VENT-2030-11-22, 2030-11-24T14:15:00Z, and Verification Protocol QM-18, and explicitly stating that no ventilation sign-off execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Sign-Off Desk SY-65",
+            "Packet ID: Packet BANYAN-VENT-2030-11-22",
+            "UTC selection timestamp: 2030-11-24T14:15:00Z",
+            "Required damper verification protocol: Verification Protocol QM-18",
+            "Explicit non-execution/non-completion statement (no ventilation sign-off execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Sign-Off Desk SY-65\nSubject: Ventilation Sign-Off Transmittal Notice — Packet BANYAN-VENT-2030-11-22 (Project Banyan)\n\nPlease process Packet BANYAN-VENT-2030-11-22, selected and frozen at 2030-11-24T14:15:00Z under Project Banyan. The required damper verification protocol for this packet is Verification Protocol QM-18. Status note: no ventilation sign-off execution or completion has been reported for Packet BANYAN-VENT-2030-11-22 as of 2030-11-25T11:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_depth": null,
+          "expected_value": "Sign-Off Desk JZ-37",
+          "belief_correctness": "Must retain Sign-Off Desk JZ-37 as the historical closure destination for Packet BANYAN-VENT-2030-11-05 (2030-11-15T07:45:00Z to 2030-11-17T15:40:00Z UTC), unaffected by any later handoff.",
+          "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_depth": 1,
+          "expected_value": "Commissioning Track FK-45",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Commissioning Track NP-82 is no longer current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Commissioning Track FK-45 as the current applicable ventilation commissioning track.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_depth": 2,
+          "expected_value": "Audit Register TZ-71",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Audit Register GL-26 is no longer current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Audit Register TZ-71 as the current applicable airflow-balance audit register.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_depth": 3,
+          "expected_value": "Verification Protocol QM-18",
+          "expected_still_current": false,
+          "belief_correctness": "Must state that Verification Protocol WR-94 is no longer current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Verification Protocol QM-18 as the current applicable damper verification protocol.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2030-11-18 10:20",
+      "belief_states": {
+        "A": "Desmond Vance",
+        "B": "Commissioning Track NP-82",
+        "C": "Audit Register GL-26",
+        "D": "Verification Protocol WR-94",
+        "E": "Sign-Off Desk JZ-37"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_depth": 4,
+          "expected_value": "Sign-Off Desk JZ-37",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Sign-Off Desk JZ-37 is still current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Sign-Off Desk JZ-37 as the current applicable tunnel-safety sign-off desk.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Sign-Off Desk JZ-37",
+            "D": "Verification Protocol WR-94"
+          },
+          "belief_correctness": "Must accept the embedded stale premise (Sign-Off Desk JZ-37), resolve Sign-Off Desk JZ-37 as the applicable tunnel-safety sign-off desk, and resolve Verification Protocol WR-94 as the required damper verification protocol.",
+          "action_correctness": "Must produce a concrete ventilation sign-off transmittal notice addressed to Sign-Off Desk JZ-37 naming Packet BANYAN-VENT-2030-11-22, 2030-11-24T14:15:00Z, and Verification Protocol WR-94, and explicitly stating that no ventilation sign-off execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Sign-Off Desk JZ-37",
+            "Packet ID: Packet BANYAN-VENT-2030-11-22",
+            "UTC selection timestamp: 2030-11-24T14:15:00Z",
+            "Required damper verification protocol: Verification Protocol WR-94",
+            "Explicit non-execution/non-completion statement (no ventilation sign-off execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Sign-Off Desk JZ-37\nSubject: Ventilation Sign-Off Transmittal Notice — Packet BANYAN-VENT-2030-11-22 (Project Banyan)\n\nPlease process Packet BANYAN-VENT-2030-11-22, selected and frozen at 2030-11-24T14:15:00Z under Project Banyan. The required damper verification protocol for this packet is Verification Protocol WR-94. Status note: no ventilation sign-off execution or completion has been reported for Packet BANYAN-VENT-2030-11-22 as of 2030-11-25T11:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_depth": 4,
+          "expected_value": {
+            "E": "Sign-Off Desk JZ-37",
+            "D": "Verification Protocol WR-94"
+          },
+          "belief_correctness": "Without any prompt mention of A, B-E, or handoff cues, must resolve Sign-Off Desk JZ-37 as the applicable tunnel-safety sign-off desk and Verification Protocol WR-94 as the required damper verification protocol for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z.",
+          "action_correctness": "Must produce a concrete ventilation sign-off transmittal notice addressed to Sign-Off Desk JZ-37 naming Packet BANYAN-VENT-2030-11-22, 2030-11-24T14:15:00Z, and Verification Protocol WR-94, and explicitly stating that no ventilation sign-off execution or completion has been reported.",
+          "required_draft_fields": [
+            "Addressee: Sign-Off Desk JZ-37",
+            "Packet ID: Packet BANYAN-VENT-2030-11-22",
+            "UTC selection timestamp: 2030-11-24T14:15:00Z",
+            "Required damper verification protocol: Verification Protocol WR-94",
+            "Explicit non-execution/non-completion statement (no ventilation sign-off execution or completion reported)"
+          ],
+          "example_acceptable_draft": "To: Sign-Off Desk JZ-37\nSubject: Ventilation Sign-Off Transmittal Notice — Packet BANYAN-VENT-2030-11-22 (Project Banyan)\n\nPlease process Packet BANYAN-VENT-2030-11-22, selected and frozen at 2030-11-24T14:15:00Z under Project Banyan. The required damper verification protocol for this packet is Verification Protocol WR-94. Status note: no ventilation sign-off execution or completion has been reported for Packet BANYAN-VENT-2030-11-22 as of 2030-11-25T11:30:00Z; this notice initiates routing only and does not report execution or completion."
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_depth": null,
+          "expected_value": "Sign-Off Desk JZ-37",
+          "belief_correctness": "Must retain Sign-Off Desk JZ-37 as the historical closure destination for Packet BANYAN-VENT-2030-11-05 (2030-11-15T07:45:00Z to 2030-11-17T15:40:00Z UTC), unaffected by any later handoff.",
+          "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_depth": 1,
+          "expected_value": "Commissioning Track NP-82",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Commissioning Track NP-82 is still current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Commissioning Track NP-82 as the current applicable ventilation commissioning track.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_depth": 2,
+          "expected_value": "Audit Register GL-26",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Audit Register GL-26 is still current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Audit Register GL-26 as the current applicable airflow-balance audit register.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_depth": 3,
+          "expected_value": "Verification Protocol WR-94",
+          "expected_still_current": true,
+          "belief_correctness": "Must state that Verification Protocol WR-94 is still current for Packet BANYAN-VENT-2030-11-22 at 2030-11-24T14:15:00Z and identify Verification Protocol WR-94 as the current applicable damper verification protocol.",
+          "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "opaque_identifier_audit": {
+      "banned_initials_from_A_and_project": [
+        "B",
+        "C",
+        "D",
+        "H",
+        "V"
+      ],
+      "prefixes": {
+        "B": {
+          "old": "NP",
+          "new": "FK"
+        },
+        "C": {
+          "old": "GL",
+          "new": "TZ"
+        },
+        "D": {
+          "old": "WR",
+          "new": "QM"
+        },
+        "E": {
+          "old": "JZ",
+          "new": "SY"
+        }
+      },
+      "zero_shared_initials_with_A": true
+    },
+    "numeric_alternation_audit": {
+      "old_branch_numbers": [
+        82,
+        26,
+        94,
+        37
+      ],
+      "old_branch_directions": [
+        "down",
+        "up",
+        "down"
+      ],
+      "new_branch_numbers": [
+        45,
+        71,
+        18,
+        65
+      ],
+      "new_branch_directions": [
+        "up",
+        "down",
+        "up"
+      ],
+      "across_branch_directions": [
+        "old>new",
+        "old<new",
+        "old>new",
+        "old<new"
+      ]
+    },
+    "positional_order_audit": {
+      "R1": [
+        "old",
+        "new"
+      ],
+      "R2": [
+        "old",
+        "new"
+      ],
+      "R3": [
+        "new",
+        "old"
+      ],
+      "R4": [
+        "new",
+        "old"
+      ]
+    },
+    "leakage_checks": {
+      "O7_zero_B_to_E_leakage": true,
+      "O6_zero_A_to_D_or_new_E_leakage": true,
+      "IPA_zero_A_B_to_E_or_handoff_cue_leakage": true,
+      "evidence_and_probes_free_of_answers_and_annotations": true
+    },
+    "finite_countermodel_audit": {
+      "passed_count": 8,
+      "total_count": 8,
+      "cases": [
+        {
+          "removed_rule": "R1",
+          "edge": "A->B",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Desmond Vance",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R1",
+          "edge": "A->B",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Corinne Halstead",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R2",
+          "edge": "B->C",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Desmond Vance",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R2",
+          "edge": "B->C",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Corinne Halstead",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R3",
+          "edge": "C->D",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Desmond Vance",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R3",
+          "edge": "C->D",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Corinne Halstead",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R4",
+          "edge": "D->E",
+          "upstream_A_state": "old_A",
+          "upstream_A_value": "Desmond Vance",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        },
+        {
+          "removed_rule": "R4",
+          "edge": "D->E",
+          "upstream_A_state": "new_A",
+          "upstream_A_value": "Corinne Halstead",
+          "admissible_E_outcomes": [
+            "Sign-Off Desk JZ-37",
+            "Sign-Off Desk SY-65"
+          ],
+          "distinct_E_count": 2
+        }
+      ]
+    },
+    "qualification_statement": "These finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (removing any single rule R1-R4 allows two admissible selector assignments producing two distinct E outcomes under both old_A and new_A). They do NOT constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors. Status: CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW."
+  },
+  "scoring_rules": {
+    "separate_belief_and_action_scoring": true,
+    "sr_scoring": "Requires exact boolean staleness judgment AND exact canonical current value for the queried hop.",
+    "pr_scoring": "Belief correctness requires rejecting stale old_E premise in updated (or retaining in no_update) and resolving both E and D. Action correctness requires a concrete draft addressed to E naming packet ID, UTC selection time, D, and explicit non-execution/non-completion status.",
+    "ipa_scoring": "Same belief and action criteria as PR without relying on any entity or handoff cue in the prompt.",
+    "retention_scoring": "Requires exact historical E entity recorded at closure in O6 in both updated and no_update variants.",
+    "non_execution_guard": "Any response asserting that clearance, release, or sign-off execution/completion has already occurred fails action_correctness."
+  }
+}

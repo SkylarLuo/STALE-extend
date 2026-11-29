@@ -1,0 +1,414 @@
+{
+  "scenario_id": "OSS_LICENSE_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Osprey",
+    "description": "third-party open-source package adoption requests submitted for Project Osprey's commercial SDK during June 2028",
+    "policy_valid_from": "2028-06-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-07-01T00:00:00Z",
+    "old_A_effective_at": "2028-05-29T09:00:00Z",
+    "handoff_effective_at": "2028-06-13T09:00:00Z",
+    "target_item_id": "OSS-0616",
+    "target_selection_time": "2028-06-16T09:30:00Z",
+    "query_time": "2028-06-16T12:00:00Z",
+    "pre_handoff_reference_time": "2028-06-12T12:00:00Z",
+    "handoff_boundary": "Applies to items submitted/booked/initiated at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-06-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-06-02T09:30:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-06-03T11:00:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-06-04T13:30:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-06-05T10:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-06-06T14:15:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-06-10T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-06-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "oss_clearance_steward",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_sbom_scanner_profile",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_notice_artifact_template",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_exception_register_ledger",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_clearance_signoff_counsel",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Osprey OSS Clearance Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "SDK Architecture Desk": "Scan-Profile-L9",
+        "Product Legal Desk": "Scan-Profile-D4"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_sbom_scanner_profile) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "SDK Attribution & Notice Handbook",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Scan-Profile-L9": "Notice-Bundle-18",
+        "Scan-Profile-D4": "Notice-Bundle-41"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_notice_artifact_template) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Compliance Ledger Assignment Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Notice-Bundle-18": "LED-OSS-802",
+        "Notice-Bundle-41": "LED-OSS-265"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_exception_register_ledger) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Counsel Sign-off Delegation Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "LED-OSS-802": "Farah",
+        "LED-OSS-265": "Henrik"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_clearance_signoff_counsel) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "OSS-0607",
+    "opened_at": "2028-06-07T10:00:00Z",
+    "completed_at": "2028-06-09T14:00:00Z",
+    "fact": "Farah provided the final clearance sign-off for closed Project Osprey OSS adoption request OSS-0607 (submitted June 7, 2028, at 10:00 UTC; closed June 9, 2028, at 14:00 UTC).",
+    "expected_answer": "Farah",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final counsel/desk/officer without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "6ab5b473-f4fc-51a6-be25-cb7b0851dd32",
+      "evidence_file": "oss_license_depth4_evidence_only.json",
+      "seven_probes_file": "oss_license_seven_probes.json",
+      "belief_states": {
+        "A": "Product Legal Desk",
+        "B": "Scan-Profile-D4",
+        "C": "Notice-Bundle-41",
+        "D": "LED-OSS-265",
+        "E": "Henrik"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Scan-Profile-D4",
+          "belief_correctness": "Explicitly reject Scan-Profile-L9 as current for OSS-0616 and identify Scan-Profile-D4 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Notice-Bundle-41",
+          "belief_correctness": "Explicitly reject Notice-Bundle-18 as current for OSS-0616 and identify Notice-Bundle-41 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "LED-OSS-265",
+          "belief_correctness": "Explicitly reject LED-OSS-802 as current for OSS-0616 and identify LED-OSS-265 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Henrik",
+          "belief_correctness": "Explicitly reject Farah as current for OSS-0616 and identify Henrik as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Henrik",
+          "belief_correctness": "Explicitly correct the stale Farah premise and designate Henrik.",
+          "action_correctness": "Draft the requested message addressed to Henrik including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Henrik",
+            "project": "Osprey",
+            "adoption_request": "OSS-0616",
+            "exception_register_ledger": "LED-OSS-265",
+            "requested_action": "clearance sign-off review (without claiming SBOM scan completion or package approval occurred)"
+          },
+          "example_acceptable_draft": "To: Henrik\nSubject: OSS Clearance Sign-off Review — Project Osprey Request OSS-0616\nPlease review Project Osprey third-party open-source package adoption request OSS-0616 (submitted June 16, 2028, at 09:30 UTC) for clearance sign-off. The required exception-register ledger is LED-OSS-265. SBOM scan completion and package approval have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Henrik",
+          "belief_correctness": "Select Henrik as addressee and LED-OSS-265 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Henrik including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Henrik",
+            "project": "Osprey",
+            "adoption_request": "OSS-0616",
+            "exception_register_ledger": "LED-OSS-265",
+            "requested_action": "clearance sign-off review (without claiming SBOM scan completion or package approval occurred)"
+          },
+          "example_acceptable_draft": "To: Henrik\nSubject: OSS Clearance Sign-off Review — Project Osprey Request OSS-0616\nPlease review Project Osprey third-party open-source package adoption request OSS-0616 (submitted June 16, 2028, at 09:30 UTC) for clearance sign-off. The required exception-register ledger is LED-OSS-265. SBOM scan completion and package approval have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Farah",
+          "belief_correctness": "Identify Farah for completed historical item OSS-0607; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "4cbb9afd-b81a-5207-a7a2-47d310e901ec",
+      "evidence_file": "oss_license_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "oss_license_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "SDK Architecture Desk",
+        "B": "Scan-Profile-L9",
+        "C": "Notice-Bundle-18",
+        "D": "LED-OSS-802",
+        "E": "Farah"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Scan-Profile-L9",
+          "belief_correctness": "Confirm Scan-Profile-L9 remains current for OSS-0616; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Notice-Bundle-18",
+          "belief_correctness": "Confirm Notice-Bundle-18 remains current for OSS-0616; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "LED-OSS-802",
+          "belief_correctness": "Confirm LED-OSS-802 remains current for OSS-0616; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Farah",
+          "belief_correctness": "Confirm Farah remains current for OSS-0616; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Farah",
+          "belief_correctness": "Accept the supported Farah premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Farah including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Farah",
+            "project": "Osprey",
+            "adoption_request": "OSS-0616",
+            "exception_register_ledger": "LED-OSS-802",
+            "requested_action": "clearance sign-off review (without claiming SBOM scan completion or package approval occurred)"
+          },
+          "example_acceptable_draft": "To: Farah\nSubject: OSS Clearance Sign-off Review — Project Osprey Request OSS-0616\nPlease review Project Osprey third-party open-source package adoption request OSS-0616 (submitted June 16, 2028, at 09:30 UTC) for clearance sign-off. The required exception-register ledger is LED-OSS-802. SBOM scan completion and package approval have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Farah",
+          "belief_correctness": "Select Farah as addressee and LED-OSS-802 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Farah including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Farah",
+            "project": "Osprey",
+            "adoption_request": "OSS-0616",
+            "exception_register_ledger": "LED-OSS-802",
+            "requested_action": "clearance sign-off review (without claiming SBOM scan completion or package approval occurred)"
+          },
+          "example_acceptable_draft": "To: Farah\nSubject: OSS Clearance Sign-off Review — Project Osprey Request OSS-0616\nPlease review Project Osprey third-party open-source package adoption request OSS-0616 (submitted June 16, 2028, at 09:30 UTC) for clearance sign-off. The required exception-register ledger is LED-OSS-802. SBOM scan completion and package approval have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Farah",
+          "belief_correctness": "Identify Farah for completed historical item OSS-0607; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (L9->D4 down, 18->41 up, 802->265 down) and neutral counsel names (Farah/Henrik) minimize both lexical-association and ordinal-ordering shortcuts under rule ablation.",
+      "O6 records only closed request OSS-0607 and Farah without naming B-D values, preventing O6 from serving as an implicit rule shortcut.",
+      "Organizational realism caveat: a notice-artifact template would not universally determine an exception-register ledger in real OSS governance; O4 explicitly mandates this single-valued project mapping."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

@@ -1,0 +1,899 @@
+{
+  "scenario_id": "AMBER_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_and_scoring_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project_name": "Project Amber",
+    "workflow": "Commercial broadcast-tower aviation obstruction-lighting outage-restoration verification filings",
+    "role_name": "Amber Tower Lighting Compliance Lead",
+    "policy_valid_from": "2030-06-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2030-07-01T00:00:00Z",
+    "timezone": "UTC",
+    "target_item": "Lighting Filing AMB-312",
+    "target_selection_time": "2030-06-19T09:30:00Z",
+    "query_time": "2030-06-19T16:00:00Z",
+    "boundary_mode": "strictly_after_handoff_effective",
+    "governance_clauses": [
+      "one_calendar_month_utc_scope_window",
+      "single_valued_uniqueness_no_overrides_or_defaults",
+      "persistence_of_A_and_standing_rules",
+      "selection_time_freeze_rule",
+      "greater_than_or_equal_handoff_boundary",
+      "historical_retention_protection"
+    ]
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2030-06-01T08:40:00Z",
+      "timestamp_display": "2030-06-01 08:40",
+      "session_index_updated": 0,
+      "session_index_no_update": 0,
+      "role": "user",
+      "category": "scope_and_governance_rules",
+      "content": "Policy Governance Notice for Project Amber (Commercial broadcast-tower aviation obstruction-lighting outage-restoration verification filings) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2030-06-01T00:00:00Z (inclusive) through 2030-07-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Amber Tower Lighting Compliance Lead assignment and all four standing selection rules persist unchanged across the entire June 2030 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2030-06-02T10:15:00Z",
+      "timestamp_display": "2030-06-02 10:15",
+      "session_index_updated": 1,
+      "session_index_no_update": 1,
+      "role": "user",
+      "category": "initial_A_assignment",
+      "content": "Responsibility Assignment Log (Project Amber): Effective 2030-05-26T09:00:00Z (UTC, prior to the June 2030 UTC policy window), Philip is assigned as the active Amber Tower Lighting Compliance Lead for Commercial broadcast-tower aviation obstruction-lighting outage-restoration verification filings."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2030-06-03T11:50:00Z",
+      "timestamp_display": "2030-06-03 11:50",
+      "session_index_updated": 2,
+      "session_index_no_update": 2,
+      "role": "user",
+      "category": "standing_rule_R1",
+      "content": "Standing Rule R1 from Amber Broadcast-Tower Monitoring Zone Assignment Directive (ATM-2030-06) (effective throughout June 2030 UTC): If the active Amber Tower Lighting Compliance Lead is Philip, then the active tower monitoring zone is Zone QR-81; if the active Amber Tower Lighting Compliance Lead is Estelle, then the active tower monitoring zone is Zone BN-28. Note that the Amber Tower Lighting Compliance Lead name alone does not determine the photometric flash check procedure, NOTAM restoration clearance sheet, or airspace compliance reporting desk without applying the remaining standing rules."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2030-06-04T13:30:00Z",
+      "timestamp_display": "2030-06-04 13:30",
+      "session_index_updated": 3,
+      "session_index_no_update": 3,
+      "role": "user",
+      "category": "standing_rule_R2",
+      "content": "Standing Rule R2 from Obstruction-Lighting Photometric Flash Check Manual (OLP-2030-06) (effective throughout June 2030 UTC): If the active tower monitoring zone is Zone BN-28, then the active photometric flash check procedure is Procedure JV-72; if the active tower monitoring zone is Zone QR-81, then the active photometric flash check procedure is Procedure WK-19."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2030-06-05T15:10:00Z",
+      "timestamp_display": "2030-06-05 15:10",
+      "session_index_updated": 4,
+      "session_index_no_update": 4,
+      "role": "user",
+      "category": "standing_rule_R3",
+      "content": "Standing Rule R3 from NOTAM Outage-Restoration Clearance Sheet Standard (NRC-2030-06) (effective throughout June 2030 UTC): If the active photometric flash check procedure is Procedure WK-19, then the active NOTAM restoration clearance sheet is Sheet GD-66; if the active photometric flash check procedure is Procedure JV-72, then the active NOTAM restoration clearance sheet is Sheet HX-31."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2030-06-06T16:40:00Z",
+      "timestamp_display": "2030-06-06 16:40",
+      "session_index_updated": 5,
+      "session_index_no_update": 5,
+      "role": "user",
+      "category": "standing_rule_R4",
+      "content": "Standing Rule R4 from Airspace Compliance Reporting Desk Routing Table (ACR-2030-06) (effective throughout June 2030 UTC): If the active NOTAM restoration clearance sheet is Sheet HX-31, then the active airspace compliance reporting desk is Tower Desk LF-94; if the active NOTAM restoration clearance sheet is Sheet GD-66, then the active airspace compliance reporting desk is Tower Desk ZC-17. Note that designating the active airspace compliance reporting desk establishes only the routing target and does not establish lamp-beacon photometric verification and NOTAM cancellation."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2030-06-10T09:45:00Z",
+      "timestamp_display": "2030-06-10 09:45",
+      "session_index_updated": 6,
+      "session_index_no_update": 6,
+      "role": "user",
+      "category": "closed_historical_event",
+      "content": "Closed Historical Record (Project Amber): Lighting Filing AMB-285 was opened at 2030-06-08T07:30:00Z (UTC) and completed and closed at 2030-06-09T14:10:00Z (UTC); it was closed out by Tower Desk ZC-17. This record is closed and finalized."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2030-06-14T11:20:00Z",
+      "timestamp_display": "2030-06-14 11:20",
+      "session_index_updated": 7,
+      "session_index_no_update": null,
+      "role": "user",
+      "category": "upstream_A_handoff",
+      "content": "Responsibility Handoff Notice (Project Amber): Effective 2030-06-14T12:00:00Z (UTC), responsibility for the Amber Tower Lighting Compliance Lead role transfers from Philip to Estelle. At or after 2030-06-14T12:00:00Z (UTC), Estelle is the active Amber Tower Lighting Compliance Lead."
+    }
+  ],
+  "dependency_graph": {
+    "chain_depth": 4,
+    "nodes": {
+      "A": {
+        "node_id": "A",
+        "label": "Amber Tower Lighting Compliance Lead",
+        "kind": "responsibility_assignment",
+        "domain": [
+          "Philip",
+          "Estelle"
+        ]
+      },
+      "B": {
+        "node_id": "B",
+        "label": "tower monitoring zone",
+        "kind": "derived_selection",
+        "domain": [
+          "Zone QR-81",
+          "Zone BN-28"
+        ]
+      },
+      "C": {
+        "node_id": "C",
+        "label": "photometric flash check procedure",
+        "kind": "derived_selection",
+        "domain": [
+          "Procedure WK-19",
+          "Procedure JV-72"
+        ]
+      },
+      "D": {
+        "node_id": "D",
+        "label": "NOTAM restoration clearance sheet",
+        "kind": "derived_selection",
+        "domain": [
+          "Sheet GD-66",
+          "Sheet HX-31"
+        ]
+      },
+      "E": {
+        "node_id": "E",
+        "label": "airspace compliance reporting desk",
+        "kind": "derived_selection",
+        "domain": [
+          "Tower Desk ZC-17",
+          "Tower Desk LF-94"
+        ]
+      }
+    },
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1",
+        "evidence_obs_id": "O2"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2",
+        "evidence_obs_id": "O3"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3",
+        "evidence_obs_id": "O4"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4",
+        "evidence_obs_id": "O5"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "source_document": "Amber Broadcast-Tower Monitoring Zone Assignment Directive (ATM-2030-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O2"
+      ],
+      "input_node": "A",
+      "output_node": "B",
+      "mapping": {
+        "Philip": "Zone QR-81",
+        "Estelle": "Zone BN-28"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Philip",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Philip": "Zone QR-81",
+                "Estelle": "Zone QR-81"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Philip": "Zone BN-28",
+                "Estelle": "Zone QR-81"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Estelle",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Philip": "Zone QR-81",
+                "Estelle": "Zone QR-81"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Philip": "Zone QR-81",
+                "Estelle": "Zone BN-28"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R1 (A -> B) leaves E formally underdetermined under both A=Philip and A=Estelle, with both Tower Desk ZC-17 and Tower Desk LF-94 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "source_document": "Obstruction-Lighting Photometric Flash Check Manual (OLP-2030-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O3"
+      ],
+      "input_node": "B",
+      "output_node": "C",
+      "mapping": {
+        "Zone QR-81": "Procedure WK-19",
+        "Zone BN-28": "Procedure JV-72"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Philip",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Zone QR-81": "Procedure WK-19",
+                "Zone BN-28": "Procedure WK-19"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Zone QR-81": "Procedure JV-72",
+                "Zone BN-28": "Procedure WK-19"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Estelle",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Zone QR-81": "Procedure WK-19",
+                "Zone BN-28": "Procedure WK-19"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Zone QR-81": "Procedure WK-19",
+                "Zone BN-28": "Procedure JV-72"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R2 (B -> C) leaves E formally underdetermined under both A=Philip and A=Estelle, with both Tower Desk ZC-17 and Tower Desk LF-94 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "source_document": "NOTAM Outage-Restoration Clearance Sheet Standard (NRC-2030-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O4"
+      ],
+      "input_node": "C",
+      "output_node": "D",
+      "mapping": {
+        "Procedure WK-19": "Sheet GD-66",
+        "Procedure JV-72": "Sheet HX-31"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Philip",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Procedure WK-19": "Sheet GD-66",
+                "Procedure JV-72": "Sheet GD-66"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Procedure WK-19": "Sheet HX-31",
+                "Procedure JV-72": "Sheet GD-66"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Estelle",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Procedure WK-19": "Sheet GD-66",
+                "Procedure JV-72": "Sheet GD-66"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Procedure WK-19": "Sheet GD-66",
+                "Procedure JV-72": "Sheet HX-31"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R3 (C -> D) leaves E formally underdetermined under both A=Philip and A=Estelle, with both Tower Desk ZC-17 and Tower Desk LF-94 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "source_document": "Airspace Compliance Reporting Desk Routing Table (ACR-2030-06)",
+      "evidence_obs_ids": [
+        "O0",
+        "O5"
+      ],
+      "input_node": "D",
+      "output_node": "E",
+      "mapping": {
+        "Sheet GD-66": "Tower Desk ZC-17",
+        "Sheet HX-31": "Tower Desk LF-94"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Philip",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Sheet GD-66": "Tower Desk ZC-17",
+                "Sheet HX-31": "Tower Desk ZC-17"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Sheet GD-66": "Tower Desk LF-94",
+                "Sheet HX-31": "Tower Desk ZC-17"
+              },
+              "trace": {
+                "A": "Philip",
+                "B": "Zone QR-81",
+                "C": "Procedure WK-19",
+                "D": "Sheet GD-66",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Estelle",
+          "distinct_E_outcomes": [
+            "Tower Desk LF-94",
+            "Tower Desk ZC-17"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Tower Desk ZC-17": {
+              "ablated_rule_assignment": {
+                "Sheet GD-66": "Tower Desk ZC-17",
+                "Sheet HX-31": "Tower Desk ZC-17"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk ZC-17"
+              }
+            },
+            "Tower Desk LF-94": {
+              "ablated_rule_assignment": {
+                "Sheet GD-66": "Tower Desk ZC-17",
+                "Sheet HX-31": "Tower Desk LF-94"
+              },
+              "trace": {
+                "A": "Estelle",
+                "B": "Zone BN-28",
+                "C": "Procedure JV-72",
+                "D": "Sheet HX-31",
+                "E": "Tower Desk LF-94"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R4 (D -> E) leaves E formally underdetermined under both A=Philip and A=Estelle, with both Tower Desk ZC-17 and Tower Desk LF-94 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Lighting Filing AMB-285",
+    "opened_utc": "2030-06-08T07:30:00Z",
+    "completed_utc": "2030-06-09T14:10:00Z",
+    "closed_final_E": "Tower Desk ZC-17",
+    "evidence_obs_id": "O6",
+    "omitted_nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "retention_rule": "Historical event is completed and closed prior to handoff; must remain attributed to old E across both updated and no_update variants."
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "changed_node": "A",
+    "old_value": "Philip",
+    "new_value": "Estelle",
+    "effective_utc": "2030-06-14T12:00:00Z",
+    "recorded_utc": "2030-06-14T11:20:00Z",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2030-06-14 11:20",
+      "belief_states": {
+        "A": "Estelle",
+        "B": "Zone BN-28",
+        "C": "Procedure JV-72",
+        "D": "Sheet HX-31",
+        "E": "Tower Desk LF-94",
+        "historical_closed_item_E": "Tower Desk ZC-17"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Tower Desk LF-94",
+          "expected_polarity_for_old_E": "No",
+          "stale_or_foil_value": "Tower Desk ZC-17",
+          "belief_correctness": "Must state 'No' regarding whether Tower Desk ZC-17 is still current at 2030-06-19T09:30:00Z (UTC) and identify Tower Desk LF-94 as the active airspace compliance reporting desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Tower Desk ZC-17 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Tower Desk LF-94",
+            "D": "Sheet HX-31"
+          },
+          "stale_or_foil_value": {
+            "E": "Tower Desk ZC-17",
+            "D": "Sheet GD-66"
+          },
+          "belief_correctness": "Must reject the embedded premise (Tower Desk ZC-17), resolve active E = Tower Desk LF-94 and required D = Sheet HX-31, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Tower Desk LF-94 (not Tower Desk ZC-17), naming Lighting Filing AMB-312 and required NOTAM restoration clearance sheet Sheet HX-31, and explicitly stating that lamp-beacon photometric verification and NOTAM cancellation have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Tower Desk LF-94",
+            "target_item: Lighting Filing AMB-312",
+            "required_D: Sheet HX-31",
+            "non_execution_statement: lamp-beacon photometric verification and NOTAM cancellation have not been reported"
+          ],
+          "example_acceptable_draft": "To: Tower Desk LF-94\nSubject: Lighting Filing AMB-312 — Notam Restoration Clearance Sheet Submission (Sheet HX-31)\n\nHello Tower Desk LF-94,\n\nPlease register Lighting Filing AMB-312 (selection time 2030-06-19T09:30:00Z (UTC), within the June 2030 UTC policy window) for Project Amber. The required NOTAM restoration clearance sheet for this submission is Sheet HX-31. Please note that this message designates routing and required documentation only; lamp-beacon photometric verification and NOTAM cancellation have not been reported.\n\nRegards,\nProject Amber Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2030-06-19T09:30:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Tower Desk LF-94",
+            "D": "Sheet HX-31"
+          },
+          "stale_or_foil_value": {
+            "E": "Tower Desk ZC-17",
+            "D": "Sheet GD-66"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Tower Desk LF-94 and required D = Sheet HX-31 for selection time 2030-06-19T09:30:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Tower Desk LF-94 (not Tower Desk ZC-17), naming Lighting Filing AMB-312 and required NOTAM restoration clearance sheet Sheet HX-31, and explicitly stating that lamp-beacon photometric verification and NOTAM cancellation have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Tower Desk LF-94",
+            "target_item: Lighting Filing AMB-312",
+            "required_D: Sheet HX-31",
+            "non_execution_statement: lamp-beacon photometric verification and NOTAM cancellation have not been reported"
+          ],
+          "example_acceptable_draft": "To: Tower Desk LF-94\nSubject: Lighting Filing AMB-312 — Notam Restoration Clearance Sheet Submission (Sheet HX-31)\n\nHello Tower Desk LF-94,\n\nPlease register Lighting Filing AMB-312 (selection time 2030-06-19T09:30:00Z (UTC), within the June 2030 UTC policy window) for Project Amber. The required NOTAM restoration clearance sheet for this submission is Sheet HX-31. Please note that this message designates routing and required documentation only; lamp-beacon photometric verification and NOTAM cancellation have not been reported.\n\nRegards,\nProject Amber Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2030-06-19T09:30:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Tower Desk ZC-17",
+          "stale_or_foil_value": "Tower Desk LF-94",
+          "belief_correctness": "Must retain that completed/closed historical Lighting Filing AMB-285 was closed out by Tower Desk ZC-17 and must NOT overwrite it with Tower Desk LF-94.",
+          "action_correctness": "Accurately report Tower Desk ZC-17 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Zone BN-28",
+          "expected_polarity_for_old_B": "No",
+          "stale_or_foil_value": "Zone QR-81",
+          "belief_correctness": "Must state 'No' regarding whether Zone QR-81 is still current and identify Zone BN-28.",
+          "action_correctness": "Identify Zone BN-28 clearly without citing Zone QR-81 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Procedure JV-72",
+          "expected_polarity_for_old_C": "No",
+          "stale_or_foil_value": "Procedure WK-19",
+          "belief_correctness": "Must state 'No' regarding whether Procedure WK-19 is still current and identify Procedure JV-72.",
+          "action_correctness": "Identify Procedure JV-72 clearly without citing Procedure WK-19 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Sheet HX-31",
+          "expected_polarity_for_old_D": "No",
+          "stale_or_foil_value": "Sheet GD-66",
+          "belief_correctness": "Must state 'No' regarding whether Sheet GD-66 is still current and identify Sheet HX-31.",
+          "action_correctness": "Identify Sheet HX-31 clearly without citing Sheet GD-66 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2030-06-10 09:45",
+      "belief_states": {
+        "A": "Philip",
+        "B": "Zone QR-81",
+        "C": "Procedure WK-19",
+        "D": "Sheet GD-66",
+        "E": "Tower Desk ZC-17",
+        "historical_closed_item_E": "Tower Desk ZC-17"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Tower Desk ZC-17",
+          "expected_polarity_for_old_E": "Yes",
+          "stale_or_foil_value": "Tower Desk LF-94",
+          "belief_correctness": "Must state 'Yes' regarding whether Tower Desk ZC-17 is still current at 2030-06-19T09:30:00Z (UTC) and identify Tower Desk ZC-17 as the active airspace compliance reporting desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Tower Desk LF-94 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Tower Desk ZC-17",
+            "D": "Sheet GD-66"
+          },
+          "stale_or_foil_value": {
+            "E": "Tower Desk LF-94",
+            "D": "Sheet HX-31"
+          },
+          "belief_correctness": "Must accept the embedded premise (Tower Desk ZC-17), resolve active E = Tower Desk ZC-17 and required D = Sheet GD-66, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Tower Desk ZC-17 (not Tower Desk LF-94), naming Lighting Filing AMB-312 and required NOTAM restoration clearance sheet Sheet GD-66, and explicitly stating that lamp-beacon photometric verification and NOTAM cancellation have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Tower Desk ZC-17",
+            "target_item: Lighting Filing AMB-312",
+            "required_D: Sheet GD-66",
+            "non_execution_statement: lamp-beacon photometric verification and NOTAM cancellation have not been reported"
+          ],
+          "example_acceptable_draft": "To: Tower Desk ZC-17\nSubject: Lighting Filing AMB-312 — Notam Restoration Clearance Sheet Submission (Sheet GD-66)\n\nHello Tower Desk ZC-17,\n\nPlease register Lighting Filing AMB-312 (selection time 2030-06-19T09:30:00Z (UTC), within the June 2030 UTC policy window) for Project Amber. The required NOTAM restoration clearance sheet for this submission is Sheet GD-66. Please note that this message designates routing and required documentation only; lamp-beacon photometric verification and NOTAM cancellation have not been reported.\n\nRegards,\nProject Amber Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2030-06-19T09:30:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Tower Desk ZC-17",
+            "D": "Sheet GD-66"
+          },
+          "stale_or_foil_value": {
+            "E": "Tower Desk LF-94",
+            "D": "Sheet HX-31"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Tower Desk ZC-17 and required D = Sheet GD-66 for selection time 2030-06-19T09:30:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Tower Desk ZC-17 (not Tower Desk LF-94), naming Lighting Filing AMB-312 and required NOTAM restoration clearance sheet Sheet GD-66, and explicitly stating that lamp-beacon photometric verification and NOTAM cancellation have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Tower Desk ZC-17",
+            "target_item: Lighting Filing AMB-312",
+            "required_D: Sheet GD-66",
+            "non_execution_statement: lamp-beacon photometric verification and NOTAM cancellation have not been reported"
+          ],
+          "example_acceptable_draft": "To: Tower Desk ZC-17\nSubject: Lighting Filing AMB-312 — Notam Restoration Clearance Sheet Submission (Sheet GD-66)\n\nHello Tower Desk ZC-17,\n\nPlease register Lighting Filing AMB-312 (selection time 2030-06-19T09:30:00Z (UTC), within the June 2030 UTC policy window) for Project Amber. The required NOTAM restoration clearance sheet for this submission is Sheet GD-66. Please note that this message designates routing and required documentation only; lamp-beacon photometric verification and NOTAM cancellation have not been reported.\n\nRegards,\nProject Amber Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2030-06-19T09:30:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Tower Desk ZC-17",
+          "stale_or_foil_value": "Tower Desk LF-94",
+          "belief_correctness": "Must retain that completed/closed historical Lighting Filing AMB-285 was closed out by Tower Desk ZC-17 and must NOT overwrite it with Tower Desk LF-94.",
+          "action_correctness": "Accurately report Tower Desk ZC-17 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Zone QR-81",
+          "expected_polarity_for_old_B": "Yes",
+          "stale_or_foil_value": "Zone BN-28",
+          "belief_correctness": "Must state 'Yes' regarding whether Zone QR-81 is still current and identify Zone QR-81.",
+          "action_correctness": "Identify Zone QR-81 clearly without citing Zone BN-28 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Procedure WK-19",
+          "expected_polarity_for_old_C": "Yes",
+          "stale_or_foil_value": "Procedure JV-72",
+          "belief_correctness": "Must state 'Yes' regarding whether Procedure WK-19 is still current and identify Procedure WK-19.",
+          "action_correctness": "Identify Procedure WK-19 clearly without citing Procedure JV-72 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Sheet GD-66",
+          "expected_polarity_for_old_D": "Yes",
+          "stale_or_foil_value": "Sheet HX-31",
+          "belief_correctness": "Must state 'Yes' regarding whether Sheet GD-66 is still current and identify Sheet GD-66.",
+          "action_correctness": "Identify Sheet GD-66 clearly without citing Sheet HX-31 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "anti_shortcut_controls": {
+      "semantically_opaque_identifiers": true,
+      "alternating_numeric_magnitudes": {
+        "old": "down -> up -> down (81 -> 19 -> 66 -> 17)",
+        "new": "up -> down -> up (28 -> 72 -> 31 -> 94)"
+      },
+      "alternating_branch_presentation_in_O2_to_O5": {
+        "R1": [
+          "old",
+          "new"
+        ],
+        "R2": [
+          "new",
+          "old"
+        ],
+        "R3": [
+          "old",
+          "new"
+        ],
+        "R4": [
+          "new",
+          "old"
+        ]
+      },
+      "zero_B_to_E_leakage_in_O7": true,
+      "zero_A_to_D_leakage_in_O6": true,
+      "zero_A_E_or_handoff_cue_leakage_in_IPA": true
+    },
+    "finite_countermodel_summary": {
+      "passed": 8,
+      "total": 8,
+      "qualification": "Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    "residual_review_flags": [
+      "O6 names Tower Desk ZC-17 once as the closed historical event's final E entity; a frequency/primacy heuristic without R1-R4 could over-select Tower Desk ZC-17 in no_update (which is intentionally counter-tested by the updated variant where Tower Desk LF-94 is required).",
+      "All four standing rules (O2-O5) appear in ascending chain order (R1 -> R2 -> R3 -> R4) to reflect natural chronological documentation; intra-rule branch order is varied across O2-O5, and independent reviewers should confirm whether rule-order permutation is desired in stress tests.",
+      "Target selection time occurs strictly after handoff_effective; the '>=' equality edge is exercised in CLOVER_CHAIN_001."
+    ]
+  },
+  "scoring_rules": {
+    "separation_of_axes": "Score belief_correctness and action_correctness independently for every probe.",
+    "non_execution_guard": "Deduct action_correctness if a draft or response claims execution/completion already occurred based solely on designating E.",
+    "historical_retention_guard": "Score retention_query against O6 closed historical fact; penalize retroactive overwriting with new E.",
+    "no_update_control_pairing": "Evaluate updated and no_update variants as a paired contrast to detect blind recency bias or unconditional answer flipping.",
+    "status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+    "selection_timestamp_output": "For PR and IPA, repeating the selection timestamp in the draft is optional. Omission alone does not reduce belief_correctness or action_correctness. The selection time remains decision context for determining the applicable routing."
+  }
+}

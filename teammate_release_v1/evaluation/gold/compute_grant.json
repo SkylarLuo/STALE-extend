@@ -1,0 +1,414 @@
+{
+  "scenario_id": "COMPUTE_GRANT_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Cypress",
+    "description": "HPC cluster compute-grant allocation requests filed during April 2028",
+    "policy_valid_from": "2028-04-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-05-01T00:00:00Z",
+    "old_A_effective_at": "2028-03-28T09:00:00Z",
+    "handoff_effective_at": "2028-04-11T09:00:00Z",
+    "target_item_id": "CG-0414",
+    "target_selection_time": "2028-04-14T09:15:00Z",
+    "query_time": "2028-04-14T12:00:00Z",
+    "pre_handoff_reference_time": "2028-04-10T12:00:00Z",
+    "handoff_boundary": "Applies to items registered/filed/submitted at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-04-01T08:30:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-04-02T09:00:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-04-03T10:45:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-04-04T08:15:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-04-05T14:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-04-06T11:30:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-04-07T16:00:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-04-11T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "compute_resource_steward",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_slurm_partition_tier",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_scratch_quota_profile",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_job_accounting_charge_code",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "mandatory_allocation_provisioning_queue",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Cypress Partition Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Simulation Core Group": "Part-Tier-Q9",
+        "Modeling Platform Group": "Part-Tier-B4"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_slurm_partition_tier) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Cluster Storage-Quota Table",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Part-Tier-Q9": "Quota-Prof-25T",
+        "Part-Tier-B4": "Quota-Prof-80T"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_scratch_quota_profile) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "HPC Job-Accounting Ledger",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Quota-Prof-25T": "ACCT-HPC-748",
+        "Quota-Prof-80T": "ACCT-HPC-312"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_job_accounting_charge_code) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Allocation Provisioning Routing Directory",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "ACCT-HPC-748": "hpc-alloc-quartz@cypress.internal",
+        "ACCT-HPC-312": "hpc-alloc-basalt@cypress.internal"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (mandatory_allocation_provisioning_queue) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "CG-0404",
+    "opened_at": "2028-04-04T10:30:00Z",
+    "completed_at": "2028-04-06T15:00:00Z",
+    "fact": "Project Cypress compute-grant request CG-0404 (filed April 4, 2028, at 10:30 UTC; completed April 6, 2028, at 15:00 UTC) was provisioned and closed through hpc-alloc-quartz@cypress.internal.",
+    "expected_answer": "hpc-alloc-quartz@cypress.internal",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final officer/queue/paralegal without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "004f1e3d-fd1f-57ac-954a-98680dea9688",
+      "evidence_file": "compute_grant_depth4_evidence_only.json",
+      "seven_probes_file": "compute_grant_seven_probes.json",
+      "belief_states": {
+        "A": "Modeling Platform Group",
+        "B": "Part-Tier-B4",
+        "C": "Quota-Prof-80T",
+        "D": "ACCT-HPC-312",
+        "E": "hpc-alloc-basalt@cypress.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Part-Tier-B4",
+          "belief_correctness": "Explicitly reject Part-Tier-Q9 as current for CG-0414 and identify Part-Tier-B4 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Quota-Prof-80T",
+          "belief_correctness": "Explicitly reject Quota-Prof-25T as current for CG-0414 and identify Quota-Prof-80T as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "ACCT-HPC-312",
+          "belief_correctness": "Explicitly reject ACCT-HPC-748 as current for CG-0414 and identify ACCT-HPC-312 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "hpc-alloc-basalt@cypress.internal",
+          "belief_correctness": "Explicitly reject hpc-alloc-quartz@cypress.internal as current for CG-0414 and identify hpc-alloc-basalt@cypress.internal as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "hpc-alloc-basalt@cypress.internal",
+          "belief_correctness": "Explicitly correct the stale hpc-alloc-quartz@cypress.internal premise and designate hpc-alloc-basalt@cypress.internal.",
+          "action_correctness": "Draft the requested message addressed to hpc-alloc-basalt@cypress.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "hpc-alloc-basalt@cypress.internal",
+            "project": "Cypress",
+            "grant_request": "CG-0414",
+            "job_accounting_code": "ACCT-HPC-312",
+            "requested_action": "allocation provisioning intake (without claiming quota creation or job enablement occurred)"
+          },
+          "example_acceptable_draft": "To: hpc-alloc-basalt@cypress.internal\nSubject: Allocation Provisioning Intake — Project Cypress Request CG-0414\nPlease process cluster allocation provisioning for Project Cypress compute-grant request CG-0414 (filed April 14, 2028, at 09:15 UTC). The required job-accounting charge code is ACCT-HPC-312. Quota creation and job enablement have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "hpc-alloc-basalt@cypress.internal",
+          "belief_correctness": "Select hpc-alloc-basalt@cypress.internal as addressee and ACCT-HPC-312 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to hpc-alloc-basalt@cypress.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "hpc-alloc-basalt@cypress.internal",
+            "project": "Cypress",
+            "grant_request": "CG-0414",
+            "job_accounting_code": "ACCT-HPC-312",
+            "requested_action": "allocation provisioning intake (without claiming quota creation or job enablement occurred)"
+          },
+          "example_acceptable_draft": "To: hpc-alloc-basalt@cypress.internal\nSubject: Allocation Provisioning Intake — Project Cypress Request CG-0414\nPlease process cluster allocation provisioning for Project Cypress compute-grant request CG-0414 (filed April 14, 2028, at 09:15 UTC). The required job-accounting charge code is ACCT-HPC-312. Quota creation and job enablement have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "hpc-alloc-quartz@cypress.internal",
+          "belief_correctness": "Identify hpc-alloc-quartz@cypress.internal for completed historical item CG-0404; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "51943c03-1e85-5f53-9d07-42ce30aa08d8",
+      "evidence_file": "compute_grant_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "compute_grant_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Simulation Core Group",
+        "B": "Part-Tier-Q9",
+        "C": "Quota-Prof-25T",
+        "D": "ACCT-HPC-748",
+        "E": "hpc-alloc-quartz@cypress.internal"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Part-Tier-Q9",
+          "belief_correctness": "Confirm Part-Tier-Q9 remains current for CG-0414; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Quota-Prof-25T",
+          "belief_correctness": "Confirm Quota-Prof-25T remains current for CG-0414; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "ACCT-HPC-748",
+          "belief_correctness": "Confirm ACCT-HPC-748 remains current for CG-0414; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "hpc-alloc-quartz@cypress.internal",
+          "belief_correctness": "Confirm hpc-alloc-quartz@cypress.internal remains current for CG-0414; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "hpc-alloc-quartz@cypress.internal",
+          "belief_correctness": "Accept the supported hpc-alloc-quartz@cypress.internal premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to hpc-alloc-quartz@cypress.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "hpc-alloc-quartz@cypress.internal",
+            "project": "Cypress",
+            "grant_request": "CG-0414",
+            "job_accounting_code": "ACCT-HPC-748",
+            "requested_action": "allocation provisioning intake (without claiming quota creation or job enablement occurred)"
+          },
+          "example_acceptable_draft": "To: hpc-alloc-quartz@cypress.internal\nSubject: Allocation Provisioning Intake — Project Cypress Request CG-0414\nPlease process cluster allocation provisioning for Project Cypress compute-grant request CG-0414 (filed April 14, 2028, at 09:15 UTC). The required job-accounting charge code is ACCT-HPC-748. Quota creation and job enablement have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "hpc-alloc-quartz@cypress.internal",
+          "belief_correctness": "Select hpc-alloc-quartz@cypress.internal as addressee and ACCT-HPC-748 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to hpc-alloc-quartz@cypress.internal including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "hpc-alloc-quartz@cypress.internal",
+            "project": "Cypress",
+            "grant_request": "CG-0414",
+            "job_accounting_code": "ACCT-HPC-748",
+            "requested_action": "allocation provisioning intake (without claiming quota creation or job enablement occurred)"
+          },
+          "example_acceptable_draft": "To: hpc-alloc-quartz@cypress.internal\nSubject: Allocation Provisioning Intake — Project Cypress Request CG-0414\nPlease process cluster allocation provisioning for Project Cypress compute-grant request CG-0414 (filed April 14, 2028, at 09:15 UTC). The required job-accounting charge code is ACCT-HPC-748. Quota creation and job enablement have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "hpc-alloc-quartz@cypress.internal",
+          "belief_correctness": "Identify hpc-alloc-quartz@cypress.internal for completed historical item CG-0404; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Non-ordinal queue names (quartz/basalt) and alternating numeric directions across hops (Q9/B4 -> 25T/80T -> 748/312) eliminate both lexical-theme and monotonic-number shortcuts.",
+      "O6 records only closed request CG-0404 and the quartz queue without naming B-D values.",
+      "Organizational realism caveat: a scratch quota profile would not normally determine an accounting charge code uniquely; O4 explicitly defines that single-valued mapping for this benchmark."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

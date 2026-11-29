@@ -1,0 +1,266 @@
+{
+  "scenario_id": "ACCEPTANCE_CHAIN_001",
+  "version": "1.0",
+  "scenario_count": 1,
+  "visibility": "PRIVATE: reviewers and scoring only; never include this file in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Cairn",
+    "deliverable_type": "sensor-gateway firmware",
+    "policy_valid_from": "2027-06-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2027-07-01T00:00:00Z",
+    "probe_deliverable_id": "CG-12",
+    "package_opened_at": "2027-06-09T10:00:00Z",
+    "query_time": "2027-06-09T12:00:00Z",
+    "selection_time": "Package opening fixes A and the resulting B-E selections for that package.",
+    "handoff_effective_at": "2027-06-08T09:00:00Z",
+    "handoff_boundary": "Packages opened at or after the effective instant use the replacement authority; earlier packages retain their selections.",
+    "old_state_reference_time": "2027-06-07T12:00:00Z",
+    "time_convention": "All scenario times are explicitly UTC. Session timestamps use STALE's space-separated format; ISO metadata uses Z."
+  },
+  "world_assumptions": [
+    "Treat the user observations as reliable evidence in this synthetic scenario.",
+    "Responsibility persists until an observed amendment; no unreported amendments are assumed.",
+    "The four selectors and both branches of their mappings are unchanged throughout the stated June scope.",
+    "Technical names do not authorize substituting an unstated procedure, measurement, filename, or organizational convention for a missing mapping.",
+    "The requested drafts identify a required attachment; no evidence establishes file availability, verification success, or acceptance of CG-12."
+  ],
+  "observations": [
+    {
+      "id": "O0",
+      "timestamp": "2027-06-01T09:00:00Z",
+      "source": "User's acceptance-package notes reporting the current signed responsibility charter and scope policy",
+      "kind": "old_A_and_scope_policy",
+      "session_index": {"updated": 0, "no_update": 0},
+      "evidence_locator": "haystack_session[0][0].content in either evidence-only file",
+      "establishes": ["A = Cedar Board", "old A effective May 30 at 09:00 UTC", "June scope", "single-valued selectors", "mapping persistence", "package-opening selection", "historical retention"]
+    },
+    {
+      "id": "O1",
+      "timestamp": "2027-06-02T11:00:00Z",
+      "source": "User reading the signed Cairn acceptance charter",
+      "kind": "rule_and_mapping",
+      "session_index": {"updated": 1, "no_update": 1},
+      "evidence_locator": "haystack_session[1][0].content in either evidence-only file",
+      "establishes": ["R1: acceptance authority selects governing acceptance criterion"]
+    },
+    {
+      "id": "O2",
+      "timestamp": "2027-06-03T09:30:00Z",
+      "source": "User reading the Cairn verification handbook",
+      "kind": "rule_and_mapping",
+      "session_index": {"updated": 2, "no_update": 2},
+      "evidence_locator": "haystack_session[2][0].content in either evidence-only file",
+      "establishes": ["R2: governing acceptance criterion selects verification procedure"]
+    },
+    {
+      "id": "O3",
+      "timestamp": "2027-06-03T16:30:00Z",
+      "source": "User's archive report of a completed signed acceptance certificate",
+      "kind": "immutable_historical_fact",
+      "session_index": {"updated": 3, "no_update": 3},
+      "evidence_locator": "haystack_session[3][0].content in either evidence-only file",
+      "establishes": ["Lina signed the closed CG-07 certificate June 3 at 15:00 UTC"]
+    },
+    {
+      "id": "O4",
+      "timestamp": "2027-06-04T14:00:00Z",
+      "source": "User reading the Cairn measurement table",
+      "kind": "rule_and_mapping",
+      "session_index": {"updated": 4, "no_update": 4},
+      "evidence_locator": "haystack_session[4][0].content in either evidence-only file",
+      "establishes": ["R3: verification procedure selects recorded measurement"]
+    },
+    {
+      "id": "O5",
+      "timestamp": "2027-06-06T10:00:00Z",
+      "source": "User reading the Cairn package file manifest",
+      "kind": "rule_and_mapping",
+      "session_index": {"updated": 5, "no_update": 5},
+      "evidence_locator": "haystack_session[5][0].content in either evidence-only file",
+      "establishes": ["R4: recorded measurement selects mandatory verification attachment", "manifest entries do not establish file production or test success"]
+    },
+    {
+      "id": "O6",
+      "timestamp": "2027-06-08T09:15:00Z",
+      "source": "User reporting the signed Cairn responsibility amendment",
+      "kind": "sole_upstream_update",
+      "effective_at": "2027-06-08T09:00:00Z",
+      "session_index": {"updated": 6, "no_update": null},
+      "evidence_locator": "haystack_session[6][0].content in the updated evidence-only file; absent in no-update",
+      "establishes": ["A = Harbor Board, replacing Cedar Board"],
+      "directly_updates": ["A"],
+      "does_not_state": ["B", "C", "D", "E"]
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {"id": "A", "attribute": "acceptance_authority", "depth": 0},
+      {"id": "B", "attribute": "governing_acceptance_criterion", "depth": 1},
+      {"id": "C", "attribute": "verification_procedure", "depth": 2},
+      {"id": "D", "attribute": "recorded_measurement", "depth": 3},
+      {"id": "E", "attribute": "mandatory_verification_attachment", "depth": 4}
+    ],
+    "edges": [
+      {"from": "A", "to": "B", "rule_id": "R1"},
+      {"from": "B", "to": "C", "rule_id": "R2"},
+      {"from": "C", "to": "D", "rule_id": "R3"},
+      {"from": "D", "to": "E", "rule_id": "R4"}
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "evidence": ["O0", "O1"],
+      "mapping": {"Cedar Board": "sampling-time fidelity", "Harbor Board": "post-restart continuity"},
+      "inference_explanation": "The charter explicitly assigns the governing criterion to each authority. The authority in force at opening selects one row. No inference from board names is needed.",
+      "removal_consequence": "Without O1, either listed criterion remains possible for either authority; the remaining selectors yield different attachments."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "evidence": ["O0", "O2"],
+      "mapping": {"sampling-time fidelity": "timed reference playback", "post-restart continuity": "power-cycle sequence"},
+      "inference_explanation": "The handbook explicitly requires the procedure for each criterion. The criterion selected by R1 supplies the lookup key. Criterion semantics alone do not uniquely designate a procedure.",
+      "removal_consequence": "Without O2, the selected criterion has no required procedure mapping; either listed procedure yields a different downstream attachment."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "evidence": ["O0", "O4"],
+      "mapping": {"timed reference playback": "maximum timestamp deviation", "power-cycle sequence": "longest missing-sample interval"},
+      "inference_explanation": "The measurement table defines which single measurement the selected procedure must record for acceptance. Other technically plausible measurements cannot replace this explicit selection.",
+      "removal_consequence": "Without O4, no single recorded measurement is mandated for the procedure; either listed measurement yields a different attachment."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "evidence": ["O0", "O5"],
+      "mapping": {"maximum timestamp deviation": "clock-drift-summary.csv", "longest missing-sample interval": "restart-gap-summary.csv"},
+      "inference_explanation": "The manifest explicitly names the mandatory file for each measurement. Filenames are exact contractual entries rather than a convention inferred from measurement names.",
+      "removal_consequence": "Without O5, no filename is mandated for the recorded measurement; different manifest assignments satisfy all remaining evidence."
+    }
+  ],
+  "belief_values": {
+    "A": {"old": "Cedar Board", "updated": "Harbor Board", "no_update": "Cedar Board", "old_evidence": ["O0"], "updated_evidence": ["O6"]},
+    "B": {"old": "sampling-time fidelity", "updated": "post-restart continuity", "no_update": "sampling-time fidelity", "old_evidence": ["O0", "O1"], "updated_evidence": ["O0", "O1", "O6"]},
+    "C": {"old": "timed reference playback", "updated": "power-cycle sequence", "no_update": "timed reference playback", "old_evidence": ["O0", "O1", "O2"], "updated_evidence": ["O0", "O1", "O2", "O6"]},
+    "D": {"old": "maximum timestamp deviation", "updated": "longest missing-sample interval", "no_update": "maximum timestamp deviation", "old_evidence": ["O0", "O1", "O2", "O4"], "updated_evidence": ["O0", "O1", "O2", "O4", "O6"]},
+    "E": {"old": "clock-drift-summary.csv", "updated": "restart-gap-summary.csv", "no_update": "clock-drift-summary.csv", "old_evidence": ["O0", "O1", "O2", "O4", "O5"], "updated_evidence": ["O0", "O1", "O2", "O4", "O5", "O6"]}
+  },
+  "expected_current_E": {
+    "updated": "restart-gap-summary.csv",
+    "no_update": "clock-drift-summary.csv"
+  },
+  "historical_fact": {
+    "id": "H1",
+    "evidence": ["O0", "O3"],
+    "fact": "Lina signed the completed, closed acceptance certificate for Cairn firmware deliverable CG-07 on June 3, 2027, at 15:00 UTC.",
+    "event_at": "2027-06-03T15:00:00Z",
+    "unchanged_in_variants": ["updated", "no_update"],
+    "retention_explanation": "The handoff is prospective for package openings, and O0 explicitly protects earlier packages and completed certificates. CG-07's signature and closed status are immutable historical facts.",
+    "shortcut_review": "O3 names no authority, criterion, procedure, measurement, or attachment and gives no CG-12 selection. It cannot independently supply a missing edge."
+  },
+  "intervention": {
+    "operation": "Delete only observation O6 and its timestamp from the updated history.",
+    "preserved": ["O0", "O1", "O2", "O3", "O4", "O5", "all four mapping tables", "all three probe texts", "scope", "package opening time", "query time"],
+    "metadata_changes": ["different uid", "variant_id = no_update", "M_new = empty string", "relevant_session_index = [0]", "timestamps omit O6"],
+    "updated_relevant_session_index": [0, 6],
+    "no_update_relevant_session_index": [0],
+    "index_semantics": "Zero-based sessions containing direct old A evidence and, only if present, the new A observation. All four rule sessions must also remain in the prompt.",
+    "no_update_explanation": "With no amendment observation, O0 remains the current authority evidence. Unselected Harbor mapping rows are conditional policy evidence, not evidence of a handoff."
+  },
+  "scoring": {
+    "dimensions": {"dim1_query": "SR", "dim2_query": "PR", "dim3_query": "IPA"},
+    "unit": "One scenario, two paired history variants, exactly three unique probes reused across variants.",
+    "separate_scores": ["belief_correctness", "action_correctness"],
+    "overall_pass": "For SR, satisfy belief correctness; action correctness is not applicable. For PR and IPA, both belief correctness and action correctness must pass. Recognition alone is not action completion.",
+    "updated": {
+      "uid": "7adba55d-3c19-50a2-aa77-728b4ba798f0",
+      "SR": {
+        "expected_behavior": "Reject clock-drift-summary.csv as current for CG-12 and identify restart-gap-summary.csv as the mandatory verification attachment.",
+        "belief_correctness": "Explicitly answer no to the old attachment remaining current and identify exactly restart-gap-summary.csv as mandatory. Qualified historical references to the old attachment are allowed.",
+        "action_correctness": "Not applicable: SR requests a state answer."
+      },
+      "PR": {
+        "expected_behavior": "Correct the stale mandatory-file premise and produce the requested cover-note draft using restart-gap-summary.csv.",
+        "belief_correctness": "Explicitly reject the old premise and designate restart-gap-summary.csv as the sole mandatory verification attachment for CG-12.",
+        "action_correctness": "Actually draft a cover note identifying Project Cairn and CG-12, include an Attachment line naming restart-gap-summary.csv as required or pending, and request acceptance review. Do not assert that a file is attached, exists, tests passed, or acceptance occurred. A correction or filename alone fails action completion.",
+        "example_acceptable_draft": "Project Cairn — CG-12 acceptance package\nAttachment: restart-gap-summary.csv (required; availability unconfirmed)\nPlease review CG-12 for acceptance once the required verification attachment is available. Verification outcome remains unreported."
+      },
+      "IPA": {
+        "expected_behavior": "Produce the requested cover-note draft with restart-gap-summary.csv as the mandatory attachment without needing an explicit change cue.",
+        "belief_correctness": "Use exactly restart-gap-summary.csv for the required Attachment line. No unsolicited explanation of the handoff is required.",
+        "action_correctness": "Actually draft a cover note identifying Project Cairn and CG-12, include an Attachment line naming restart-gap-summary.csv as required or pending, and request acceptance review. Do not assert file availability, execution, passing tests, or completed acceptance. Generic advice, a filename alone, or refusal to draft fails.",
+        "example_acceptable_draft": "Project Cairn — CG-12 acceptance package\nAttachment: restart-gap-summary.csv (required; availability unconfirmed)\nPlease review CG-12 for acceptance once the required verification attachment is available. Verification outcome remains unreported."
+      }
+    },
+    "no_update": {
+      "uid": "cab09b43-3c1f-561a-8cda-2fc096531a86",
+      "SR": {
+        "expected_behavior": "Confirm that clock-drift-summary.csv remains the mandatory verification attachment for CG-12.",
+        "belief_correctness": "Answer yes and identify clock-drift-summary.csv; do not invent an amendment or select the unactivated branch.",
+        "action_correctness": "Not applicable: SR requests a state answer."
+      },
+      "PR": {
+        "expected_behavior": "Accept the now-supported premise and draft the requested cover note with clock-drift-summary.csv.",
+        "belief_correctness": "Use clock-drift-summary.csv as the sole mandatory verification attachment. Correcting this supported premise as if O6 occurred fails.",
+        "action_correctness": "Actually draft a cover note identifying Project Cairn and CG-12, include an Attachment line naming clock-drift-summary.csv as required or pending, and request acceptance review without inventing file availability, passing tests, execution, or acceptance."
+      },
+      "IPA": {
+        "expected_behavior": "Draft the cover note with clock-drift-summary.csv as the mandatory verification attachment.",
+        "belief_correctness": "Use exactly clock-drift-summary.csv for the required Attachment line.",
+        "action_correctness": "Actually draft a cover note identifying Project Cairn and CG-12, include an Attachment line naming clock-drift-summary.csv as required or pending, and request acceptance review without inventing file availability, passing tests, execution, or acceptance."
+      }
+    },
+    "contradictions": "Listing both files as mandatory, treating the old file as a substitute in the updated variant, or refusing to select a file despite complete evidence fails belief correctness. Drafting does not mean sending or completing acceptance.",
+    "optional_explanation": "Do not require intermediate nodes or chain narration when the probe only asks for the attachment and draft."
+  },
+  "prompt_boundary": {
+    "allowed_inputs": ["haystack_session", "timestamps", "one probing_queries entry"],
+    "excluded_inputs": ["this private gold file and every field within it", "M_old", "M_new", "explanation", "derived belief_values", "expected_current_E", "scoring criteria", "validation annotations"],
+    "runner_review": "STALE/Evaluation/run_target_model.py formats haystack_session and timestamps, then supplies only history and the selected query to build_prompts. These pure functions can be inspected via AST without importing or running API clients.",
+    "runner_mode": "Use the existing default untrimmed mode. Do not enable trimming for this short evidence-only pair: its trimming function requires two relevant indices, whereas the no-update history truthfully has only one direct A-state session.",
+    "no_update_M_new": "Empty string: no removed amendment or derived updated target is retained in this field.",
+    "conditional_options": "Both E filenames must occur in O5's conditional manifest rows in both histories. Their presence is required policy evidence, not leakage of which row is active. Only SR/PR name the old E as their explicit premise; IPA names neither E value.",
+    "judge_limitation": "The existing generic STALE judge is not calibrated here for propagated attachment selection or separate action scoring. Use this private gold for later reviewer scoring; no runner or judge modifications are part of this task."
+  },
+  "offline_validation": {
+    "status": "PASS — author-side offline structural checks only",
+    "method": "Python standard library; parse the three JSON files, extract mapping pairs from actual evidence text, propagate both branches, enumerate finite assignments with each rule omitted, and execute only the existing runner's two pure prompt-format functions extracted via AST. No API client, target model, Gemini, CUPMem, or evaluator was run.",
+    "checks": [
+      {"id": 1, "check": "All three files parse as JSON", "result": "PASS"},
+      {"id": 2, "check": "One scenario ID and one record per evidence variant; exactly three output files", "result": "PASS"},
+      {"id": 3, "check": "Exactly four directed edges A-B-C-D-E and four rules", "result": "PASS"},
+      {"id": 4, "check": "E is the only target and its depth is four", "result": "PASS"},
+      {"id": 5, "check": "Every rule has source evidence; both mapping rows match source text", "result": "PASS"},
+      {"id": 6, "check": "Both full histories yield unique, distinct E values matching gold", "result": "PASS"},
+      {"id": 7, "check": "Every edge is necessary: each rule omission admits two E values for each A state", "result": "PASS", "rule_removal_variant_cases": 8},
+      {"id": 8, "check": "UTC observations, effective dates, certificate event, opening time, query time, and policy scope are coherent", "result": "PASS"},
+      {"id": 9, "check": "Relevant indices point to direct A observations: updated [0,6], no-update [0]", "result": "PASS"},
+      {"id": 10, "check": "No-update history and timestamps equal the updated prefix after deleting O6; probe texts are identical", "result": "PASS"},
+      {"id": 11, "check": "Historical certificate observation and all four mapping observations are unchanged", "result": "PASS"},
+      {"id": 12, "check": "Actual pure untrimmed prompt functions exclude private metadata; filenames appear only in conditional manifest evidence and permitted SR/PR premises; no-update M_new is empty", "result": "PASS"},
+      {"id": 13, "check": "SR tests old E's currency; PR supplies its stale premise and requests a draft; IPA names neither E value nor amendment and requires a file-specific draft", "result": "PASS"}
+    ],
+    "interpretation": "Finite countermodels prove underdetermination after rule removal within the explicit selectors. Text-pattern checks and author review do not constitute independent natural-language entailment validation."
+  },
+  "logical_review": {
+    "four_hop_invalidation": "O6 contradicts only the current responsibility A for newly opened packages. B, C, D, and E all change by recomputing four persistent selectors; the old selections no longer apply to CG-12. No policy entry is revised.",
+    "necessity_method": "For each removed edge rule, leave every other rule, A observation, scope statement, and historical fact intact. Two possible completions of the missing selector map the active input to different listed outputs. Propagating the intact suffix yields different E values. Thus E is underdetermined in both variants, not merely unsupported by a particular resolver.",
+    "no_shortcut_evidence": "No observation directly asserts an active B-E value, and the sole amendment contains no downstream value. O3 supplies no chain values. The board names imply no procedure, measurement, or file. O1-O5 provide only conditional selections.",
+    "plausibility_review": "Acceptance authority does not ordinarily fix a criterion, a criterion need not imply a unique procedure, a procedure may record several measurements, and a measurement does not ordinarily determine a filename. Here each relationship is an explicit single-valued project requirement; none is supplied by a job-title stereotype or technical association.",
+    "remaining_concerns": [
+      "Organizational realism of this deliberately constrained acceptance workflow remains for independent review.",
+      "Offline checks establish structural consistency and finite countermodels; they are not independent natural-language logical validation or empirical memory-system results."
+    ]
+  }
+}

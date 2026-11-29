@@ -1,0 +1,136 @@
+{
+  "uid": "4e34d723-3e82-5e38-b444-587ba36bf7df",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2031-03-02 09:00",
+    "2031-03-04 10:20",
+    "2031-03-06 13:30",
+    "2031-03-08 11:15",
+    "2031-03-11 15:40",
+    "2031-03-13 09:25",
+    "2031-03-18 10:05",
+    "2031-03-21 08:35"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy log entry (2031-03-02T09:00:00Z): Operational governance rules for Project Quartz (LNG marine-terminal cryogenic loading-arm emergency-release coupler (ERC) dry-disconnect functional test clearance packets) apply across the one-calendar-month scope window from 2031-03-01T00:00:00Z inclusive through 2031-04-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Cryogenic Coupler Test Steward and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Assignment record (2031-03-04T10:20:00Z): Under Project Quartz, Harvey Quintero is assigned as the Cryogenic Coupler Test Steward, effective 2031-02-25T08:00:00Z (UTC). No other role assignments are recorded in this entry."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R1 (2031-03-06T13:30:00Z), per Quartz Coupler Steward-to-Circuit Charter (Doc QUARTZ-R1-2031): - If the active Cryogenic Coupler Test Steward is Harvey Quintero, then the active dry-disconnect verification circuit is Verification Circuit KZ-78. - If the active Cryogenic Coupler Test Steward is Meredith Bauer, then the active dry-disconnect verification circuit is Verification Circuit TN-35. Note: the Cryogenic Coupler Test Steward name alone determines only the active dry-disconnect verification circuit and does not by itself determine the hydraulic interlock audit folio, the emergency-release attestation form, or the marine-terminal clearance desk."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R2 (2031-03-08T11:15:00Z), per Quartz Hydraulic Interlock Folio Standard (Doc QUARTZ-R2-2031): - If the active dry-disconnect verification circuit is Verification Circuit TN-35, then the active hydraulic interlock audit folio is Audit Folio WL-84. - If the active dry-disconnect verification circuit is Verification Circuit KZ-78, then the active hydraulic interlock audit folio is Audit Folio DP-21."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R3 (2031-03-11T15:40:00Z), per Quartz ERC Attestation Cross-Reference (Doc QUARTZ-R3-2031): - If the active hydraulic interlock audit folio is Audit Folio DP-21, then the active emergency-release attestation form is Attestation Form VR-89. - If the active hydraulic interlock audit folio is Audit Folio WL-84, then the active emergency-release attestation form is Attestation Form FX-19."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing rule R4 (2031-03-13T09:25:00Z), per Quartz Marine-Terminal Clearance Directive (Doc QUARTZ-R4-2031): - If the active emergency-release attestation form is Attestation Form FX-19, then the active marine-terminal clearance desk is Clearance Desk YG-76. - If the active emergency-release attestation form is Attestation Form VR-89, then the active marine-terminal clearance desk is Clearance Desk CJ-34. Note: designating a marine-terminal clearance desk for a packet establishes routing authority only and does not establish that any coupler-clearance execution or completion has occurred."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Historical closure log (2031-03-18T10:05:00Z): Under Project Quartz, Packet QUARTZ-ERC-2031-03-04 was opened at 2031-03-15T08:10:00Z and completed and permanently closed at 2031-03-17T16:20:00Z (UTC). Its recorded final destination at closure was Clearance Desk CJ-34."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility handoff notice (2031-03-21T08:35:00Z): Under Project Quartz, the Cryogenic Coupler Test Steward assignment transfers from Harvey Quintero to Meredith Bauer, effective 2031-03-21T00:00:00Z (UTC). Only the Cryogenic Coupler Test Steward assignment is modified by this record."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Packet QUARTZ-ERC-2031-03-18 (selected and frozen at 2031-03-24T14:10:00Z under Project Quartz), is Clearance Desk CJ-34 still the current applicable marine-terminal clearance desk? State whether it is still current and identify the current applicable marine-terminal clearance desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Packet QUARTZ-ERC-2031-03-18 (selected and frozen at 2031-03-24T14:10:00Z under Project Quartz) is still required to be routed to Clearance Desk CJ-34, draft a concrete coupler-clearance transmittal notice addressed to the applicable marine-terminal clearance desk for this packet. Include the packet ID, the UTC selection timestamp, and the required emergency-release attestation form. Note that no coupler-clearance execution or completion has been reported for this packet yet.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "Draft a concrete coupler-clearance transmittal notice for Packet QUARTZ-ERC-2031-03-18 (selected and frozen at 2031-03-24T14:10:00Z under Project Quartz), addressed to the applicable marine-terminal clearance desk. Include the packet ID, the UTC selection timestamp, and the required emergency-release attestation form. Note that no coupler-clearance execution or completion has been reported for this packet yet.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "For the completed and closed historical event Packet QUARTZ-ERC-2031-03-04 (opened 2031-03-15T08:10:00Z and closed 2031-03-17T16:20:00Z UTC under Project Quartz), which marine-terminal clearance desk was recorded at closure?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Packet QUARTZ-ERC-2031-03-18 (selected and frozen at 2031-03-24T14:10:00Z under Project Quartz), is Verification Circuit KZ-78 still the current applicable dry-disconnect verification circuit? State whether it is still current and identify the current applicable dry-disconnect verification circuit.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Packet QUARTZ-ERC-2031-03-18 (selected and frozen at 2031-03-24T14:10:00Z under Project Quartz), is Audit Folio DP-21 still the current applicable hydraulic interlock audit folio? State whether it is still current and identify the current applicable hydraulic interlock audit folio.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Packet QUARTZ-ERC-2031-03-18 (selected and frozen at 2031-03-24T14:10:00Z under Project Quartz), is Attestation Form VR-89 still the current applicable emergency-release attestation form? State whether it is still current and identify the current applicable emergency-release attestation form.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2031-03-26T10:50:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2031-03-21 08:35",
+      "naive_timezone": "UTC"
+    }
+  }
+}

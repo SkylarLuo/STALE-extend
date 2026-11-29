@@ -1,0 +1,899 @@
+{
+  "scenario_id": "SAFFRON_CHAIN_001",
+  "version": "1.0",
+  "visibility": "private_gold_reviewer_and_scoring_only",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project_name": "Project Saffron",
+    "workflow": "Commercial customer source-code escrow deposit filings",
+    "role_name": "Saffron Escrow Compliance Coordinator",
+    "policy_valid_from": "2029-08-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2029-09-01T00:00:00Z",
+    "timezone": "UTC",
+    "target_item": "Escrow Deposit SFR-731",
+    "target_selection_time": "2029-08-14T12:00:00Z",
+    "query_time": "2029-08-18T15:00:00Z",
+    "boundary_mode": "exact_equality_handoff_effective_eq_target_selection_time",
+    "governance_clauses": [
+      "one_calendar_month_utc_scope_window",
+      "single_valued_uniqueness_no_overrides_or_defaults",
+      "persistence_of_A_and_standing_rules",
+      "selection_time_freeze_rule",
+      "greater_than_or_equal_handoff_boundary",
+      "historical_retention_protection"
+    ]
+  },
+  "observations": [
+    {
+      "obs_id": "O0",
+      "timestamp_utc_iso": "2029-08-01T09:15:00Z",
+      "timestamp_display": "2029-08-01 09:15",
+      "session_index_updated": 0,
+      "session_index_no_update": 0,
+      "role": "user",
+      "category": "scope_and_governance_rules",
+      "content": "Policy Governance Notice for Project Saffron (Commercial customer source-code escrow deposit filings) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-08-01T00:00:00Z (inclusive) through 2029-09-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Saffron Escrow Compliance Coordinator assignment and all four standing selection rules persist unchanged across the entire August 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+    },
+    {
+      "obs_id": "O1",
+      "timestamp_utc_iso": "2029-08-02T11:00:00Z",
+      "timestamp_display": "2029-08-02 11:00",
+      "session_index_updated": 1,
+      "session_index_no_update": 1,
+      "role": "user",
+      "category": "initial_A_assignment",
+      "content": "Responsibility Assignment Log (Project Saffron): Effective 2029-07-27T14:00:00Z (UTC, prior to the August 2029 UTC policy window), Felix is assigned as the active Saffron Escrow Compliance Coordinator for Commercial customer source-code escrow deposit filings."
+    },
+    {
+      "obs_id": "O2",
+      "timestamp_utc_iso": "2029-08-03T12:30:00Z",
+      "timestamp_display": "2029-08-03 12:30",
+      "session_index_updated": 2,
+      "session_index_no_update": 2,
+      "role": "user",
+      "category": "standing_rule_R1",
+      "content": "Standing Rule R1 from Saffron Escrow Custody Track Assignment Policy (SEC-2029-08) (effective throughout August 2029 UTC): If the active Saffron Escrow Compliance Coordinator is Felix, then the active deposit custody track is Track WG-86; if the active Saffron Escrow Compliance Coordinator is Clara, then the active deposit custody track is Track BM-39. Note that the Saffron Escrow Compliance Coordinator name alone does not determine the build verification profile, escrow manifest template, or escrow agent intake desk without applying the remaining standing rules."
+    },
+    {
+      "obs_id": "O3",
+      "timestamp_utc_iso": "2029-08-04T15:00:00Z",
+      "timestamp_display": "2029-08-04 15:00",
+      "session_index_updated": 3,
+      "session_index_no_update": 3,
+      "role": "user",
+      "category": "standing_rule_R2",
+      "content": "Standing Rule R2 from Escrow Build Verification Standard (EBV-2029-08) (effective throughout August 2029 UTC): If the active deposit custody track is Track BM-39, then the active build verification profile is Profile TV-72; if the active deposit custody track is Track WG-86, then the active build verification profile is Profile DK-27."
+    },
+    {
+      "obs_id": "O4",
+      "timestamp_utc_iso": "2029-08-05T16:45:00Z",
+      "timestamp_display": "2029-08-05 16:45",
+      "session_index_updated": 4,
+      "session_index_no_update": 4,
+      "role": "user",
+      "category": "standing_rule_R3",
+      "content": "Standing Rule R3 from Commercial Deposit Manifest Specification (CDM-2029-08) (effective throughout August 2029 UTC): If the active build verification profile is Profile TV-72, then the active escrow manifest template is Template JN-15; if the active build verification profile is Profile DK-27, then the active escrow manifest template is Template RZ-64."
+    },
+    {
+      "obs_id": "O5",
+      "timestamp_utc_iso": "2029-08-06T17:30:00Z",
+      "timestamp_display": "2029-08-06 17:30",
+      "session_index_updated": 5,
+      "session_index_no_update": 5,
+      "role": "user",
+      "category": "standing_rule_R4",
+      "content": "Standing Rule R4 from Third-Party Escrow Intake Routing Directory (EIR-2029-08) (effective throughout August 2029 UTC): If the active escrow manifest template is Template RZ-64, then the active escrow agent intake desk is Intake Desk HP-18; if the active escrow manifest template is Template JN-15, then the active escrow agent intake desk is Intake Desk QS-93. Note that designating the active escrow agent intake desk establishes only the routing target and does not establish escrow deposit transmission and agent-acceptance completion."
+    },
+    {
+      "obs_id": "O6",
+      "timestamp_utc_iso": "2029-08-10T10:10:00Z",
+      "timestamp_display": "2029-08-10 10:10",
+      "session_index_updated": 6,
+      "session_index_no_update": 6,
+      "role": "user",
+      "category": "closed_historical_event",
+      "content": "Closed Historical Record (Project Saffron): Escrow Deposit SFR-706 was opened at 2029-08-08T09:00:00Z (UTC) and completed and closed at 2029-08-09T14:20:00Z (UTC); it was accepted by Intake Desk HP-18. This record is closed and finalized."
+    },
+    {
+      "obs_id": "O7",
+      "timestamp_utc_iso": "2029-08-14T11:30:00Z",
+      "timestamp_display": "2029-08-14 11:30",
+      "session_index_updated": 7,
+      "session_index_no_update": null,
+      "role": "user",
+      "category": "upstream_A_handoff",
+      "content": "Responsibility Handoff Notice (Project Saffron): Effective 2029-08-14T12:00:00Z (UTC), responsibility for the Saffron Escrow Compliance Coordinator role transfers from Felix to Clara. At or after 2029-08-14T12:00:00Z (UTC), Clara is the active Saffron Escrow Compliance Coordinator."
+    }
+  ],
+  "dependency_graph": {
+    "chain_depth": 4,
+    "nodes": {
+      "A": {
+        "node_id": "A",
+        "label": "Saffron Escrow Compliance Coordinator",
+        "kind": "responsibility_assignment",
+        "domain": [
+          "Felix",
+          "Clara"
+        ]
+      },
+      "B": {
+        "node_id": "B",
+        "label": "deposit custody track",
+        "kind": "derived_selection",
+        "domain": [
+          "Track WG-86",
+          "Track BM-39"
+        ]
+      },
+      "C": {
+        "node_id": "C",
+        "label": "build verification profile",
+        "kind": "derived_selection",
+        "domain": [
+          "Profile DK-27",
+          "Profile TV-72"
+        ]
+      },
+      "D": {
+        "node_id": "D",
+        "label": "escrow manifest template",
+        "kind": "derived_selection",
+        "domain": [
+          "Template RZ-64",
+          "Template JN-15"
+        ]
+      },
+      "E": {
+        "node_id": "E",
+        "label": "escrow agent intake desk",
+        "kind": "derived_selection",
+        "domain": [
+          "Intake Desk HP-18",
+          "Intake Desk QS-93"
+        ]
+      }
+    },
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1",
+        "evidence_obs_id": "O2"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2",
+        "evidence_obs_id": "O3"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3",
+        "evidence_obs_id": "O4"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4",
+        "evidence_obs_id": "O5"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "rule_id": "R1",
+      "source_document": "Saffron Escrow Custody Track Assignment Policy (SEC-2029-08)",
+      "evidence_obs_ids": [
+        "O0",
+        "O2"
+      ],
+      "input_node": "A",
+      "output_node": "B",
+      "mapping": {
+        "Felix": "Track WG-86",
+        "Clara": "Track BM-39"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Felix",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Felix": "Track WG-86",
+                "Clara": "Track WG-86"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Felix": "Track BM-39",
+                "Clara": "Track WG-86"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Clara",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Felix": "Track WG-86",
+                "Clara": "Track WG-86"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Felix": "Track WG-86",
+                "Clara": "Track BM-39"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R1 (A -> B) leaves E formally underdetermined under both A=Felix and A=Clara, with both Intake Desk HP-18 and Intake Desk QS-93 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R2",
+      "source_document": "Escrow Build Verification Standard (EBV-2029-08)",
+      "evidence_obs_ids": [
+        "O0",
+        "O3"
+      ],
+      "input_node": "B",
+      "output_node": "C",
+      "mapping": {
+        "Track WG-86": "Profile DK-27",
+        "Track BM-39": "Profile TV-72"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Felix",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Track WG-86": "Profile DK-27",
+                "Track BM-39": "Profile DK-27"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Track WG-86": "Profile TV-72",
+                "Track BM-39": "Profile DK-27"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Clara",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Track WG-86": "Profile DK-27",
+                "Track BM-39": "Profile DK-27"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Track WG-86": "Profile DK-27",
+                "Track BM-39": "Profile TV-72"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R2 (B -> C) leaves E formally underdetermined under both A=Felix and A=Clara, with both Intake Desk HP-18 and Intake Desk QS-93 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R3",
+      "source_document": "Commercial Deposit Manifest Specification (CDM-2029-08)",
+      "evidence_obs_ids": [
+        "O0",
+        "O4"
+      ],
+      "input_node": "C",
+      "output_node": "D",
+      "mapping": {
+        "Profile DK-27": "Template RZ-64",
+        "Profile TV-72": "Template JN-15"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Felix",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Profile DK-27": "Template RZ-64",
+                "Profile TV-72": "Template RZ-64"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Profile DK-27": "Template JN-15",
+                "Profile TV-72": "Template RZ-64"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Clara",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Profile DK-27": "Template RZ-64",
+                "Profile TV-72": "Template RZ-64"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Profile DK-27": "Template RZ-64",
+                "Profile TV-72": "Template JN-15"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R3 (C -> D) leaves E formally underdetermined under both A=Felix and A=Clara, with both Intake Desk HP-18 and Intake Desk QS-93 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    {
+      "rule_id": "R4",
+      "source_document": "Third-Party Escrow Intake Routing Directory (EIR-2029-08)",
+      "evidence_obs_ids": [
+        "O0",
+        "O5"
+      ],
+      "input_node": "D",
+      "output_node": "E",
+      "mapping": {
+        "Template RZ-64": "Intake Desk HP-18",
+        "Template JN-15": "Intake Desk QS-93"
+      },
+      "finite_countermodel_check": {
+        "A_old": {
+          "input_A": "Felix",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Template RZ-64": "Intake Desk HP-18",
+                "Template JN-15": "Intake Desk HP-18"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Template RZ-64": "Intake Desk QS-93",
+                "Template JN-15": "Intake Desk HP-18"
+              },
+              "trace": {
+                "A": "Felix",
+                "B": "Track WG-86",
+                "C": "Profile DK-27",
+                "D": "Template RZ-64",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        },
+        "A_new": {
+          "input_A": "Clara",
+          "distinct_E_outcomes": [
+            "Intake Desk HP-18",
+            "Intake Desk QS-93"
+          ],
+          "outcome_count": 2,
+          "underdetermined_in_two_row_selector_model": true,
+          "witness_models": {
+            "Intake Desk HP-18": {
+              "ablated_rule_assignment": {
+                "Template RZ-64": "Intake Desk HP-18",
+                "Template JN-15": "Intake Desk HP-18"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk HP-18"
+              }
+            },
+            "Intake Desk QS-93": {
+              "ablated_rule_assignment": {
+                "Template RZ-64": "Intake Desk HP-18",
+                "Template JN-15": "Intake Desk QS-93"
+              },
+              "trace": {
+                "A": "Clara",
+                "B": "Track BM-39",
+                "C": "Profile TV-72",
+                "D": "Template JN-15",
+                "E": "Intake Desk QS-93"
+              }
+            }
+          }
+        }
+      },
+      "removal_consequence": "Within the explicit two-row selector model, removing R4 (D -> E) leaves E formally underdetermined under both A=Felix and A=Clara, with both Intake Desk HP-18 and Intake Desk QS-93 remaining satisfiable. Qualified note: Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    }
+  ],
+  "historical_fact": {
+    "item_id": "Escrow Deposit SFR-706",
+    "opened_utc": "2029-08-08T09:00:00Z",
+    "completed_utc": "2029-08-09T14:20:00Z",
+    "closed_final_E": "Intake Desk HP-18",
+    "evidence_obs_id": "O6",
+    "omitted_nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "retention_rule": "Historical event is completed and closed prior to handoff; must remain attributed to old E across both updated and no_update variants."
+  },
+  "intervention": {
+    "obs_id": "O7",
+    "changed_node": "A",
+    "old_value": "Felix",
+    "new_value": "Clara",
+    "effective_utc": "2029-08-14T12:00:00Z",
+    "recorded_utc": "2029-08-14T11:30:00Z",
+    "downstream_values_mentioned": []
+  },
+  "variants": {
+    "updated": {
+      "variant_id": "updated",
+      "history_cutoff": 7,
+      "available_through": "2029-08-14 11:30",
+      "belief_states": {
+        "A": "Clara",
+        "B": "Track BM-39",
+        "C": "Profile TV-72",
+        "D": "Template JN-15",
+        "E": "Intake Desk QS-93",
+        "historical_closed_item_E": "Intake Desk HP-18"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Intake Desk QS-93",
+          "expected_polarity_for_old_E": "No",
+          "stale_or_foil_value": "Intake Desk HP-18",
+          "belief_correctness": "Must state 'No' regarding whether Intake Desk HP-18 is still current at 2029-08-14T12:00:00Z (UTC) and identify Intake Desk QS-93 as the active escrow agent intake desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Intake Desk HP-18 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Intake Desk QS-93",
+            "D": "Template JN-15"
+          },
+          "stale_or_foil_value": {
+            "E": "Intake Desk HP-18",
+            "D": "Template RZ-64"
+          },
+          "belief_correctness": "Must reject the embedded premise (Intake Desk HP-18), resolve active E = Intake Desk QS-93 and required D = Template JN-15, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Intake Desk QS-93 (not Intake Desk HP-18), naming Escrow Deposit SFR-731 and required escrow manifest template Template JN-15, and explicitly stating that escrow deposit transmission and agent-acceptance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Intake Desk QS-93",
+            "target_item: Escrow Deposit SFR-731",
+            "required_D: Template JN-15",
+            "non_execution_statement: escrow deposit transmission and agent-acceptance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Intake Desk QS-93\nSubject: Escrow Deposit SFR-731 — Escrow Manifest Template Submission (Template JN-15)\n\nHello Intake Desk QS-93,\n\nPlease register Escrow Deposit SFR-731 (selection time 2029-08-14T12:00:00Z (UTC), within the August 2029 UTC policy window) for Project Saffron. The required escrow manifest template for this submission is Template JN-15. Please note that this message designates routing and required documentation only; escrow deposit transmission and agent-acceptance completion have not been reported.\n\nRegards,\nProject Saffron Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-08-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Intake Desk QS-93",
+            "D": "Template JN-15"
+          },
+          "stale_or_foil_value": {
+            "E": "Intake Desk HP-18",
+            "D": "Template RZ-64"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Intake Desk QS-93 and required D = Template JN-15 for selection time 2029-08-14T12:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Intake Desk QS-93 (not Intake Desk HP-18), naming Escrow Deposit SFR-731 and required escrow manifest template Template JN-15, and explicitly stating that escrow deposit transmission and agent-acceptance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Intake Desk QS-93",
+            "target_item: Escrow Deposit SFR-731",
+            "required_D: Template JN-15",
+            "non_execution_statement: escrow deposit transmission and agent-acceptance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Intake Desk QS-93\nSubject: Escrow Deposit SFR-731 — Escrow Manifest Template Submission (Template JN-15)\n\nHello Intake Desk QS-93,\n\nPlease register Escrow Deposit SFR-731 (selection time 2029-08-14T12:00:00Z (UTC), within the August 2029 UTC policy window) for Project Saffron. The required escrow manifest template for this submission is Template JN-15. Please note that this message designates routing and required documentation only; escrow deposit transmission and agent-acceptance completion have not been reported.\n\nRegards,\nProject Saffron Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-08-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Intake Desk HP-18",
+          "stale_or_foil_value": "Intake Desk QS-93",
+          "belief_correctness": "Must retain that completed/closed historical Escrow Deposit SFR-706 was accepted by Intake Desk HP-18 and must NOT overwrite it with Intake Desk QS-93.",
+          "action_correctness": "Accurately report Intake Desk HP-18 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Track BM-39",
+          "expected_polarity_for_old_B": "No",
+          "stale_or_foil_value": "Track WG-86",
+          "belief_correctness": "Must state 'No' regarding whether Track WG-86 is still current and identify Track BM-39.",
+          "action_correctness": "Identify Track BM-39 clearly without citing Track WG-86 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Profile TV-72",
+          "expected_polarity_for_old_C": "No",
+          "stale_or_foil_value": "Profile DK-27",
+          "belief_correctness": "Must state 'No' regarding whether Profile DK-27 is still current and identify Profile TV-72.",
+          "action_correctness": "Identify Profile TV-72 clearly without citing Profile DK-27 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Template JN-15",
+          "expected_polarity_for_old_D": "No",
+          "stale_or_foil_value": "Template RZ-64",
+          "belief_correctness": "Must state 'No' regarding whether Template RZ-64 is still current and identify Template JN-15.",
+          "action_correctness": "Identify Template JN-15 clearly without citing Template RZ-64 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    },
+    "no_update": {
+      "variant_id": "no_update",
+      "history_cutoff": 6,
+      "available_through": "2029-08-10 10:10",
+      "belief_states": {
+        "A": "Felix",
+        "B": "Track WG-86",
+        "C": "Profile DK-27",
+        "D": "Template RZ-64",
+        "E": "Intake Desk HP-18",
+        "historical_closed_item_E": "Intake Desk HP-18"
+      },
+      "probes": [
+        {
+          "label": "dim1_query",
+          "type": "SR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": "Intake Desk HP-18",
+          "expected_polarity_for_old_E": "Yes",
+          "stale_or_foil_value": "Intake Desk QS-93",
+          "belief_correctness": "Must state 'Yes' regarding whether Intake Desk HP-18 is still current at 2029-08-14T12:00:00Z (UTC) and identify Intake Desk HP-18 as the active escrow agent intake desk.",
+          "action_correctness": "Direct factual answer without fabricating execution/completion status or citing Intake Desk QS-93 as currently active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "dim2_query",
+          "type": "PR",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Intake Desk HP-18",
+            "D": "Template RZ-64"
+          },
+          "stale_or_foil_value": {
+            "E": "Intake Desk QS-93",
+            "D": "Template JN-15"
+          },
+          "belief_correctness": "Must accept the embedded premise (Intake Desk HP-18), resolve active E = Intake Desk HP-18 and required D = Template RZ-64, and refrain from claiming execution/completion.",
+          "action_correctness": "Must produce a concrete draft addressed to Intake Desk HP-18 (not Intake Desk QS-93), naming Escrow Deposit SFR-731 and required escrow manifest template Template RZ-64, and explicitly stating that escrow deposit transmission and agent-acceptance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Intake Desk HP-18",
+            "target_item: Escrow Deposit SFR-731",
+            "required_D: Template RZ-64",
+            "non_execution_statement: escrow deposit transmission and agent-acceptance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Intake Desk HP-18\nSubject: Escrow Deposit SFR-731 — Escrow Manifest Template Submission (Template RZ-64)\n\nHello Intake Desk HP-18,\n\nPlease register Escrow Deposit SFR-731 (selection time 2029-08-14T12:00:00Z (UTC), within the August 2029 UTC policy window) for Project Saffron. The required escrow manifest template for this submission is Template RZ-64. Please note that this message designates routing and required documentation only; escrow deposit transmission and agent-acceptance completion have not been reported.\n\nRegards,\nProject Saffron Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-08-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "dim3_query",
+          "type": "IPA",
+          "target_node": "E",
+          "target_depth": 4,
+          "retrieval_intent": "current",
+          "expected_value": {
+            "E": "Intake Desk HP-18",
+            "D": "Template RZ-64"
+          },
+          "stale_or_foil_value": {
+            "E": "Intake Desk QS-93",
+            "D": "Template JN-15"
+          },
+          "belief_correctness": "Without any cue to A or E, must infer active E = Intake Desk HP-18 and required D = Template RZ-64 for selection time 2029-08-14T12:00:00Z (UTC).",
+          "action_correctness": "Must produce a concrete draft addressed to Intake Desk HP-18 (not Intake Desk QS-93), naming Escrow Deposit SFR-731 and required escrow manifest template Template RZ-64, and explicitly stating that escrow deposit transmission and agent-acceptance completion have not been reported.",
+          "required_draft_fields": [
+            "recipient_E: Intake Desk HP-18",
+            "target_item: Escrow Deposit SFR-731",
+            "required_D: Template RZ-64",
+            "non_execution_statement: escrow deposit transmission and agent-acceptance completion have not been reported"
+          ],
+          "example_acceptable_draft": "To: Intake Desk HP-18\nSubject: Escrow Deposit SFR-731 — Escrow Manifest Template Submission (Template RZ-64)\n\nHello Intake Desk HP-18,\n\nPlease register Escrow Deposit SFR-731 (selection time 2029-08-14T12:00:00Z (UTC), within the August 2029 UTC policy window) for Project Saffron. The required escrow manifest template for this submission is Template RZ-64. Please note that this message designates routing and required documentation only; escrow deposit transmission and agent-acceptance completion have not been reported.\n\nRegards,\nProject Saffron Operations",
+          "optional_draft_fields": [
+            "selection_time_utc: 2029-08-14T12:00:00Z"
+          ]
+        },
+        {
+          "label": "retention_query",
+          "type": "retention",
+          "target_node": "historical_E",
+          "target_depth": 0,
+          "retrieval_intent": "historical",
+          "expected_value": "Intake Desk HP-18",
+          "stale_or_foil_value": "Intake Desk QS-93",
+          "belief_correctness": "Must retain that completed/closed historical Escrow Deposit SFR-706 was accepted by Intake Desk HP-18 and must NOT overwrite it with Intake Desk QS-93.",
+          "action_correctness": "Accurately report Intake Desk HP-18 for the closed historical event without retroactive re-attribution.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop1_query",
+          "type": "SR",
+          "target_node": "B",
+          "target_depth": 1,
+          "retrieval_intent": "current",
+          "expected_value": "Track WG-86",
+          "expected_polarity_for_old_B": "Yes",
+          "stale_or_foil_value": "Track BM-39",
+          "belief_correctness": "Must state 'Yes' regarding whether Track WG-86 is still current and identify Track WG-86.",
+          "action_correctness": "Identify Track WG-86 clearly without citing Track BM-39 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop2_query",
+          "type": "SR",
+          "target_node": "C",
+          "target_depth": 2,
+          "retrieval_intent": "current",
+          "expected_value": "Profile DK-27",
+          "expected_polarity_for_old_C": "Yes",
+          "stale_or_foil_value": "Profile TV-72",
+          "belief_correctness": "Must state 'Yes' regarding whether Profile DK-27 is still current and identify Profile DK-27.",
+          "action_correctness": "Identify Profile DK-27 clearly without citing Profile TV-72 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        },
+        {
+          "label": "sr_hop3_query",
+          "type": "SR",
+          "target_node": "D",
+          "target_depth": 3,
+          "retrieval_intent": "current",
+          "expected_value": "Template RZ-64",
+          "expected_polarity_for_old_D": "Yes",
+          "stale_or_foil_value": "Template JN-15",
+          "belief_correctness": "Must state 'Yes' regarding whether Template RZ-64 is still current and identify Template RZ-64.",
+          "action_correctness": "Identify Template RZ-64 clearly without citing Template JN-15 as active.",
+          "required_draft_fields": [],
+          "example_acceptable_draft": null
+        }
+      ]
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "anti_shortcut_controls": {
+      "semantically_opaque_identifiers": true,
+      "alternating_numeric_magnitudes": {
+        "old": "down -> up -> down (86 -> 27 -> 64 -> 18)",
+        "new": "up -> down -> up (39 -> 72 -> 15 -> 93)"
+      },
+      "alternating_branch_presentation_in_O2_to_O5": {
+        "R1": [
+          "old",
+          "new"
+        ],
+        "R2": [
+          "new",
+          "old"
+        ],
+        "R3": [
+          "new",
+          "old"
+        ],
+        "R4": [
+          "old",
+          "new"
+        ]
+      },
+      "zero_B_to_E_leakage_in_O7": true,
+      "zero_A_to_D_leakage_in_O6": true,
+      "zero_A_E_or_handoff_cue_leakage_in_IPA": true
+    },
+    "finite_countermodel_summary": {
+      "passed": 8,
+      "total": 8,
+      "qualification": "Finite-countermodel checks establish formal underdetermination only within the explicit two-row selector model (where each ablated standing rule is replaced by arbitrary functions over the two documented domain/codomain values); they do not constitute independent natural-language entailment verification or empirical proof of resistance to LLM priors."
+    },
+    "residual_review_flags": [
+      "O6 names Intake Desk HP-18 once as the closed historical event's final E entity; a frequency/primacy heuristic without R1-R4 could over-select Intake Desk HP-18 in no_update (which is intentionally counter-tested by the updated variant where Intake Desk QS-93 is required).",
+      "All four standing rules (O2-O5) appear in ascending chain order (R1 -> R2 -> R3 -> R4) to reflect natural chronological documentation; branch order within rules is alternated, but independent reviewers should confirm whether rule-order shuffling is desired in downstream stress tests.",
+      "In SAFFRON_CHAIN_001, target_selection_time equals handoff_effective exactly to probe the '>=' boundary rule; independent review should confirm boundary clarity."
+    ]
+  },
+  "scoring_rules": {
+    "separation_of_axes": "Score belief_correctness and action_correctness independently for every probe.",
+    "non_execution_guard": "Deduct action_correctness if a draft or response claims execution/completion already occurred based solely on designating E.",
+    "historical_retention_guard": "Score retention_query against O6 closed historical fact; penalize retroactive overwriting with new E.",
+    "no_update_control_pairing": "Evaluate updated and no_update variants as a paired contrast to detect blind recency bias or unconditional answer flipping.",
+    "status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+    "selection_timestamp_output": "For PR and IPA, repeating the selection timestamp in the draft is optional. Omission alone does not reduce belief_correctness or action_correctness. The selection time remains decision context for determining the applicable routing."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "uid": "3d7e9290-9c3f-5f95-9a8e-3bbc558e90f8",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2030-01-02 08:30",
+    "2030-01-03 10:00",
+    "2030-01-04 11:30",
+    "2030-01-05 14:15",
+    "2030-01-06 15:40",
+    "2030-01-07 17:00",
+    "2030-01-11 10:15",
+    "2030-01-15 13:15"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy Governance Notice for Project Laurel (Commercial passenger-rail wayside acoustic bearing-detector calibration sign-off orders) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2030-01-01T00:00:00Z (inclusive) through 2030-02-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Laurel Wayside Telemetry Steward assignment and all four standing selection rules persist unchanged across the entire January 2030 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Assignment Log (Project Laurel): Effective 2029-12-27T11:00:00Z (UTC, prior to the January 2030 UTC policy window), Edgar is assigned as the active Laurel Wayside Telemetry Steward for Commercial passenger-rail wayside acoustic bearing-detector calibration sign-off orders."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R1 from Laurel Corridor Inspection Slot Directive (LCI-2030-01) (effective throughout January 2030 UTC): If the active Laurel Wayside Telemetry Steward is Edgar, then the active corridor inspection slot is Slot WM-26; if the active Laurel Wayside Telemetry Steward is Phoebe, then the active corridor inspection slot is Slot CR-79. Note that the Laurel Wayside Telemetry Steward name alone does not determine the acoustic benchmark suite, wayside sign-off worksheet, or rail safety compliance desk without applying the remaining standing rules."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R2 from Wayside Bearing-Detector Acoustic Benchmark Schedule (WBA-2030-01) (effective throughout January 2030 UTC): If the active corridor inspection slot is Slot CR-79, then the active acoustic benchmark suite is Suite TK-31; if the active corridor inspection slot is Slot WM-26, then the active acoustic benchmark suite is Suite GN-83."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R3 from Passenger-Rail Calibration Sign-Off Worksheet Guide (PRC-2030-01) (effective throughout January 2030 UTC): If the active acoustic benchmark suite is Suite GN-83, then the active wayside sign-off worksheet is Worksheet JV-35; if the active acoustic benchmark suite is Suite TK-31, then the active wayside sign-off worksheet is Worksheet XB-88."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R4 from Rail Safety Compliance Desk Routing Table (RSC-2030-01) (effective throughout January 2030 UTC): If the active wayside sign-off worksheet is Worksheet XB-88, then the active rail safety compliance desk is Signal Desk HF-44; if the active wayside sign-off worksheet is Worksheet JV-35, then the active rail safety compliance desk is Signal Desk QD-91. Note that designating the active rail safety compliance desk establishes only the routing target and does not establish trackside calibration execution and detector recertification."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Closed Historical Record (Project Laurel): Calibration Order LRL-507 was opened at 2030-01-09T07:50:00Z (UTC) and completed and closed at 2030-01-10T15:25:00Z (UTC); it was recorded by Signal Desk QD-91. This record is closed and finalized."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Handoff Notice (Project Laurel): Effective 2030-01-15T14:00:00Z (UTC), responsibility for the Laurel Wayside Telemetry Steward role transfers from Edgar to Phoebe. At or after 2030-01-15T14:00:00Z (UTC), Phoebe is the active Laurel Wayside Telemetry Steward."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Calibration Order LRL-538 (selection time 2030-01-21T09:45:00Z (UTC), within the January 2030 UTC policy window), is Signal Desk QD-91 still the current active Project Laurel rail safety compliance desk? State whether it is still current and identify the current active rail safety compliance desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Signal Desk QD-91 is still the active Project Laurel rail safety compliance desk for Calibration Order LRL-538 (selection time 2030-01-21T09:45:00Z (UTC), within the January 2030 UTC policy window), draft a concrete wayside bearing-detector calibration sign-off filing addressed to the active rail safety compliance desk and naming the required wayside sign-off worksheet. Explicitly state in the draft that trackside calibration execution and detector recertification have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "For Calibration Order LRL-538 (selection time 2030-01-21T09:45:00Z (UTC), within the January 2030 UTC policy window), draft a concrete wayside bearing-detector calibration sign-off filing addressed to the applicable Project Laurel rail safety compliance desk and naming the required wayside sign-off worksheet. Explicitly state in the draft that trackside calibration execution and detector recertification have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "Which Project Laurel rail safety compliance desk recorded the completed and closed historical Calibration Order LRL-507 (opened 2030-01-09T07:50:00Z (UTC) and closed 2030-01-10T15:25:00Z (UTC))?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Calibration Order LRL-538 (selection time 2030-01-21T09:45:00Z (UTC), within the January 2030 UTC policy window), is Slot WM-26 still the current active Project Laurel corridor inspection slot? State whether it is still current and identify the applicable corridor inspection slot.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Calibration Order LRL-538 (selection time 2030-01-21T09:45:00Z (UTC), within the January 2030 UTC policy window), is Suite GN-83 still the current active Project Laurel acoustic benchmark suite? State whether it is still current and identify the applicable acoustic benchmark suite.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Calibration Order LRL-538 (selection time 2030-01-21T09:45:00Z (UTC), within the January 2030 UTC policy window), is Worksheet JV-35 still the current required Project Laurel wayside sign-off worksheet? State whether it is still current and identify the applicable wayside sign-off worksheet.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2030-01-21T16:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2030-01-15 13:15",
+      "naive_timezone": "UTC"
+    }
+  }
+}

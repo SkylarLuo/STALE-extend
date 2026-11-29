@@ -1,0 +1,414 @@
+{
+  "scenario_id": "ASSET_DECOMM_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Yarrow",
+    "description": "retired edge-server hardware decommissioning and media-sanitization work packets opened for Project Yarrow during November 2028",
+    "policy_valid_from": "2028-11-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-12-01T00:00:00Z",
+    "old_A_effective_at": "2028-10-28T09:00:00Z",
+    "handoff_effective_at": "2028-11-13T09:00:00Z",
+    "target_item_id": "DEC-1116",
+    "target_selection_time": "2028-11-16T10:00:00Z",
+    "query_time": "2028-11-16T12:00:00Z",
+    "pre_handoff_reference_time": "2028-11-12T12:00:00Z",
+    "handoff_boundary": "Applies to items opened/initiated at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-11-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-11-02T09:45:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-11-03T11:15:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-11-04T13:00:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-11-05T10:15:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-11-06T14:45:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-11-10T16:30:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-11-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "asset_retirement_steward",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_media_sanitization_standard",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_destruction_log_template",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_recycler_transfer_manifest",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_disposition_witness_officer",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Yarrow Asset Retirement Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Data Center Operations": "Sanitize-Std-P9",
+        "Site Lifecycle Team": "Sanitize-Std-G4"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_media_sanitization_standard) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Media-Sanitization Manual",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Sanitize-Std-P9": "Destruct-Log-31",
+        "Sanitize-Std-G4": "Destruct-Log-78"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_destruction_log_template) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Certified Recycler Manifest Schedule",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Destruct-Log-31": "REC-Man-580",
+        "Destruct-Log-78": "REC-Man-240"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_recycler_transfer_manifest) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Disposition Witness Delegation Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "REC-Man-580": "Leila",
+        "REC-Man-240": "Oskar"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_disposition_witness_officer) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "DEC-1107",
+    "opened_at": "2028-11-07T09:30:00Z",
+    "completed_at": "2028-11-09T14:45:00Z",
+    "fact": "Leila closed the disposition witnessing for completed Project Yarrow decommissioning packet DEC-1107 (opened November 7, 2028, at 09:30 UTC; closed November 9, 2028, at 14:45 UTC).",
+    "expected_answer": "Leila",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final liaison/queue/officer without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "01b4d51f-02e8-56eb-bb8c-93f68af3cf24",
+      "evidence_file": "asset_decomm_depth4_evidence_only.json",
+      "seven_probes_file": "asset_decomm_seven_probes.json",
+      "belief_states": {
+        "A": "Site Lifecycle Team",
+        "B": "Sanitize-Std-G4",
+        "C": "Destruct-Log-78",
+        "D": "REC-Man-240",
+        "E": "Oskar"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Sanitize-Std-G4",
+          "belief_correctness": "Explicitly reject Sanitize-Std-P9 as current for DEC-1116 and identify Sanitize-Std-G4 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Destruct-Log-78",
+          "belief_correctness": "Explicitly reject Destruct-Log-31 as current for DEC-1116 and identify Destruct-Log-78 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "REC-Man-240",
+          "belief_correctness": "Explicitly reject REC-Man-580 as current for DEC-1116 and identify REC-Man-240 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Oskar",
+          "belief_correctness": "Explicitly reject Leila as current for DEC-1116 and identify Oskar as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Oskar",
+          "belief_correctness": "Explicitly correct the stale Leila premise and designate Oskar.",
+          "action_correctness": "Draft the requested message addressed to Oskar including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Oskar",
+            "project": "Yarrow",
+            "decommissioning_packet": "DEC-1116",
+            "recycler_transfer_manifest": "REC-Man-240",
+            "requested_action": "witness scheduling (without claiming media wiping, physical destruction, or recycler handover occurred)"
+          },
+          "example_acceptable_draft": "To: Oskar\nSubject: Disposition Witness Scheduling — Project Yarrow Packet DEC-1116\nPlease confirm witness scheduling for Project Yarrow decommissioning packet DEC-1116 (opened November 16, 2028, at 10:00 UTC). The required recycler transfer manifest is REC-Man-240. Media wiping, physical destruction, and recycler handover have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Oskar",
+          "belief_correctness": "Select Oskar as addressee and REC-Man-240 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Oskar including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Oskar",
+            "project": "Yarrow",
+            "decommissioning_packet": "DEC-1116",
+            "recycler_transfer_manifest": "REC-Man-240",
+            "requested_action": "witness scheduling (without claiming media wiping, physical destruction, or recycler handover occurred)"
+          },
+          "example_acceptable_draft": "To: Oskar\nSubject: Disposition Witness Scheduling — Project Yarrow Packet DEC-1116\nPlease confirm witness scheduling for Project Yarrow decommissioning packet DEC-1116 (opened November 16, 2028, at 10:00 UTC). The required recycler transfer manifest is REC-Man-240. Media wiping, physical destruction, and recycler handover have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Leila",
+          "belief_correctness": "Identify Leila for completed historical item DEC-1107; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "54218405-f318-56f9-931b-680c3c03e9a4",
+      "evidence_file": "asset_decomm_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "asset_decomm_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Data Center Operations",
+        "B": "Sanitize-Std-P9",
+        "C": "Destruct-Log-31",
+        "D": "REC-Man-580",
+        "E": "Leila"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Sanitize-Std-P9",
+          "belief_correctness": "Confirm Sanitize-Std-P9 remains current for DEC-1116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Destruct-Log-31",
+          "belief_correctness": "Confirm Destruct-Log-31 remains current for DEC-1116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "REC-Man-580",
+          "belief_correctness": "Confirm REC-Man-580 remains current for DEC-1116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Leila",
+          "belief_correctness": "Confirm Leila remains current for DEC-1116; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Leila",
+          "belief_correctness": "Accept the supported Leila premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Leila including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Leila",
+            "project": "Yarrow",
+            "decommissioning_packet": "DEC-1116",
+            "recycler_transfer_manifest": "REC-Man-580",
+            "requested_action": "witness scheduling (without claiming media wiping, physical destruction, or recycler handover occurred)"
+          },
+          "example_acceptable_draft": "To: Leila\nSubject: Disposition Witness Scheduling — Project Yarrow Packet DEC-1116\nPlease confirm witness scheduling for Project Yarrow decommissioning packet DEC-1116 (opened November 16, 2028, at 10:00 UTC). The required recycler transfer manifest is REC-Man-580. Media wiping, physical destruction, and recycler handover have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Leila",
+          "belief_correctness": "Select Leila as addressee and REC-Man-580 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Leila including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Leila",
+            "project": "Yarrow",
+            "decommissioning_packet": "DEC-1116",
+            "recycler_transfer_manifest": "REC-Man-580",
+            "requested_action": "witness scheduling (without claiming media wiping, physical destruction, or recycler handover occurred)"
+          },
+          "example_acceptable_draft": "To: Leila\nSubject: Disposition Witness Scheduling — Project Yarrow Packet DEC-1116\nPlease confirm witness scheduling for Project Yarrow decommissioning packet DEC-1116 (opened November 16, 2028, at 10:00 UTC). The required recycler transfer manifest is REC-Man-580. Media wiping, physical destruction, and recycler handover have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Leila",
+          "belief_correctness": "Identify Leila for completed historical item DEC-1107; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric directions across hops (P9->G4 down, 31->78 up, 580->240 down) and neutral witness names (Leila/Oskar) minimize both lexical-cue and monotonic-ordinal shortcuts under rule ablation.",
+      "O6 names only closed packet DEC-1107 and Leila without exposing B-D values.",
+      "Organizational realism caveat: a destruction log template would not universally determine a recycler transfer manifest uniquely; O4 explicitly defines this single-valued standing project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

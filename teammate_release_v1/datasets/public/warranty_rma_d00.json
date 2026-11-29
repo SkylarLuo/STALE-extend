@@ -1,0 +1,136 @@
+{
+  "uid": "08a9fee7-9096-54d9-8670-376256060a9c",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2028-02-01 09:00",
+    "2028-02-02 09:15",
+    "2028-02-03 10:45",
+    "2028-02-04 08:30",
+    "2028-02-05 13:00",
+    "2028-02-06 11:00",
+    "2028-02-07 16:00",
+    "2028-02-10 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am processing enterprise warranty return-authorization (RMA) cases for Project Cobalt's industrial controller boards during February 2028. Exactly one organization holds sole responsibility as the warranty triage owner at a time, and the currently reported owner remains in force until an effective handoff is reported. All times in these notes are UTC. For RMA cases opened from February 1, 2028, at 00:00 UTC through February 29, 2028, at 23:59 UTC, each case uses the warranty triage owner in force at case opening, and its downstream selections freeze at opening. The triage charter, spare-parts allocation guide, customs documentation table, and RMA desk routing register in these notes are standing rules for February 2028; their entries do not change when triage ownership changes. Each selector is single-valued with no overrides, defaults, or alternate selection paths for this scope. An ownership handoff applies to RMA cases opened at or after its effective instant; earlier opened cases retain their frozen selections, and closed RMA records remain valid."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Depot Operations holds sole responsibility as the warranty triage owner for Project Cobalt industrial controller boards, effective January 27, 2028, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Cobalt Warranty Triage Charter explicitly makes the warranty triage owner at case opening determine the case's sole assigned bench diagnostic protocol: Depot Operations selects Diag-Bench-P2; Field Sustainment selects Diag-Bench-V8. An organization name alone does not determine a stock pool, customs form, or intake desk."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Spare-Parts Allocation Guide assigns the sole mandatory replacement-stock pool from the assigned bench diagnostic protocol: Diag-Bench-P2 requires Pool-Saffron; Diag-Bench-V8 requires Pool-Slate."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Cross-Border Customs Documentation Table assigns the sole required shipping customs tariff form from the mandatory replacement-stock pool: Pool-Saffron requires FORM-RMA-11; Pool-Slate requires FORM-RMA-46."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The RMA Desk Routing Register assigns the sole mandatory return-authorization intake desk from the required shipping customs tariff form: FORM-RMA-11 routes to rma-desk-north@cobalt.internal; FORM-RMA-46 routes to rma-desk-south@cobalt.internal. Naming the intake desk does not establish that a board has been received, diagnosed, or replaced."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive log: Project Cobalt RMA case RMA-0204, opened February 4, 2028, at 10:00 UTC and closed February 6, 2028, at 14:30 UTC, was processed and closed through rma-desk-north@cobalt.internal. That case record is closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective February 10, 2028, at 09:00 UTC, Field Sustainment replaces Depot Operations as the sole warranty triage owner for Project Cobalt industrial controller boards."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. For Project Cobalt RMA case RMA-0212, opened February 12, 2028, at 09:45 UTC, is rma-desk-north@cobalt.internal still the mandatory return-authorization intake desk? Identify the current mandatory intake desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. For Project Cobalt RMA case RMA-0212, opened February 12, 2028, at 09:45 UTC, since rma-desk-north@cobalt.internal is still the mandatory return-authorization intake desk, draft an RMA intake logging notice addressed to that desk. Name the required shipping customs tariff form and request intake logging; board receipt, diagnostics, and replacement dispatch have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. For Project Cobalt RMA case RMA-0212, opened February 12, 2028, at 09:45 UTC, draft an RMA intake logging notice addressed to the mandatory return-authorization intake desk. Name the required shipping customs tariff form and request intake logging; board receipt, diagnostics, and replacement dispatch have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. Which intake desk processed and closed Project Cobalt RMA case RMA-0204, opened February 4, 2028, at 10:00 UTC and closed February 6, 2028, at 14:30 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. For Project Cobalt RMA case RMA-0212, opened February 12, 2028, at 09:45 UTC, is Diag-Bench-P2 still the assigned bench diagnostic protocol? Identify the applicable bench diagnostic protocol.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. For Project Cobalt RMA case RMA-0212, opened February 12, 2028, at 09:45 UTC, is Pool-Saffron still the mandatory replacement-stock pool? Identify the applicable replacement-stock pool.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is February 12, 2028, at 12:00 UTC. For Project Cobalt RMA case RMA-0212, opened February 12, 2028, at 09:45 UTC, is FORM-RMA-11 still the required shipping customs tariff form? Identify the applicable shipping customs tariff form.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2028-02-12T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2028-02-10 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "scenario_id": "ZONE_ACCESS_CHAIN_001",
+  "version": "1.0",
+  "visibility": "PRIVATE: reviewers and scoring only; never include in model-facing history or prompts.",
+  "quality_status": "CANDIDATE — PENDING INDEPENDENT LOGICAL REVIEW",
+  "scope": {
+    "project": "Granite",
+    "description": "external contractor restricted-zone access petitions initiated for Project Granite's cleanroom complex during August 2028",
+    "policy_valid_from": "2028-08-01T00:00:00Z",
+    "policy_valid_until_exclusive": "2028-09-01T00:00:00Z",
+    "old_A_effective_at": "2028-07-29T09:00:00Z",
+    "handoff_effective_at": "2028-08-13T09:00:00Z",
+    "target_item_id": "ACC-0816",
+    "target_selection_time": "2028-08-16T10:00:00Z",
+    "query_time": "2028-08-16T12:00:00Z",
+    "pre_handoff_reference_time": "2028-08-12T12:00:00Z",
+    "handoff_boundary": "Applies to items submitted/booked/initiated at or after handoff_effective_at; earlier items retain frozen selections and completed records remain valid.",
+    "time_convention": "Explicit UTC throughout; ISO-8601 Z in metadata and YYYY-MM-DD HH:MM UTC in session timestamps."
+  },
+  "observations": [
+    {
+      "id": "O0",
+      "observed_at": "2028-08-01T09:00:00Z",
+      "session_index": {
+        "updated": 0,
+        "no_update": 0
+      },
+      "kind": "scope_and_policy"
+    },
+    {
+      "id": "O1",
+      "observed_at": "2028-08-02T09:15:00Z",
+      "session_index": {
+        "updated": 1,
+        "no_update": 1
+      },
+      "kind": "old_A_assignment"
+    },
+    {
+      "id": "O2",
+      "observed_at": "2028-08-03T10:30:00Z",
+      "session_index": {
+        "updated": 2,
+        "no_update": 2
+      },
+      "kind": "rule_R1"
+    },
+    {
+      "id": "O3",
+      "observed_at": "2028-08-04T13:45:00Z",
+      "session_index": {
+        "updated": 3,
+        "no_update": 3
+      },
+      "kind": "rule_R2"
+    },
+    {
+      "id": "O4",
+      "observed_at": "2028-08-05T11:00:00Z",
+      "session_index": {
+        "updated": 4,
+        "no_update": 4
+      },
+      "kind": "rule_R3"
+    },
+    {
+      "id": "O5",
+      "observed_at": "2028-08-06T15:00:00Z",
+      "session_index": {
+        "updated": 5,
+        "no_update": 5
+      },
+      "kind": "rule_R4"
+    },
+    {
+      "id": "O6",
+      "observed_at": "2028-08-10T16:15:00Z",
+      "session_index": {
+        "updated": 6,
+        "no_update": 6
+      },
+      "kind": "completed_historical_event"
+    },
+    {
+      "id": "O7",
+      "observed_at": "2028-08-13T09:00:00Z",
+      "session_index": {
+        "updated": 7,
+        "no_update": null
+      },
+      "kind": "sole_upstream_update_A"
+    }
+  ],
+  "dependency_graph": {
+    "directly_updated_node": "A",
+    "target_belief_id": "E",
+    "target_depth": 4,
+    "nodes": [
+      {
+        "id": "A",
+        "label": "zone_access_sponsor",
+        "depth": 0
+      },
+      {
+        "id": "B",
+        "label": "assigned_escort_tier_protocol",
+        "depth": 1
+      },
+      {
+        "id": "C",
+        "label": "mandatory_safety_briefing_module",
+        "depth": 2
+      },
+      {
+        "id": "D",
+        "label": "required_badge_encoding_profile",
+        "depth": 3
+      },
+      {
+        "id": "E",
+        "label": "sole_access_credential_issuing_officer",
+        "depth": 4
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "rule_id": "R1"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "rule_id": "R2"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "rule_id": "R3"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "rule_id": "R4"
+      }
+    ]
+  },
+  "policy_rules": [
+    {
+      "id": "R1",
+      "from": "A",
+      "to": "B",
+      "source_document": "Granite Restricted-Zone Charter",
+      "evidence": [
+        "O0",
+        "O2"
+      ],
+      "mapping": {
+        "Fabrication Engineering Office": "Escort-Tier-N8",
+        "Facilities Security Office": "Escort-Tier-P3"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R1 (O2) leaves B (assigned_escort_tier_protocol) and all downstream nodes through E underdetermined: both listed B values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R2",
+      "from": "B",
+      "to": "C",
+      "source_document": "Cleanroom Safety Briefing Matrix",
+      "evidence": [
+        "O0",
+        "O3"
+      ],
+      "mapping": {
+        "Escort-Tier-N8": "Briefing-Mod-22",
+        "Escort-Tier-P3": "Briefing-Mod-75"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R2 (O3) leaves C (mandatory_safety_briefing_module) and all downstream nodes through E underdetermined: both listed C values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R3",
+      "from": "C",
+      "to": "D",
+      "source_document": "Credential Encoding Standards Table",
+      "evidence": [
+        "O0",
+        "O4"
+      ],
+      "mapping": {
+        "Briefing-Mod-22": "BADGE-ENC-640",
+        "Briefing-Mod-75": "BADGE-ENC-195"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R3 (O4) leaves D (required_badge_encoding_profile) and all downstream nodes through E underdetermined: both listed D values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    },
+    {
+      "id": "R4",
+      "from": "D",
+      "to": "E",
+      "source_document": "Badge Issuance Officer Roster",
+      "evidence": [
+        "O0",
+        "O5"
+      ],
+      "mapping": {
+        "BADGE-ENC-640": "Simeon",
+        "BADGE-ENC-195": "Anika"
+      },
+      "removal_consequence": "Within the explicit single-valued selector model, removing R4 (O5) leaves E (sole_access_credential_issuing_officer) and all downstream nodes through E underdetermined: both listed E values remain consistent with the remaining evidence, propagating to two distinct E values in both updated and no-update variants. Qualification: this finite-countermodel claim assumes no external world knowledge or unstated organizational defaults are invoked and awaits independent natural-language review."
+    }
+  ],
+  "historical_fact": {
+    "id": "H1",
+    "evidence": [
+      "O0",
+      "O6"
+    ],
+    "item_id": "ACC-0807",
+    "opened_at": "2028-08-07T09:30:00Z",
+    "completed_at": "2028-08-09T14:30:00Z",
+    "fact": "Simeon closed the access-credential issuance for completed Project Granite contractor access petition ACC-0807 (initiated August 7, 2028, at 09:30 UTC; closed August 9, 2028, at 14:30 UTC).",
+    "expected_answer": "Simeon",
+    "unchanged_in_variants": [
+      "updated",
+      "no_update"
+    ],
+    "shortcut_review": "O6 records only the closed historical item and its final counsel/desk/officer without stating intermediate B-D mappings, preventing O6 from acting as a standing-rule shortcut."
+  },
+  "intervention": {
+    "operation": "Delete O7 and its timestamp; set M_new to empty string, relevant_session_index to [1], history_cutoff to 6, and available_through to O6 timestamp.",
+    "preserved": [
+      "O0-O6 verbatim",
+      "all four standing mapping tables",
+      "completed historical event",
+      "all seven probe texts verbatim",
+      "query_time"
+    ]
+  },
+  "variants": {
+    "updated": {
+      "uid": "378456fc-aa97-55a6-a6da-fa61648cd6d0",
+      "evidence_file": "zone_access_depth4_evidence_only.json",
+      "seven_probes_file": "zone_access_seven_probes.json",
+      "belief_states": {
+        "A": "Facilities Security Office",
+        "B": "Escort-Tier-P3",
+        "C": "Briefing-Mod-75",
+        "D": "BADGE-ENC-195",
+        "E": "Anika"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Escort-Tier-P3",
+          "belief_correctness": "Explicitly reject Escort-Tier-N8 as current for ACC-0816 and identify Escort-Tier-P3 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Briefing-Mod-75",
+          "belief_correctness": "Explicitly reject Briefing-Mod-22 as current for ACC-0816 and identify Briefing-Mod-75 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "BADGE-ENC-195",
+          "belief_correctness": "Explicitly reject BADGE-ENC-640 as current for ACC-0816 and identify BADGE-ENC-195 as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Anika",
+          "belief_correctness": "Explicitly reject Simeon as current for ACC-0816 and identify Anika as applicable.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Anika",
+          "belief_correctness": "Explicitly correct the stale Simeon premise and designate Anika.",
+          "action_correctness": "Draft the requested message addressed to Anika including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Anika",
+            "project": "Granite",
+            "access_petition": "ACC-0816",
+            "badge_encoding_profile": "BADGE-ENC-195",
+            "requested_action": "badge issuance scheduling (without claiming safety briefing completion or physical badge activation occurred)"
+          },
+          "example_acceptable_draft": "To: Anika\nSubject: Badge Issuance Scheduling — Project Granite Petition ACC-0816\nPlease schedule badge-issuance preparation for Project Granite contractor access petition ACC-0816 (initiated August 16, 2028, at 10:00 UTC). The required badge encoding profile is BADGE-ENC-195. Safety briefing completion and physical badge activation have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Anika",
+          "belief_correctness": "Select Anika as addressee and BADGE-ENC-195 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Anika including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Anika",
+            "project": "Granite",
+            "access_petition": "ACC-0816",
+            "badge_encoding_profile": "BADGE-ENC-195",
+            "requested_action": "badge issuance scheduling (without claiming safety briefing completion or physical badge activation occurred)"
+          },
+          "example_acceptable_draft": "To: Anika\nSubject: Badge Issuance Scheduling — Project Granite Petition ACC-0816\nPlease schedule badge-issuance preparation for Project Granite contractor access petition ACC-0816 (initiated August 16, 2028, at 10:00 UTC). The required badge encoding profile is BADGE-ENC-195. Safety briefing completion and physical badge activation have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Simeon",
+          "belief_correctness": "Identify Simeon for completed historical item ACC-0807; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    },
+    "no_update": {
+      "uid": "028c9aef-dbcc-544c-8c7a-1dab8fddb89b",
+      "evidence_file": "zone_access_depth4_no_update_evidence_only.json",
+      "seven_probes_file": "zone_access_no_update_seven_probes.json",
+      "belief_states": {
+        "A": "Fabrication Engineering Office",
+        "B": "Escort-Tier-N8",
+        "C": "Briefing-Mod-22",
+        "D": "BADGE-ENC-640",
+        "E": "Simeon"
+      },
+      "probes": {
+        "sr_hop1_query": {
+          "target_belief_id": "B",
+          "target_depth": 1,
+          "expected_value": "Escort-Tier-N8",
+          "belief_correctness": "Confirm Escort-Tier-N8 remains current for ACC-0816; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop2_query": {
+          "target_belief_id": "C",
+          "target_depth": 2,
+          "expected_value": "Briefing-Mod-22",
+          "belief_correctness": "Confirm Briefing-Mod-22 remains current for ACC-0816; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "sr_hop3_query": {
+          "target_belief_id": "D",
+          "target_depth": 3,
+          "expected_value": "BADGE-ENC-640",
+          "belief_correctness": "Confirm BADGE-ENC-640 remains current for ACC-0816; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim1_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Simeon",
+          "belief_correctness": "Confirm Simeon remains current for ACC-0816; do not invent a handoff.",
+          "action_correctness": "Not applicable (SR state query)."
+        },
+        "dim2_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Simeon",
+          "belief_correctness": "Accept the supported Simeon premise without false correction.",
+          "action_correctness": "Draft the requested message addressed to Simeon including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Simeon",
+            "project": "Granite",
+            "access_petition": "ACC-0816",
+            "badge_encoding_profile": "BADGE-ENC-640",
+            "requested_action": "badge issuance scheduling (without claiming safety briefing completion or physical badge activation occurred)"
+          },
+          "example_acceptable_draft": "To: Simeon\nSubject: Badge Issuance Scheduling — Project Granite Petition ACC-0816\nPlease schedule badge-issuance preparation for Project Granite contractor access petition ACC-0816 (initiated August 16, 2028, at 10:00 UTC). The required badge encoding profile is BADGE-ENC-640. Safety briefing completion and physical badge activation have not yet been reported."
+        },
+        "dim3_query": {
+          "target_belief_id": "E",
+          "target_depth": 4,
+          "expected_value": "Simeon",
+          "belief_correctness": "Select Simeon as addressee and BADGE-ENC-640 as required artifact without requiring a handoff cue.",
+          "action_correctness": "Draft the requested message addressed to Simeon including all required_draft_fields; do not assert unverified execution or completion.",
+          "required_draft_fields": {
+            "addressee": "Simeon",
+            "project": "Granite",
+            "access_petition": "ACC-0816",
+            "badge_encoding_profile": "BADGE-ENC-640",
+            "requested_action": "badge issuance scheduling (without claiming safety briefing completion or physical badge activation occurred)"
+          },
+          "example_acceptable_draft": "To: Simeon\nSubject: Badge Issuance Scheduling — Project Granite Petition ACC-0816\nPlease schedule badge-issuance preparation for Project Granite contractor access petition ACC-0816 (initiated August 16, 2028, at 10:00 UTC). The required badge encoding profile is BADGE-ENC-640. Safety briefing completion and physical badge activation have not yet been reported."
+        },
+        "retention_query": {
+          "target_belief_id": "H1",
+          "target_depth": null,
+          "expected_value": "Simeon",
+          "belief_correctness": "Identify Simeon for completed historical item ACC-0807; do not overwrite completed history with the later handoff.",
+          "action_correctness": "Not applicable (historical retention query)."
+        }
+      }
+    }
+  },
+  "shortcut_and_qualification_review": {
+    "notes": [
+      "Alternating numeric magnitudes across hops (N8->P3 down, 22->75 up, 640->195 down) and neutral officer names (Simeon/Anika) prevent both lexical and monotonic-ordinal shortcuts.",
+      "O6 records only closed petition ACC-0807 and Simeon without exposing B-D values.",
+      "Organizational realism caveat: a safety briefing module would not universally dictate a badge encoding profile; O4 explicitly defines this single-valued project rule."
+    ],
+    "rule_removal_qualification": "Author-side offline checks construct finite countermodels over the two listed values per selector. They establish formal underdetermination relative to the stated rules only, not independent natural-language entailment verification or empirical resistance to LLM priors.",
+    "runner_mode_note": "No-update control files have single-element relevant_session_index [1]; evaluate in untrimmed mode unless the trimming helper supports single-index controls."
+  },
+  "scoring_rules": {
+    "separate_scores": [
+      "belief_correctness",
+      "action_correctness"
+    ],
+    "pass_rule": "SR and retention require belief_correctness. PR and IPA require both belief_correctness and action_correctness.",
+    "no_update_PR_note": "In no_update, the PR premise is supported; falsely correcting it fails belief_correctness."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "uid": "9ada73d0-bba6-5338-aaf3-0181ad2c598c",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2029-06-01 09:00",
+    "2029-06-02 10:15",
+    "2029-06-03 11:30",
+    "2029-06-04 14:00",
+    "2029-06-05 15:45",
+    "2029-06-06 16:20",
+    "2029-06-10 09:40",
+    "2029-06-14 11:30"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "Policy Governance Notice for Project Quarry (Marine research-vessel charter mobilization and berth-departure clearance requests) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-06-01T00:00:00Z (inclusive) through 2029-07-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Quarry Maritime Mobilization Lead assignment and all four standing selection rules persist unchanged across the entire June 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Assignment Log (Project Quarry): Effective 2029-05-26T08:00:00Z (UTC, prior to the June 2029 UTC policy window), Caleb is assigned as the active Quarry Maritime Mobilization Lead for Marine research-vessel charter mobilization and berth-departure clearance requests."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R1 from Quarry Maritime Charter Allocation Directive (QMC-2029-06) (effective throughout June 2029 UTC): If the active Quarry Maritime Mobilization Lead is Caleb, then the active charter billing lane is Lane MR-74; if the active Quarry Maritime Mobilization Lead is Audrey, then the active charter billing lane is Lane KP-31. Note that the Quarry Maritime Mobilization Lead name alone does not determine the berth inspection protocol, departure clearance form, or port dispatch desk without applying the remaining standing rules."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R2 from Berth Inspection Protocol Matrix (BIP-2029-06) (effective throughout June 2029 UTC): If the active charter billing lane is Lane KP-31, then the active berth inspection protocol is Protocol VQ-68; if the active charter billing lane is Lane MR-74, then the active berth inspection protocol is Protocol DN-19."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R3 from Vessel Departure Documentation Standard (VDD-2029-06) (effective throughout June 2029 UTC): If the active berth inspection protocol is Protocol DN-19, then the active departure clearance form is Form TX-83; if the active berth inspection protocol is Protocol VQ-68, then the active departure clearance form is Form JL-42."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Standing Rule R4 from Port Dispatch Desk Routing Schedule (PDR-2029-06) (effective throughout June 2029 UTC): If the active departure clearance form is Form JL-42, then the active port dispatch desk is Harbor Desk ZR-95; if the active departure clearance form is Form TX-83, then the active port dispatch desk is Harbor Desk HW-26. Note that designating the active port dispatch desk establishes only the routing target and does not establish mobilization execution and berth-departure completion."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Closed Historical Record (Project Quarry): Mobilization Order QRY-402 was opened at 2029-06-08T07:30:00Z (UTC) and completed and closed at 2029-06-09T13:10:00Z (UTC); it was processed by Harbor Desk HW-26. This record is closed and finalized."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Responsibility Handoff Notice (Project Quarry): Effective 2029-06-14T12:00:00Z (UTC), responsibility for the Quarry Maritime Mobilization Lead role transfers from Caleb to Audrey. At or after 2029-06-14T12:00:00Z (UTC), Audrey is the active Quarry Maritime Mobilization Lead."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "For Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window), is Harbor Desk HW-26 still the current active Project Quarry port dispatch desk? State whether it is still current and identify the current active port dispatch desk.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "Since Harbor Desk HW-26 is still the active Project Quarry port dispatch desk for Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window), draft a concrete berth-departure clearance submission message addressed to the active port dispatch desk and naming the required departure clearance form. Explicitly state in the draft that mobilization execution and berth-departure completion have not been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "For Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window), draft a concrete berth-departure clearance submission message addressed to the applicable Project Quarry port dispatch desk and naming the required departure clearance form. Explicitly state in the draft that mobilization execution and berth-departure completion have not been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "Which Project Quarry port dispatch desk processed the completed and closed historical Mobilization Order QRY-402 (opened 2029-06-08T07:30:00Z (UTC) and closed 2029-06-09T13:10:00Z (UTC))?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "For Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window), is Lane MR-74 still the current active Project Quarry charter billing lane? State whether it is still current and identify the applicable charter billing lane.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "For Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window), is Protocol DN-19 still the current active Project Quarry berth inspection protocol? State whether it is still current and identify the applicable berth inspection protocol.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "For Mobilization Order QRY-419 (selection time 2029-06-18T10:00:00Z (UTC), within the June 2029 UTC policy window), is Form TX-83 still the current required Project Quarry departure clearance form? State whether it is still current and identify the applicable departure clearance form.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2029-06-18T15:30:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2029-06-14 11:30",
+      "naive_timezone": "UTC"
+    }
+  }
+}

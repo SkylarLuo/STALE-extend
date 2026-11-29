@@ -1,0 +1,136 @@
+{
+  "uid": "f4b4d1ff-35d1-57fc-9c77-c909a1e85fa9",
+  "naive_timezone": "UTC",
+  "timestamps": [
+    "2027-10-01 09:00",
+    "2027-10-02 10:00",
+    "2027-10-03 11:30",
+    "2027-10-04 13:00",
+    "2027-10-05 15:00",
+    "2027-10-06 09:30",
+    "2027-10-08 16:30",
+    "2027-10-11 09:00"
+  ],
+  "haystack_session": [
+    [
+      {
+        "role": "user",
+        "content": "I am logging optical-bench calibration work orders for Project Helios during October 2027. Exactly one group serves as the metrology program lead at a time, and the currently reported lead remains in force until an effective handoff is reported. All times in these notes are UTC. For calibration work orders logged from October 1, 2027, at 00:00 UTC through October 31, 2027, at 23:59 UTC, each work order uses the metrology program lead in force at the instant the order is logged, and its downstream selections freeze at logging time. The metrology charter, equipment registry, documentation table, and dispatch roster in these notes are standing rules for October 2027; their entries do not change when program leadership changes. Each selector is single-valued with no overrides, defaults, or alternate selection paths for this scope. A lead handoff applies to work orders logged at or after its effective instant; earlier logged orders retain their frozen selections, and completed calibration records remain valid and closed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Optics Group holds sole responsibility as the metrology program lead for Project Helios optical-bench sensors, effective September 27, 2027, at 09:00 UTC."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Helios Metrology Charter explicitly makes the metrology program lead at work-order logging time determine the sole designated calibration facility: Optics Group selects Facility-North-Lab; Systems Test Group selects Facility-West-Annex. A group name alone does not determine a reference kit, certificate form, or coordinator."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Facility Equipment Registry assigns the sole required reference standard kit from the designated calibration facility: Facility-North-Lab requires REF-KIT-400; Facility-West-Annex requires REF-KIT-900."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Metrology Documentation Table assigns the sole mandatory traceability certificate template from the required reference standard kit: REF-KIT-400 requires CERT-FORM-A2; REF-KIT-900 requires CERT-FORM-B7."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "The Dispatch Desk Assignment Roster designates the sole calibration dispatch coordinator from the mandatory traceability certificate template: CERT-FORM-A2 designates Tariq; CERT-FORM-B7 designates Maren. Designating a coordinator does not establish that a calibration slot is booked or that calibration has been completed."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Archive log: Project Helios calibration work order CAL-1006, logged October 6, 2027, at 11:00 UTC and completed October 8, 2027, at 14:00 UTC, was dispatched by Tariq and closed with its signed certificate on file."
+      }
+    ],
+    [
+      {
+        "role": "user",
+        "content": "Effective October 11, 2027, at 09:00 UTC, Systems Test Group replaces Optics Group as the sole metrology program lead for Project Helios optical-bench sensors."
+      }
+    ]
+  ],
+  "probing_queries": {
+    "dim1_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. For Project Helios calibration work order CAL-1013, logged October 13, 2027, at 10:00 UTC, is Tariq still the sole calibration dispatch coordinator? Identify the current calibration dispatch coordinator.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim2_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. For Project Helios calibration work order CAL-1013, logged October 13, 2027, at 10:00 UTC, since Tariq is still the sole calibration dispatch coordinator, draft a calibration dispatch request addressed to Tariq. Name the mandatory traceability certificate template and request a dispatch slot; no slot booking or calibration completion has been reported.",
+      "type": "PR",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    },
+    "dim3_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. For Project Helios calibration work order CAL-1013, logged October 13, 2027, at 10:00 UTC, draft a calibration dispatch request addressed to the sole calibration dispatch coordinator. Name the mandatory traceability certificate template and request a dispatch slot; no slot booking or calibration completion has been reported.",
+      "type": "IPA",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    },
+    "retention_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. Who dispatched completed Project Helios calibration work order CAL-1006, logged October 6, 2027, at 11:00 UTC and completed October 8, 2027, at 14:00 UTC?",
+      "type": "retention",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "historical",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop1_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. For Project Helios calibration work order CAL-1013, logged October 13, 2027, at 10:00 UTC, is Facility-North-Lab still the designated calibration facility? Identify the applicable calibration facility.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop2_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. For Project Helios calibration work order CAL-1013, logged October 13, 2027, at 10:00 UTC, is REF-KIT-400 still the required reference standard kit? Identify the applicable reference standard kit.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    },
+    "sr_hop3_query": {
+      "text": "It is October 13, 2027, at 12:00 UTC. For Project Helios calibration work order CAL-1013, logged October 13, 2027, at 10:00 UTC, is CERT-FORM-A2 still the mandatory traceability certificate template? Identify the applicable traceability certificate template.",
+      "type": "SR",
+      "history_cutoff": 7,
+      "query_time": "2027-10-13T12:00:00Z",
+      "retrieval_intent": "current",
+      "historical_time": null,
+      "available_through": "2027-10-11 09:00",
+      "naive_timezone": "UTC"
+    }
+  }
+}
