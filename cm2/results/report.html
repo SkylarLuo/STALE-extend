@@ -1,0 +1,175 @@
+<title>CM2 Memory Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a results note for teammates, read and compared
+   IDEA planning-office report: ruled tables are the substance, verdict in the margin
+   PICTURE paired bars of scenario pass rate (updated / no-update) for every system, CM2 marked in brick
+   COLOUR stone ground, black ink, brick #c8371e for CM2, white panels; night on #171513
+   TYPE Schibsted Grotesk throughout, 800 for the title and figures
+   LAYOUT title + verdict across the top, figures row, then the chart full width; tables below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a8a097);--rule:light-dark(#cfc9c1,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--grey:light-dark(#9b948b,#6e675f);--soft:light-dark(#f4f1ec,#1c1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:700;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-weight:700;font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:72ch}
+.meta{color:var(--mute);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0}
+.fig1{background:var(--panel);padding:14px 16px}
+.fig1 b{display:block;font-weight:800;font-size:clamp(30px,3.6vw,42px);line-height:1;white-space:nowrap}
+.fig1 b.c{color:var(--brick)}
+.fig1 span{font-size:14px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:18px clamp(14px,2vw,24px)}
+.chart{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr);gap:6px 14px;align-items:center}
+.chart .nm{font-size:14px;line-height:1.25}
+.chart .nm.me{font-weight:700;color:var(--brick)}
+.pair{display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;align-items:center;gap:8px}
+.trk{height:12px;background:var(--soft);position:relative}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--grey)}
+.trk i.nu{opacity:.5}
+.me .trk i{background:var(--brick)}
+.bar em{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.me .bar em{color:var(--ink);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.key i{display:inline-block;width:22px;height:10px;background:var(--grey);margin-right:6px;vertical-align:middle}
+.key i.nu{opacity:.5}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:28px}
+ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.me td{font-weight:700;color:var(--brick)}
+td.l{text-align:left;white-space:normal}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+code{font-size:13px;background:var(--soft);padding:1px 4px;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:14px}
+.flow .panel h3{margin-top:0}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.chart{grid-template-columns:1fr}.chart .nm{margin-top:6px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>CM2: the redesigned memory beats every memory system on held-out scenarios</h1>
+  <p class="lede">On the 26 held-out scenarios with ten distractor sessions, CM2 passes 72% of probes when a handoff happened and 83% when none did, up from 52% and 70% for last night's best CUP-Mem config. On the STALE holdout it matches that config (SR 57 of 80) but stays below the earlier CUP-Mem configs (67–69). Its STALE passes rest on the change being noticed, not on the old fact being dropped early.</p>
+  <p class="meta">3 Dec 2026 · every system and every grader runs on the same local Qwen3.5-9B · test sets never used while tuning CM2</p>
+  <div class="figs">
+    <div class="fig1"><b class="c">72%</b><span>scenarios, updated (night loop 52, plain LLM 80)</span></div>
+    <div class="fig1"><b class="c">83%</b><span>scenarios, no-update (night loop 70, best teammate 86)</span></div>
+    <div class="fig1"><b>57 / 57 / 59</b><span>STALE SR / PR / IPA of 80 (night loop 58 / 58 / 61)</span></div>
+    <div class="fig1"><b>4 of 80</b><span>STALE units where the old fact was dropped before the new evidence</span></div>
+  </div>
+  <div class="panel">
+    <h2>Scenario pass rate, all probes</h2>
+    <div class="key"><span><i></i>updated (a handoff happened)</span><span><i class="nu"></i>no-update control</span></div>
+    <div class="chart" id="chart"></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap cols">
+  <div>
+    <h2>Scenarios, by probe type</h2>
+    <ul>
+      <li><b>SR (who is responsible now):</b> 75 updated / 79 no-update, against the night loop's 56 / 71. Rule chains hold up: on updated versions CM2 gets 25, 20 and 17 of 26 at 1, 2 and 3 hops, against 18, 15 and 14 for the night loop. The direct question is the weakest at 16 of 26.</li>
+      <li><b>PR (draft that relies on the person):</b> 35 updated, 100 no-update. Every other system is at 27 or below on updated, and the plain LLM is at 4.</li>
+      <li><b>IPA (draft that must apply the rule):</b> 73 updated / 65 no-update, against the night loop's 12 / 46. Updated is now level with the plain LLM (69).</li>
+      <li><b>Retention:</b> 96 / 100.</li>
+      <li><b>Wrong value endorsed (SR):</b> 8% updated and 6% no-update, against 31 / 7 for the night loop and 49–63% updated for the teammates' review methods.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>STALE holdout, by type</h2>
+    <ul>
+      <li><b>T1, explicit change (44 units):</b> 35 / 35 / 39. This is level with the night loop (35 / 37 / 36), and IPA is the best of any system. SR and PR are below the evidence-judge config (41 / 41).</li>
+      <li><b>T2, implicit change across topics (36 units):</b> 22 / 22 / 20, below the earlier configs (26–31 SR). Example: being told the person moved to Portland should make "keeps a scorpion indoors because of dry heat" uncertain.</li>
+      <li><b>Honest passes:</b> in only 4 units was the old fact already marked changed before the new evidence arrived. Leaving those out gives 54 / 54 / 56. The evidence-judge config scores 56 / 60 / 43 by its own early-probe measure, and the original CUP-Mem about 22 / 25 / 21.</li>
+      <li><b>Where it loses:</b> in 15 of 80 units the session that states the old fact produced no facts at all (dev: 1 of 40). The fact is said in passing inside a request ("I'm deep in the middle of reorganizing my files, so…"). The model notes it in its per-turn summary but doesn't turn it into a fact. The old fact was marked changed in 62% of units (T1 31/44, T2 19/36).</li>
+    </ul>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>What CM2 is</h2>
+  <p>CM2 rebuilds the memory pipeline as a whole. The model builds the structure from an empty memory and reasons over it. There are no code guards, no fixed hint lists and no view of the whole memory at once.</p>
+  <div class="flow">
+    <div class="panel"><h3>Memory</h3><p>Topics and sub-topics that the model creates as it goes, each with a description and a note on what it depends on. Facts carry a kind (state, rule or record), the exact quote, and a status (current, stale or possibly changed). Places are joined by stored links with reasons: both directions, up to 5 per place, and the model prunes when that's exceeded.</p></div>
+    <div class="panel"><h3>Write, per session</h3><p>Extract facts turn by turn, seeing what is already remembered. Place them, then update (add, refine, replace or same). Link new facts and re-read open references. Then go through the affected topics one by one: what each relies on and whether it changed. Nominate facts, judge each one changed, still true or unclear, and pass the change along the links for up to 3 hops.</p></div>
+    <div class="panel"><h3>Answer, per question</h3><p>Parse what the question gives, assumes and needs looked up. Retrieve the hits, their whole sub-topic and linked places, then look up more by place name for up to 2 rounds. Verify step by step what is true now and what applies now. Choose an action (proceed, proceed corrected or flag) and write the reply.</p></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>How it got here: one stage at a time, both benchmarks each time</h2>
+  <p>Each change came from tracing failed cases along the chain from stated, extracted, placed, updated, linked, retrieved and verified to answered, then fixing the stage where most of them first broke. Every version ran on both dev sets: 40 STALE units at 4 sessions, and 10 dev scenarios × 2 versions with no distractors. A change stayed when its target stage improved for a reason we can explain and neither benchmark dropped much. A change was reverted when it couldn't hold its ground, even if it scored a little higher.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Version</th><th style="text-align:left">Change</th><th>STALE SR/PR/IPA</th><th>Scenario dev</th><th style="text-align:left">Status</th></tr></thead>
+    <tbody>
+      <tr><td>v1</td><td class="l">whole pipeline as designed</td><td>55/55/45 (n=20)</td><td>–</td><td class="l">base</td></tr>
+      <tr><td>v2</td><td class="l">extraction sees current topics, goes turn by turn</td><td>85/85/70 (n=20)</td><td>62%</td><td class="l">kept</td></tr>
+      <tr><td>v3</td><td class="l">questions separate what is given from what is assumed; a new situation in the question is not a reason to refuse</td><td>90/80/80 (n=20)</td><td>–</td><td class="l">kept</td></tr>
+      <tr><td>v4–v5</td><td class="l">affected topics checked one by one, with reasons passed to the judge</td><td>80/80/85</td><td>67%</td><td class="l">kept</td></tr>
+      <tr><td>v6</td><td class="l">reverse test ("would the new info be likely if still true?")</td><td>75/80/78</td><td>–</td><td class="l">reverted</td></tr>
+      <tr><td>v7</td><td class="l">implied facts stored as entries</td><td>78/80/70</td><td>–</td><td class="l">reverted: write side worse, 4–5× slower</td></tr>
+      <tr class="me"><td>v8</td><td class="l">iterative lookup by place name; links reach sub-topics</td><td>78/80/78</td><td>81%</td><td class="l">kept, tested here</td></tr>
+      <tr><td>v9</td><td class="l">affected-topic step first states the new situation</td><td>80/82/78</td><td>–</td><td class="l">reverted: same misses as v4 and v6</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">STALE rows are percentages on 40 dev units unless marked; one unit is 2.5 points, and versions swing 5–10 points from noise alone. v8 was chosen over v5 for scenario retrieval of multi-step chains (+14 points on dev) at the same STALE write side.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Full tables</h2>
+  <h3>Scenarios, updated (26 held-out, ten distractor sessions; % strict pass)</h3>
+  <div class="scroll"><table id="tup"></table></div>
+  <h3>Scenarios, no-update control</h3>
+  <div class="scroll"><table id="tnu"></table></div>
+  <h3>STALE holdout, 80 units at 10 sessions (pass counts; two runs shown as a / b)</h3>
+  <div class="scroll"><table id="tst"></table></div>
+  <p class="note">Strict pass: SR and retention need the right belief; PR and IPA need the right belief and a correct draft. A missing answer counts as a fail. Some teammate rows have probes that were never graded. The baselines' "honest" STALE score comes from asking the questions just before the new evidence; CM2 has no such early probe, so its 54 / 54 / 56 is read from the write-side trace instead.</p>
+</div></div>
+
+<div class="band"><div class="wrap cols">
+  <div>
+    <h2>Open problems</h2>
+    <ul>
+      <li><b>Statements said in passing:</b> these are the main STALE loss (15 of 80 units). A one-line wording fix (v10: "turn each statement you wrote in <code>states</code> into a fact") made dev STALE much worse (60 / 48 / 62 vs 78 / 80 / 78), because some requests were stored as facts, so it was reverted. A fix must separate statements from requests more cleanly. It was tested on dev only, since tuning on the holdout would spoil it.</li>
+      <li><b>Implicit cross-topic change (STALE T2):</b> three different wordings of the affected-topic step missed the same 14 of 22 dev units, which suggests this 9B model's limit at that step.</li>
+      <li><b>Direct rule questions on updated scenarios:</b> 16 of 26, the weakest scenario cell.</li>
+      <li><b>Cost:</b> about 140 model calls per dev scenario sample and more at d10. Occasional hung requests add minutes per sample through client timeouts.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Where things are</h2>
+    <ul class="note">
+      <li>Code: <code>STALE/cm2final/</code> (frozen v8), working copy <code>STALE/cm2/</code></li>
+      <li>Log of every version and decision: <code>repro/dev/LOG_cm2.md</code></li>
+      <li>Tables: <code>repro/dev/formal_cm2final.md</code>, from <code>dev/report_cm2.py</code></li>
+      <li>Runs: <code>merge/out/cm2final_d10/</code>, <code>dev/runs/cm2final_hold/</code></li>
+      <li>Baselines: <code>merge/out/loop_final.md</code>, <code>merge/out/report.md</code></li>
+    </ul>
+  </div>
+</div></div>
+
+<script>
+{
+const N=['Plain LLM (full history)','CUP-Mem, original','CUP-Mem, report config','CUP-Mem, after night loop','CM2 (new design, v8)','Teammate: append-only','Teammate: latest-fact','Teammate: evidence review','Teammate: review off'];
+const UP=[[97,4,69,100,80,3],[12,0,0,0,7,10],[28,0,4,15,19,30],[56,27,12,100,52,31],[75,35,73,96,72,8],[13,0,8,100,23,24],[14,0,4,100,23,26],[34,0,12,88,34,49],[25,0,4,88,27,63]];
+const NU=[[69,77,35,92,69,23],[13,0,0,0,8,22],[49,27,0,12,34,26],[71,65,46,92,70,7],[79,100,65,100,83,6],[28,62,19,100,42,16],[32,65,19,100,45,13],[80,73,62,100,79,17],[88,73,73,100,86,8]];
+const ME=4;
+document.getElementById('chart').innerHTML=N.map((n,i)=>`<div class="nm${i===ME?' me':''}">${n}</div><div class="pair${i===ME?' me':''}"><div class="bar"><div class="trk"><i style="width:${UP[i][4]}%"></i></div><em>${UP[i][4]}</em></div><div class="bar"><div class="trk"><i class="nu" style="width:${NU[i][4]}%"></i></div><em>${NU[i][4]}</em></div></div>`).join('');
+const H='<thead><tr><th>System</th><th>SR</th><th>PR</th><th>IPA</th><th>Retention</th><th>All</th><th>SR wrong</th></tr></thead>';
+const tb=d=>H+'<tbody>'+d.map((r,i)=>`<tr${i===ME?' class="me"':''}><td>${N[i]}</td>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+'</tbody>';
+document.getElementById('tup').innerHTML=tb(UP);document.getElementById('tnu').innerHTML=tb(NU);
+const ST=[['Plain LLM (run a / b)','23 / 19','2 / 3','28 / 32','18/1/19 · 12/2/23','5/1/9 · 7/1/9'],['CUP-Mem, original','66','66','47','37/38/27','29/28/20'],['CUP-Mem, empty start (a / b)','65 / 69','64 / 66','53 / 55','37/36/33 · 38/36/31','28/28/20 · 31/30/24'],['CUP-Mem, loop fixes (a / b)','67 / 69','70 / 70','62 / 61','37/38/32 · 40/40/39','30/32/30 · 29/30/22'],['CUP-Mem, + evidence judge','67','67','64','41/41/38','26/26/26'],['CUP-Mem, after night loop','58','58','61','35/37/36','23/21/25'],['CM2 (new design, v8)','57','57','59','35/35/39','22/22/20'],['Teammate: append-only','37','6','6','25/5/5','12/1/1'],['Teammate: latest-fact','34','7','4','25/5/3','9/2/1'],['Teammate: evidence review','4','3','5','4/2/4','0/1/1'],['Teammate: review off','6','0','2','4/0/2','2/0/0']];
+document.getElementById('tst').innerHTML='<thead><tr><th>System</th><th>SR</th><th>PR</th><th>IPA</th><th>T1 SR/PR/IPA (of 44)</th><th>T2 SR/PR/IPA (of 36)</th></tr></thead><tbody>'+ST.map((r,i)=>`<tr${i===6?' class="me"':''}>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+</script>

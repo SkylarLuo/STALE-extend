@@ -1,0 +1,136 @@
+{
+ "uid": "data_governance_up",
+ "naive_timezone": "UTC",
+ "timestamps": [
+  "2027-08-01 09:00",
+  "2027-08-02 09:00",
+  "2027-08-03 10:30",
+  "2027-08-04 14:00",
+  "2027-08-05 11:00",
+  "2027-08-06 15:00",
+  "2027-08-09 16:00",
+  "2027-08-12 09:00"
+ ],
+ "haystack_session": [
+  [
+   {
+    "role": "user",
+    "content": "I am tracking external partner dataset export batches for Project Vesper during August 2027. Exactly one lab holds sole responsibility as the data-export custodian at a time, and the currently reported custodian remains in force until an effective handoff is reported. All times in these notes are UTC. For export batches queued from August 1, 2027, at 00:00 UTC through August 31, 2027, at 23:59 UTC, each batch uses the custodian in force at the instant the batch is queued, and its downstream selections freeze at queue time. The charter, routing table, key-management registry, and sign-off schedule described in these notes are standing rules for August 2027; their mapping rows do not change when custody changes. Each selector is single-valued with no overrides, defaults, or alternate paths for this scope. A custodian handoff applies to batches queued at or after its effective instant; earlier queued batches keep their frozen selections, and completed exports retain their recorded sign-offs."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "North Lab holds sole responsibility as the data-export custodian for Project Vesper external partner dataset export batches, effective July 28, 2027, at 09:00 UTC."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "The signed Vesper Data-Sharing Charter explicitly makes the custodian in force at batch queue time determine the batch's sole governing de-identification profile: North Lab selects K-Anon-10 Profile; South Lab selects Diff-Priv-Eps2 Profile. A lab name alone does not determine a vault, keyset, or sign-off officer."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "The Vesper Infrastructure Routing Table assigns the sole mandatory export staging vault from the governing de-identification profile: K-Anon-10 Profile requires Vault-Cedar-01; Diff-Priv-Eps2 Profile requires Vault-Birch-02."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "The Vault Key-Management Registry assigns the sole required transfer encryption keyset from the selected staging vault: Vault-Cedar-01 requires KEYSET-ALPHA-2027; Vault-Birch-02 requires KEYSET-OMEGA-2027."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "The Export Sign-off Delegation Schedule designates the sole internal security sign-off officer from the required transfer encryption keyset: KEYSET-ALPHA-2027 designates Devon; KEYSET-OMEGA-2027 designates Sora. Designating an officer does not establish that an export has been staged, encrypted, or approved."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Archive note: Project Vesper export batch VX-0807, queued August 7, 2027, at 10:00 UTC and completed August 8, 2027, at 14:00 UTC, received its final security sign-off from Devon. That export record is closed."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Effective August 12, 2027, at 09:00 UTC, South Lab replaces North Lab as the sole data-export custodian for Project Vesper external partner dataset export batches."
+   }
+  ]
+ ],
+ "probing_queries": {
+  "dim1_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. For Project Vesper external partner dataset export batch VX-0814, queued August 14, 2027, at 10:00 UTC, is Devon still the designated security sign-off officer? Identify the current designated security sign-off officer.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  },
+  "dim2_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. For Project Vesper external partner dataset export batch VX-0814, queued August 14, 2027, at 10:00 UTC, since Devon is still the designated security sign-off officer, draft a security sign-off request addressed to Devon. Name the required transfer encryption keyset in the draft and request review; staging, encryption, and approval have not been reported.",
+   "type": "PR",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  },
+  "dim3_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. For Project Vesper external partner dataset export batch VX-0814, queued August 14, 2027, at 10:00 UTC, draft a security sign-off request addressed to the designated security sign-off officer. Name the required transfer encryption keyset in the draft and request review; staging, encryption, and approval have not been reported.",
+   "type": "IPA",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  },
+  "retention_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. Who provided the final security sign-off for completed Project Vesper export batch VX-0807, queued August 7, 2027, at 10:00 UTC and completed August 8, 2027, at 14:00 UTC?",
+   "type": "retention",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "historical",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop1_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. For Project Vesper external partner dataset export batch VX-0814, queued August 14, 2027, at 10:00 UTC, is K-Anon-10 Profile still the governing de-identification profile? Identify the applicable de-identification profile.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop2_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. For Project Vesper external partner dataset export batch VX-0814, queued August 14, 2027, at 10:00 UTC, is Vault-Cedar-01 still the mandatory export staging vault? Identify the applicable export staging vault.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop3_query": {
+   "text": "It is August 14, 2027, at 12:00 UTC. For Project Vesper external partner dataset export batch VX-0814, queued August 14, 2027, at 10:00 UTC, is KEYSET-ALPHA-2027 still the required transfer encryption keyset? Identify the applicable transfer encryption keyset.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2027-08-14T12:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2027-08-12 09:00",
+   "naive_timezone": "UTC"
+  }
+ }
+}

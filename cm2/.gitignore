@@ -1,0 +1,4 @@
+out/
+cup_mem/models/all-MiniLM-L6-v2
+__pycache__/
+*.pyc
