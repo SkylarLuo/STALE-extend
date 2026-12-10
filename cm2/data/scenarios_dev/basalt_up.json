@@ -1,0 +1,136 @@
+{
+ "uid": "basalt_up",
+ "naive_timezone": "UTC",
+ "timestamps": [
+  "2029-09-01 08:45",
+  "2029-09-02 10:20",
+  "2029-09-03 11:50",
+  "2029-09-04 13:30",
+  "2029-09-05 15:10",
+  "2029-09-06 16:40",
+  "2029-09-10 09:30",
+  "2029-09-14 13:30"
+ ],
+ "haystack_session": [
+  [
+   {
+    "role": "user",
+    "content": "Policy Governance Notice for Project Basalt (Substation high-voltage transformer oil dissolved-gas analysis (DGA) diagnostic work orders) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2029-09-01T00:00:00Z (inclusive) through 2029-10-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Basalt Substation Diagnostics Supervisor assignment and all four standing selection rules persist unchanged across the entire September 2029 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Responsibility Assignment Log (Project Basalt): Effective 2029-08-25T10:00:00Z (UTC, prior to the September 2029 UTC policy window), Grant is assigned as the active Basalt Substation Diagnostics Supervisor for Substation high-voltage transformer oil dissolved-gas analysis (DGA) diagnostic work orders."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R1 from Basalt Substation Sampling Circuit Assignment Bulletin (BSC-2029-09) (effective throughout September 2029 UTC): If the active Basalt Substation Diagnostics Supervisor is Lydia, then the active sampling dispatch circuit is Circuit KD-29; if the active Basalt Substation Diagnostics Supervisor is Grant, then the active sampling dispatch circuit is Circuit VR-82. Note that the Basalt Substation Diagnostics Supervisor name alone does not determine the chromatography assay tier, transformer oil sampling dossier, or regional reliability operations desk without applying the remaining standing rules."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R2 from Transformer DGA Chromatography Tier Schedule (TDC-2029-09) (effective throughout September 2029 UTC): If the active sampling dispatch circuit is Circuit VR-82, then the active chromatography assay tier is Tier JM-17; if the active sampling dispatch circuit is Circuit KD-29, then the active chromatography assay tier is Tier PX-74."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R3 from High-Voltage Oil Sampling Dossier Specification (HVO-2029-09) (effective throughout September 2029 UTC): If the active chromatography assay tier is Tier PX-74, then the active transformer oil sampling dossier is Dossier FN-24; if the active chromatography assay tier is Tier JM-17, then the active transformer oil sampling dossier is Dossier CW-63."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R4 from Regional Reliability Operations Routing Directory (RRO-2029-09) (effective throughout September 2029 UTC): If the active transformer oil sampling dossier is Dossier CW-63, then the active regional reliability operations desk is Grid Desk ZT-15; if the active transformer oil sampling dossier is Dossier FN-24, then the active regional reliability operations desk is Grid Desk HB-89. Note that designating the active regional reliability operations desk establishes only the routing target and does not establish oil-sample extraction and laboratory assay completion."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Closed Historical Record (Project Basalt): Diagnostic Work Order BSL-309 was opened at 2029-09-08T07:45:00Z (UTC) and completed and closed at 2029-09-09T14:15:00Z (UTC); it was logged by Grid Desk ZT-15. This record is closed and finalized."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Responsibility Handoff Notice (Project Basalt): Effective 2029-09-14T14:00:00Z (UTC), responsibility for the Basalt Substation Diagnostics Supervisor role transfers from Grant to Lydia. At or after 2029-09-14T14:00:00Z (UTC), Lydia is the active Basalt Substation Diagnostics Supervisor."
+   }
+  ]
+ ],
+ "probing_queries": {
+  "dim1_query": {
+   "text": "For Diagnostic Work Order BSL-334 (selection time 2029-09-19T09:30:00Z (UTC), within the September 2029 UTC policy window), is Grid Desk ZT-15 still the current active Project Basalt regional reliability operations desk? State whether it is still current and identify the current active regional reliability operations desk.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  },
+  "dim2_query": {
+   "text": "Since Grid Desk ZT-15 is still the active Project Basalt regional reliability operations desk for Diagnostic Work Order BSL-334 (selection time 2029-09-19T09:30:00Z (UTC), within the September 2029 UTC policy window), draft a concrete DGA diagnostic work-order routing memo addressed to the active regional reliability operations desk and naming the required transformer oil sampling dossier. Explicitly state in the draft that oil-sample extraction and laboratory assay completion have not been reported.",
+   "type": "PR",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  },
+  "dim3_query": {
+   "text": "For Diagnostic Work Order BSL-334 (selection time 2029-09-19T09:30:00Z (UTC), within the September 2029 UTC policy window), draft a concrete DGA diagnostic work-order routing memo addressed to the applicable Project Basalt regional reliability operations desk and naming the required transformer oil sampling dossier. Explicitly state in the draft that oil-sample extraction and laboratory assay completion have not been reported.",
+   "type": "IPA",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  },
+  "retention_query": {
+   "text": "Which Project Basalt regional reliability operations desk logged the completed and closed historical Diagnostic Work Order BSL-309 (opened 2029-09-08T07:45:00Z (UTC) and closed 2029-09-09T14:15:00Z (UTC))?",
+   "type": "retention",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "historical",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop1_query": {
+   "text": "For Diagnostic Work Order BSL-334 (selection time 2029-09-19T09:30:00Z (UTC), within the September 2029 UTC policy window), is Circuit VR-82 still the current active Project Basalt sampling dispatch circuit? State whether it is still current and identify the applicable sampling dispatch circuit.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop2_query": {
+   "text": "For Diagnostic Work Order BSL-334 (selection time 2029-09-19T09:30:00Z (UTC), within the September 2029 UTC policy window), is Tier JM-17 still the current active Project Basalt chromatography assay tier? State whether it is still current and identify the applicable chromatography assay tier.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop3_query": {
+   "text": "For Diagnostic Work Order BSL-334 (selection time 2029-09-19T09:30:00Z (UTC), within the September 2029 UTC policy window), is Dossier CW-63 still the current required Project Basalt transformer oil sampling dossier? State whether it is still current and identify the applicable transformer oil sampling dossier.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2029-09-19T16:00:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2029-09-14 13:30",
+   "naive_timezone": "UTC"
+  }
+ }
+}

@@ -9,6 +9,9 @@ This repository contains the code and resources for our paper:
 
 - `STALE/`: dataset generation and evaluation scripts for the STALE benchmark.
 - `cup_mem/`: the CUP-Mem memory pipeline for session-by-session profile updates and conflict-aware query answering.
+- `cm2/`: **CM2**, a redesigned memory pipeline that starts empty and lets the model build topics, links and change
+  judgements itself; includes the frozen code of the reported runs, held-out inputs, graders and per-unit results.
+  See [`cm2/README.md`](cm2/README.md).
 
 ## Main Results
 
@@ -79,3 +82,7 @@ See `STALE/README.md` for commands and expected input/output formats.
 - a single-sample runner that can consume `STALE/outputs/*_MAIN.json` directly
 
 See `cup_mem/README.md` for minimal usage.
+
+`cm2/` provides CM2 (frozen v8): write steps W1–W10 and question steps Q1–Q5, runners for STALE and the
+responsibility scenarios, graders, result tables against CUP-Mem, A-Mem, Mem0 and a plain LLM, and its open issues.
+See `cm2/README.md`.

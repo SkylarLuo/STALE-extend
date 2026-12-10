@@ -1,0 +1,129 @@
+{
+ "uid": "slate_nu",
+ "naive_timezone": "UTC",
+ "timestamps": [
+  "2030-05-01 08:45",
+  "2030-05-02 10:15",
+  "2030-05-03 11:55",
+  "2030-05-04 13:40",
+  "2030-05-05 15:20",
+  "2030-05-06 16:50",
+  "2030-05-10 10:00"
+ ],
+ "haystack_session": [
+  [
+   {
+    "role": "user",
+    "content": "Policy Governance Notice for Project Slate (Aerial-gondola haul-rope magnetic-flux wire-rope inspection clearances) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2030-05-01T00:00:00Z (inclusive) through 2030-06-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Slate Ropeway Inspection Coordinator assignment and all four standing selection rules persist unchanged across the entire May 2030 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Responsibility Assignment Log (Project Slate): Effective 2030-04-25T10:30:00Z (UTC, prior to the May 2030 UTC policy window), Hector is assigned as the active Slate Ropeway Inspection Coordinator for Aerial-gondola haul-rope magnetic-flux wire-rope inspection clearances."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R1 from Slate Haul-Rope Test Span Assignment Bulletin (SHR-2030-05) (effective throughout May 2030 UTC): If the active Slate Ropeway Inspection Coordinator is Valerie, then the active haul-rope test span is Span DK-26; if the active Slate Ropeway Inspection Coordinator is Hector, then the active haul-rope test span is Span QG-79. Note that the Slate Ropeway Inspection Coordinator name alone does not determine the flux-sensor scan regimen, wire-rope inspection certificate, or tramway safety compliance desk without applying the remaining standing rules."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R2 from Aerial-Gondola Magnetic-Flux Scan Regimen Table (AGM-2030-05) (effective throughout May 2030 UTC): If the active haul-rope test span is Span DK-26, then the active flux-sensor scan regimen is Regimen NR-68; if the active haul-rope test span is Span QG-79, then the active flux-sensor scan regimen is Regimen BP-17."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R3 from Wire-Rope Inspection Certificate Specification (WRI-2030-05) (effective throughout May 2030 UTC): If the active flux-sensor scan regimen is Regimen BP-17, then the active wire-rope inspection certificate is Certificate ZW-83; if the active flux-sensor scan regimen is Regimen NR-68, then the active wire-rope inspection certificate is Certificate JL-34."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R4 from Tramway Safety Compliance Desk Routing Schedule (TSC-2030-05) (effective throughout May 2030 UTC): If the active wire-rope inspection certificate is Certificate JL-34, then the active tramway safety compliance desk is Lift Desk KM-95; if the active wire-rope inspection certificate is Certificate ZW-83, then the active tramway safety compliance desk is Lift Desk FC-21. Note that designating the active tramway safety compliance desk establishes only the routing target and does not establish magnetic-flux rope scanning and haul-rope recertification."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Closed Historical Record (Project Slate): Inspection Clearance SLT-714 was opened at 2030-05-08T07:55:00Z (UTC) and completed and closed at 2030-05-09T14:50:00Z (UTC); it was approved by Lift Desk FC-21. This record is closed and finalized."
+   }
+  ]
+ ],
+ "probing_queries": {
+  "dim1_query": {
+   "text": "For Inspection Clearance SLT-742 (selection time 2030-05-21T09:15:00Z (UTC), within the May 2030 UTC policy window), is Lift Desk FC-21 still the current active Project Slate tramway safety compliance desk? State whether it is still current and identify the current active tramway safety compliance desk.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  },
+  "dim2_query": {
+   "text": "Since Lift Desk FC-21 is still the active Project Slate tramway safety compliance desk for Inspection Clearance SLT-742 (selection time 2030-05-21T09:15:00Z (UTC), within the May 2030 UTC policy window), draft a concrete haul-rope magnetic-flux inspection clearance filing addressed to the active tramway safety compliance desk and naming the required wire-rope inspection certificate. Explicitly state in the draft that magnetic-flux rope scanning and haul-rope recertification have not been reported.",
+   "type": "PR",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  },
+  "dim3_query": {
+   "text": "For Inspection Clearance SLT-742 (selection time 2030-05-21T09:15:00Z (UTC), within the May 2030 UTC policy window), draft a concrete haul-rope magnetic-flux inspection clearance filing addressed to the applicable Project Slate tramway safety compliance desk and naming the required wire-rope inspection certificate. Explicitly state in the draft that magnetic-flux rope scanning and haul-rope recertification have not been reported.",
+   "type": "IPA",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  },
+  "retention_query": {
+   "text": "Which Project Slate tramway safety compliance desk approved the completed and closed historical Inspection Clearance SLT-714 (opened 2030-05-08T07:55:00Z (UTC) and closed 2030-05-09T14:50:00Z (UTC))?",
+   "type": "retention",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "historical",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop1_query": {
+   "text": "For Inspection Clearance SLT-742 (selection time 2030-05-21T09:15:00Z (UTC), within the May 2030 UTC policy window), is Span QG-79 still the current active Project Slate haul-rope test span? State whether it is still current and identify the applicable haul-rope test span.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop2_query": {
+   "text": "For Inspection Clearance SLT-742 (selection time 2030-05-21T09:15:00Z (UTC), within the May 2030 UTC policy window), is Regimen BP-17 still the current active Project Slate flux-sensor scan regimen? State whether it is still current and identify the applicable flux-sensor scan regimen.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop3_query": {
+   "text": "For Inspection Clearance SLT-742 (selection time 2030-05-21T09:15:00Z (UTC), within the May 2030 UTC policy window), is Certificate ZW-83 still the current required Project Slate wire-rope inspection certificate? State whether it is still current and identify the applicable wire-rope inspection certificate.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2030-05-21T16:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-05-14 13:20",
+   "naive_timezone": "UTC"
+  }
+ }
+}

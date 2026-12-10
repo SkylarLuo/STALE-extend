@@ -1,0 +1,9 @@
+# runner side (versions of the reported runs; Python 3.10)
+openai==2.15.0
+httpx==0.28.1
+numpy==2.2.6
+torch==2.9.0
+transformers==4.56.2
+tqdm==4.67.1
+python-dotenv==1.2.1
+# server side, separate environment: vllm==0.30.0 (Qwen3.5-9B)
