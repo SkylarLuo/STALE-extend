@@ -84,5 +84,5 @@ See `STALE/README.md` for commands and expected input/output formats.
 See `cup_mem/README.md` for minimal usage.
 
 `cm2/` provides CM2 (frozen v8): write steps W1–W10 and question steps Q1–Q5, runners for STALE and the
-responsibility scenarios, graders, result tables against CUP-Mem, A-Mem, Mem0 and a plain LLM, and its open issues.
+responsibility scenarios, graders, result tables against CUP-Mem, A-Mem, Mem0, LightMem and a plain LLM, and its open issues.
 See `cm2/README.md`.
