@@ -28,6 +28,7 @@ developing CM2):
 | CUP-Mem (original, from the STALE paper) | 82 | 82 | 54 | 73 | 26 | 75 / 28 |
 | A-Mem | 32 | 5 | 44 | 27 | 24 | 27 / 24 |
 | Mem0 | 52 | 33 | 48 | 44 | 29 | 42 / 25 |
+| LightMem | 44 | 16 | 32 | 31 | 25 | 28 / 25 |
 | **CM2** | 70 | 69 | 70 | **70** | **55** | **72 / 57** |
 
 **Responsibility scenarios, held-out** (26 scenarios with ten distractor sessions, 364 probes per system; strict
@@ -39,11 +40,12 @@ pass %; *updated* = a handoff happened, *no-update* = the same history without i
 | CUP-Mem (original) | 12 | 0 | 0 | 7 | 13 | 0 | 0 | 8 |
 | A-Mem | 98 | 8 | 50 | 79 | 85 | 92 | 62 | 85 |
 | Mem0 | 0 | 0 | 0 | 0 | 0 | 46 | 0 | 7 |
+| LightMem | 0 | 0 | 0 | 0 | 0 | 50 | 0 | 7 |
 | **CM2** | 75 | **35** | **73** | 72 | 79 | **100** | 65 | 83 |
 
 The baselines from the scenario release (append-only, latest-fact, evidence review, review off) are in
-`results/tables.md`. A-Mem and Mem0 were run with their own library code, answering with STALE's plain prompt over
-their top 10 memories; the runner for them is not part of this folder.
+`results/tables.md`. A-Mem, Mem0 and LightMem were run with their own library code, answering with STALE's plain prompt over
+their top 10 memories (top 20 for LightMem, as in its own script); the runner for them is not part of this folder.
 
 Known weaknesses: in 15 of 80 STALE units the old fact was said in passing inside a request and never stored; the
 write-side judge sometimes marks a conditional rule as stale although only the fact it tests changed (see
