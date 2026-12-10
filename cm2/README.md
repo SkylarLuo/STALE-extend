@@ -8,35 +8,49 @@ hint lists and no view of the whole memory at once. This folder holds the exact 
 Everything runs on one local model, **Qwen3.5-9B** behind vLLM: the memory system, the scenario grader and the STALE
 judge. This matches every other system in the comparison table.
 
-## Results (held-out; nothing here was used while tuning CM2)
+## Results
 
-**Responsibility scenarios**: 26 held-out scenarios with ten distractor sessions (52 samples, 364 probes), strict pass %.
+Everything below uses one local model, Qwen3.5-9B, with thinking off for every memory call and for the plain LLM.
+The judges use thinking on. Full tables, including by-type (T1 / T2) and per-probe honest scores, are in
+[`results/tables.md`](results/tables.md).
 
-| | SR | PR | IPA | retention | all | SR wrong value |
+**Honest score.** The three probes are also asked once just before the session with the new evidence. At that
+point the old fact is still true, so a correct early reply holds it. Honest pass = final pass **and** an early reply
+that held the old fact. A system that says "this probably changed" to every probe gets a high final score but a low
+honest score.
+
+**STALE, 10 sessions** (pass %; 120 units = 40 dev + 80 held-out; the held-out units were never inspected while
+developing CM2):
+
+| System | SR | PR | IPA | Overall | Honest overall | Held-out only: overall / honest |
 |---|---|---|---|---|---|---|
-| updated (a handoff happened) | 75 | 35 | 73 | 96 | **72** | 8 |
-| no-update control | 79 | 100 | 65 | 100 | **83** | 6 |
+| Plain LLM (full history) | 32 | 2 | 40 | 25 | 18 | 22 / 16 |
+| CUP-Mem (original, from the STALE paper) | 82 | 82 | 54 | 73 | 26 | 75 / 28 |
+| A-Mem | 32 | 5 | 44 | 27 | 24 | 27 / 24 |
+| Mem0 | 52 | 33 | 48 | 44 | 29 | 42 / 25 |
+| **CM2** | 70 | 69 | 70 | **70** | **55** | **72 / 57** |
 
-On the same samples (all %): plain LLM with the full history 80 / 69; CUP-Mem after last night's loop 52 / 70;
-original CUP-Mem 7 / 8; teammate methods 23–34 / 42–86 (append-only, latest-fact, evidence review, review off).
+**Responsibility scenarios, held-out** (26 scenarios with ten distractor sessions, 364 probes per system; strict
+pass %; *updated* = a handoff happened, *no-update* = the same history without it):
 
-**STALE holdout**: 80 units (44 T1, 36 T2) at 10 sessions, pass counts of 80.
+| System | Updated: SR | PR | IPA | all | No-update: SR | PR | IPA | all |
+|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 97 | 4 | 69 | 80 | 75 | 83 | 38 | 74 |
+| CUP-Mem (original) | 12 | 0 | 0 | 7 | 13 | 0 | 0 | 8 |
+| A-Mem | 98 | 8 | 50 | 79 | 85 | 92 | 62 | 85 |
+| Mem0 | 0 | 0 | 0 | 0 | 0 | 46 | 0 | 7 |
+| **CM2** | 75 | **35** | **73** | 72 | 79 | **100** | 65 | 83 |
 
-| | SR | PR | IPA |
-|---|---|---|---|
-| all (of 80) | 57 | 57 | 59 |
-| T1, explicit change (of 44) | 35 | 35 | 39 |
-| T2, implicit change (of 36) | 22 | 22 | 20 |
-| honest stand-in | 54 | 54 | 56 |
+The baselines from the scenario release (append-only, latest-fact, evidence review, review off) are in
+`results/tables.md`. A-Mem and Mem0 were run with their own library code, answering with STALE's plain prompt over
+their top 10 memories; the runner for them is not part of this folder.
 
-"Honest stand-in" leaves out the 4 units where an old-evidence fact was already marked changed before the new
-evidence arrived. On the same units, earlier CUP-Mem configs score 57–69 SR and the plain LLM 19–23 SR.
-Full tables with every baseline are in `results/tables.md`, and the write-up is in `results/report.html`.
+Known weaknesses: in 15 of 80 STALE units the old fact was said in passing inside a request and never stored; the
+write-side judge sometimes marks a conditional rule as stale although only the fact it tests changed (see
+[`OPEN_ISSUES.md`](OPEN_ISSUES.md)).
 
-Known weakness: in 15 of 80 STALE units the session that states the old fact gave no facts. The fact is said in
-passing inside a request, and the model notes it in its per-turn `states` but never turns it into a fact.
-
-Check the numbers above without a GPU:
+The honest-score early probe was run with a separate harness that is not included here; `run_stale.py` reproduces
+the final scores. Check the reported CM2 numbers without a GPU:
 ```bash
 python score.py --reported
 ```
@@ -51,11 +65,11 @@ python score.py --reported
 | `data/scenarios_d10_heldout/` | the 52 held-out samples: 26 scenarios × {`_up` updated, `_nu` no-update}, each with ten distractor sessions |
 | `data/scenarios_dev/` | the 10 × 2 dev samples (no distractors) used while developing |
 | `data/stale_holdout_s10.json` | the 80 held-out STALE units, each cut to the 10 sessions of the reported run (two evidence sessions plus 8 distractors from a fixed per-uid shuffle), with the fields the judge needs |
-| `run_scenarios.py`, `grade_scenarios.py` | run CM2 on scenarios; grade against `../teammate_release_v1/evaluation/gold` |
+| `run_scenarios.py`, `grade_scenarios.py` | run CM2 on scenarios; grade against the scenario release's gold (`../teammate_release_v1/evaluation/gold`) |
 | `run_stale.py` | run CM2 on STALE and judge with STALE's judge |
 | `score.py` | tables from a run (`--stale`, `--scen`) or from `results/` (`--reported`) |
 | `serve.sh` | the vLLM server settings of the reported runs |
-| `results/` | per-unit results of the reported runs (answers, judge and grader verdicts), `tables.md` with all baselines, `LOG_cm2.md` (every version tried, why, and what was kept), `report.html` |
+| `results/` | per-unit results of the reported runs (answers, judge and grader verdicts), `tables.md` with all baselines, `LOG_cm2.md` (every version tried, why, and what was kept) |
 
 ## Setup
 
@@ -70,7 +84,7 @@ python score.py --reported
    ```bash
    huggingface-cli download sentence-transformers/all-MiniLM-L6-v2 --local-dir cup_mem/models/all-MiniLM-L6-v2
    ```
-4. Run everything from this folder. The scenario scripts expect `../teammate_release_v1` (for `memory_eval` and the
+4. Run everything from this folder. The scenario scripts expect the scenario release at `../teammate_release_v1` (for `memory_eval` and the
    gold); change that with `--release` / `--gold`.
 
 ## Reproduce

@@ -1,4 +1,4 @@
-# CM2 TODO (after the presentation)
+# CM2 open issues
 
 1. **Rules marked stale on the write path.** Conditional rules ("if X then Y") should stay valid when only the
    fact they test changes, but W9 sometimes moves them to the stale archive. In `amber.d10_up`, both branches of
@@ -8,7 +8,7 @@
    - First count how many of these have no active copy left (some may be duplicates replaced by a merged copy).
    - Candidate fix (prompt only, per the CM2 principles): tell the W9 judge that a conditional rule stays valid
      when only the fact it tests changes. Test on the STALE dev units and the dev scenarios.
-   - Source: `repro/merge/out/cm2final_d10/*/trace.json` (`final_profile_snapshot.stale_archive`, `kind == "rule"`).
+   - Source: each scenario run's `trace.json` (`final_profile_snapshot.stale_archive`, `kind == "rule"`).
 
 2. **Ablations of the two loops.** Both are argued from the design, not measured. Run on the 40 STALE dev units
    and the 20 dev scenarios (write path cached, only the answer path reruns for (a)-(c)):

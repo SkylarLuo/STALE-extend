@@ -1,4 +1,4 @@
-# Grade CM2's scenario answers against the teammate's gold (teammate_release_v1/evaluation/gold), with the same
+# Grade CM2's scenario answers against the scenario release's gold (teammate_release_v1/evaluation/gold), with the same
 # Qwen3.5-9B thinking grader and strict rule used for every system in the results table:
 #   SR / retention pass on belief; PR / IPA need belief AND action (the requested draft, correctly addressed).
 #   Also flags wrong_value_endorsed: the other variant's value presented as current.

@@ -61,7 +61,7 @@ answered. The stage where most failures first break is the one to change next.
 - until ~03:00: dev iterations (v8 and at most one or two more), both benchmarks each.
 - ~03:00: freeze the best version (package `cm2final`) and run the formal tests, comparable to `merge/out/loop_final.md`:
   scenarios = 26 held-out d10 scenarios (`merge/inputs/scen10_rest`, 52 samples; baselines: plain LLM, original
-  CUP-Mem, report config, night-loop config, teammate methods), STALE = 80-unit holdout (`loop/uids_hold.json`) at 10 sessions.
+  CUP-Mem, report config, night-loop config, scenario-release baselines), STALE = 80-unit holdout (`loop/uids_hold.json`) at 10 sessions.
 - grade, then write the shareable report by ~10:30. GPUs: 8697951/8697956 until ~07:37, 8701571/8701572 07:38-11:00;
   released as soon as the work is done.
 
@@ -83,6 +83,6 @@ each `states` statement into a fact. Not fixed on the holdout (it would no longe
 
 ## Formal scenarios (cm2final = v8; 26 held-out d10 scenarios, 52 samples, all 182+182 probes graded; done 05:57)
 all-probe strict pass: updated 72 (SR 75, PR 35, IPA 73, retention 96; SR wrong 8), no-update 83 (79/100/65/100; SR wrong 6).
-Night loop 52 / 70, plain LLM 80 / 69, best teammate 34 / 86. Tables: `dev/formal_cm2final.md` (`dev/report_cm2.py`).
+Night loop 52 / 70, plain LLM 80 / 69, best scenario-release baseline 34 / 86. Tables: `dev/formal_cm2final.md` (`dev/report_cm2.py`).
 STALE honest stand-in (`dev/early_cm2.py`): old fact marked changed before the new evidence in 4/80 units -> 54/54/56.
 Report page: https://claude.ai/artifact/6CkUKYx6xctvV1V9MCFxfq

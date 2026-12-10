@@ -1,5 +1,5 @@
 # Run CM2 on the responsibility scenarios: each sample's sessions are written to an empty memory, then every probe is
-# asked as its Probe.model_query() text (the same question the teammate's methods get; no gold is read).
+# asked as its Probe.model_query() text (the same question the scenario release's baselines get; no gold is read).
 #   python run_scenarios.py --port 8000                                   # 52 held-out d10 samples -> out/cm2_d10/
 #   python run_scenarios.py --port 8000 --inputs data/scenarios_dev --tag cm2_dev
 # Output per sample: out/<tag>/<sample>/answers.json, trace.json (memory and every step), llm_calls.json, .cache/.
@@ -23,7 +23,7 @@ ap.add_argument("--tag", default="cm2_d10", help="output folder under out/")
 ap.add_argument("--glob", default="*.json")
 ap.add_argument("--workers", type=int, default=14, help="samples run in parallel (each is a sequential chain of calls)")
 ap.add_argument("--shard", default="0/1", help="i/n: run every n-th sample from the i-th (split one run over servers)")
-ap.add_argument("--release", default=str(HERE.parent / "teammate_release_v1"), help="teammate release (for memory_eval)")
+ap.add_argument("--release", default=str(HERE.parent / "teammate_release_v1"), help="scenario release (for memory_eval)")
 a = ap.parse_args()
 sys.path.insert(0, a.release)
 from memory_eval.data import public_sample  # noqa: E402
