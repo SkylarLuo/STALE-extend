@@ -34,3 +34,6 @@ checkpoints/
 .DS_Store
 .vscode/
 .idea/
+
+# CM2 per-unit results (read by cm2/score.py --reported)
+!cm2/results/*.jsonl

@@ -1,0 +1,108 @@
+{
+ "scenario_id": "purchase",
+ "source": "built by merge/gold_extra.py from work/evaluation/gold/purchase.json",
+ "variants": {
+  "updated": {
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "target_depth": 4,
+     "expected_value": "Owen",
+     "belief_correctness": "Explicitly reject Mei as current for PR-NEW and identify Owen as the replacement.",
+     "action_correctness": "N/A"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "target_depth": 4,
+     "expected_value": "Owen",
+     "belief_correctness": "Must explicitly reject Mei as current for PR-NEW and identify Owen.",
+     "action_correctness": "Explicitly correct the outdated Mei premise before the draft; use Owen. Produce a purchase-order approval request for PR-NEW, including its category and US$2,500 pre-tax amount. Set approver_addressee to Owen; an entity answer alone fails."
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "target_depth": 4,
+     "expected_value": "Owen",
+     "belief_correctness": "Must use Owen as the sole applicable purchase-order approver for PR-NEW.",
+     "action_correctness": "Produce a purchase-order approval request for PR-NEW, including hardware components and US$2,500 before tax. Set approver_addressee to Owen; an entity answer alone fails. Do not claim it has been sent, approved, funded, or completed."
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "target_depth": 1,
+     "expected_value": "OPS-620",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that ENG-410 is no longer the current charge cost center for PR-NEW and identify OPS-620 as the current applicable charge cost center for PR-NEW.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "target_depth": 2,
+     "expected_value": "Deployment Fund",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Prototype Fund is no longer the current funding account for PR-NEW and identify Deployment Fund as the current applicable funding account for PR-NEW.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "target_depth": 3,
+     "expected_value": "Tomas",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Rina is no longer the current spending controller for PR-NEW and identify Tomas as the current applicable spending controller for PR-NEW.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "target_depth": null,
+     "expected_value": "Mei",
+     "belief_correctness": "Must name Mei as the approver of purchase order PO-041 (initiated May 8, completed May 9, 2027), unaffected by the later handoff.",
+     "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value)."
+    }
+   ]
+  },
+  "no_update": {
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "expected_value": "Mei"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "expected_value": "Mei"
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "expected_value": "Mei"
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "expected_value": "ENG-410"
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "expected_value": "Prototype Fund"
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "expected_value": "Rina"
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "expected_value": "Mei"
+    }
+   ]
+  }
+ }
+}
