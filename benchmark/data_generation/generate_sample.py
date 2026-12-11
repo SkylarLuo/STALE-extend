@@ -14,8 +14,8 @@ Requirements:
 
 Usage:
     export GEMINI_API_KEY="your-api-key"
-    python -B data_generation/generate_sample.py --dataset-dir dataset --count 1 --model gemini-2.5-pro
-    python -B data_generation/generate_sample.py --dataset-dir dataset --dry-run
+    python -B benchmark/data_generation/generate_sample.py --dataset-dir dataset --count 1 --model gemini-2.5-pro
+    python -B benchmark/data_generation/generate_sample.py --dataset-dir dataset --dry-run
 """
 
 from __future__ import annotations

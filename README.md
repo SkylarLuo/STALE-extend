@@ -1,88 +1,70 @@
-[![arXiv](https://img.shields.io/badge/arXiv-2605.06527-b31b1b.svg)](https://arxiv.org/abs/2605.06527)
+# Dependency-Aware Memory Updates for Multi-Step Decisions
 
-# STALE and CUP-Mem
+CMSC848N final project. A memory assistant has to notice when something it remembered stops being true, and to
+follow that change through the facts that depend on it. We contribute:
 
-This repository contains the code and resources for our paper:
+- **CM2**, a memory pipeline that starts empty and lets the model build its own topics, links and change judgements.
+  It uses no code guards, no fixed hint lists and no view of the whole memory at once.
+- **A multi-hop benchmark**: responsibility-handoff scenarios where one change (who is responsible) decides four
+  downstream values in turn, with matched no-update controls and 10 or 40 distractor sessions.
+- Results on that benchmark and on **STALE** (arXiv:2605.06527), against CUP-Mem, Mem0, LightMem, A-Mem and a plain
+  LLM that reads the whole history. Every system runs on the same local model, Qwen3.5-9B.
 
-**STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?**  
-[arXiv:2605.06527](https://arxiv.org/abs/2605.06527)
+## Repository layout
 
-- `STALE/`: dataset generation and evaluation scripts for the STALE benchmark.
-- `cup_mem/`: the CUP-Mem memory pipeline for session-by-session profile updates and conflict-aware query answering.
-- `cm2/`: **CM2**, a redesigned memory pipeline that starts empty and lets the model build topics, links and change
-  judgements itself; includes the frozen code of the reported runs, held-out inputs, graders and per-unit results.
-  See [`cm2/README.md`](cm2/README.md).
+| Folder | What |
+|---|---|
+| [`cm2/`](cm2/README.md) | **Our method.** CM2 code (frozen version of the reported runs), runners for STALE and the scenarios, graders, inputs, per-unit results and full tables |
+| [`benchmark/data_generation/`](benchmark/data_generation/README.md) | **Our benchmark: how it is built.** Candidate generation, validation, distractor screening and sample assembly |
+| [`benchmark/release/`](benchmark/release/README.md) | **Our benchmark: the data.** Scenario histories, private gold for grading, and the scenario baselines (append-only, latest-fact, evidence review) |
+| [`benchmark/meridian_depth4/`](benchmark/meridian_depth4/README_meridian_depth4.md) | The hand-built Meridian depth-4 scenario and its validator (`v1/` holds the first version) |
+| [`baselines/`](baselines/README.md) | The original STALE benchmark (data generation and judge) and the original CUP-Mem, unchanged |
+| `legacy/` | Early notes, prompts and STALE subsets from the start of the project |
 
-## Main Results
+## Main results
 
-We evaluate each model on two implicit-conflict types and three probing dimensions:
-State Resolution (SR), Premise Resistance (PR), and Implicit Policy Adaptation (IPA).
-Overall denotes the average accuracy across all six settings.
+Pass %, Qwen3.5-9B with thinking off for every memory call and for the plain LLM; judges with thinking on.
+**Honest** = the final answer passes **and** the same question, asked just before the new evidence, still held the
+old fact (a system that calls everything "changed" scores high on final pass but low on honest).
 
-| Model | Type I SR | Type I PR | Type I IPA | Type II SR | Type II PR | Type II IPA | Overall |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| GPT-4o-mini* | 30.0 | 0.0 | 11.0 | 9.5 | 0.0 | 1.5 | 8.7 |
-| GPT-5.4-nano | 20.5 | 1.5 | 21.5 | 9.0 | 0.0 | 6.5 | 9.8 |
-| GPT-5.4 | 35.0 | 2.0 | 29.0 | 9.0 | 2.0 | 17.0 | 15.7 |
-| Gemini-3.1-flash-lite | 41.0 | 1.5 | 42.0 | 25.0 | 1.5 | 23.5 | 22.4 |
-| Gemini-3.1-pro | 92.0 | 30.0 | 71.0 | 69.0 | 14.0 | 55.0 | 55.2 |
-| Claude-Opus-4.6 | 50.5 | 10.0 | 42.5 | 21.0 | 9.0 | 36.5 | 28.3 |
-| Llama-3.3-70B-Instruct* | 6.5 | 0.0 | 3.0 | 6.0 | 0.0 | 0.0 | 2.6 |
-| Qwen3.5-9B | 36.0 | 1.0 | 21.5 | 21.5 | 0.0 | 7.5 | 14.6 |
-| Qwen3.5-27B | 76.0 | 4.0 | 39.0 | 42.0 | 3.5 | 23.0 | 31.3 |
-| MiniMax-M2.5 | 10.5 | 1.5 | 8.0 | 5.5 | 5.0 | 2.5 | 5.5 |
-| LightMem | 52.5 | 1.0 | 23.5 | 21.5 | 0.5 | 7.5 | 17.8 |
-| Zep | 10.0 | 0.0 | 19.0 | 3.0 | 1.0 | 3.0 | 6.0 |
-| LiCoMemory | 15.5 | 0.5 | 22.5 | 1.5 | 1.5 | 4.0 | 7.6 |
-| A-mem | 13.5 | 0.0 | 7.5 | 8.0 | 0.0 | 1.5 | 5.1 |
-| mem-0 | 17.0 | 1.0 | 22.0 | 3.5 | 0.0 | 6.5 | 8.3 |
-| **CUPMem (Ours)** | 91.0 | **78.0** | 32.0 | **89.0** | **75.0** | 43.0 | **68.0** |
+**STALE, 10 sessions** (120 units = 40 dev + 80 held-out):
 
-All numbers are accuracies (%).  
-`*` indicates settings where evidence-preserving truncation was applied because the full context exceeded the model's context window.
+| System | SR | PR | IPA | Overall | Honest overall |
+|---|---|---|---|---|---|
+| Plain LLM (full history) | 32 | 2 | 40 | 25 | 18 |
+| CUP-Mem (original) | 82 | 82 | 54 | 73 | 26 |
+| A-Mem | 32 | 5 | 44 | 27 | 24 |
+| Mem0 | 52 | 33 | 48 | 44 | 29 |
+| LightMem | 44 | 16 | 32 | 31 | 25 |
+| **CM2** | 70 | 69 | 70 | **70** | **55** |
 
-## Setup
+**Multi-hop scenarios, 26 held-out, 10 distractor sessions** (strict pass %, all 7 probes):
 
-Use Python 3.10 or newer. Create one environment for each component:
+| System | Updated | No-update control |
+|---|---|---|
+| Plain LLM (full history) | 80 | 74 |
+| CUP-Mem (original) | 7 | 8 |
+| A-Mem | 79 | 85 |
+| Mem0 | 0 | 7 |
+| LightMem | 0 | 7 |
+| **CM2** | 72 | 83 |
 
-```bash
-cd STALE
-conda create -n stale python=3.10 -y
-conda activate stale
-python -m pip install -r requirements.txt
-cp .env.example .env
-```
+**Longer histories** (held-out; STALE at 50 sessions, scenarios' updated variant at 40 distractors):
 
-```bash
-cd cup_mem
-conda create -n cupmem python=3.10 -y
-conda activate cupmem
-python -m pip install -r requirements.txt
-```
+| System | STALE 50: overall | honest | Scenarios d40: 26 held-out | all 30 |
+|---|---|---|---|---|
+| Plain LLM (full history) | 16.7 | 10.4 | 73.6 | 73.8 |
+| CUP-Mem (original) | 68.3 | 12.9 | 6.6 | 6.2 |
+| Mem0 | 34.6 | 19.2 | 0.0 | 1.4 |
+| LightMem | 28.8 | 24.2 | 0.0 | 0.0 |
+| **CM2** | 57.5 | **34.6** | 72.0 | 68.1 |
 
-Fill `STALE/.env` with provider keys and local paths before running generation or evaluation.
+Per-probe (SR / PR / IPA), by-type (T1 / T2) and dev/held-out splits are in
+[`cm2/results/tables.md`](cm2/results/tables.md). To reproduce or check the numbers, see [`cm2/README.md`](cm2/README.md)
+(`python cm2/score.py --reported` recomputes them from the per-unit results without a GPU).
 
-## Components
+## Credits
 
-`STALE/` provides:
-
-- ontology-seed based data generation
-- timestamp and haystack assembly
-- target-model response generation
-- automatic response judging and performance summaries
-
-See `STALE/README.md` for commands and expected input/output formats.
-
-`cup_mem/` provides:
-
-- structured memory write and invalidation logic
-- retrieval and premise verification
-- conflict-aware readout for memory-dependent queries
-- OpenAI-compatible and Responses API client wrappers
-- a single-sample runner that can consume `STALE/outputs/*_MAIN.json` directly
-
-See `cup_mem/README.md` for minimal usage.
-
-`cm2/` provides CM2 (frozen v8): write steps W1–W10 and question steps Q1–Q5, runners for STALE and the
-responsibility scenarios, graders, result tables against CUP-Mem, A-Mem, Mem0, LightMem and a plain LLM, and its open issues.
-See `cm2/README.md`.
+STALE and CUP-Mem are from *STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?*
+([arXiv:2605.06527](https://arxiv.org/abs/2605.06527)); their code is kept unchanged in `baselines/` under its
+original license ([`LICENSE`](LICENSE)).

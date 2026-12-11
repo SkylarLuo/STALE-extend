@@ -7,7 +7,7 @@
 # The no_update variant only carries the old values (grade_scen uses them as the "wrong" value for the updated variant).
 import json
 from pathlib import Path
-M = Path(__file__).resolve().parent; G = M.parents[2] / 'teammate_release_v1' / 'evaluation' / 'gold'; OUT = M  # run from anywhere: python data/gold_extra/build_gold_extra.py
+M = Path(__file__).resolve().parent; G = M.parents[2] / 'benchmark' / 'release' / 'evaluation' / 'gold'; OUT = M  # run from anywhere: python data/gold_extra/build_gold_extra.py
 NA_SR = 'N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion).'
 NA_RET = 'N/A (historical retention probe; must not rewrite historical record to post-handoff value).'
 

@@ -1,7 +1,7 @@
 """Build one public JSON per updated/no-update history, with embedded probes.
 
 Example from the workspace root:
-    python -B data_generation/build_samples.py --scenarios memory_eval/datasets_from_gemini --pool screened.json --count 10 --output prepared_d10
+    python -B benchmark/data_generation/build_samples.py --scenarios memory_eval/datasets_from_gemini --pool screened.json --count 10 --output prepared_d10
 
 Pass multiple pool files in order if needed. The builder takes the first N
 screened conversations and shuffles them once. It inserts them into the updated
