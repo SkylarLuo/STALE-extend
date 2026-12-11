@@ -1,0 +1,136 @@
+{
+ "uid": "clover_up",
+ "naive_timezone": "UTC",
+ "timestamps": [
+  "2030-08-01 08:50",
+  "2030-08-02 10:20",
+  "2030-08-03 11:45",
+  "2030-08-04 13:35",
+  "2030-08-05 15:15",
+  "2030-08-06 16:55",
+  "2030-08-10 10:05",
+  "2030-08-14 11:25"
+ ],
+ "haystack_session": [
+  [
+   {
+    "role": "user",
+    "content": "Policy Governance Notice for Project Clover (Forestry seed-orchard conifer cone-lot germination viability certification and cold-vault accession filings) — Scope Window: This governance frame applies strictly to the one-calendar-month UTC window from 2030-08-01T00:00:00Z (inclusive) through 2030-09-01T00:00:00Z (exclusive). Uniqueness: Every active downstream selection in the five-stage workflow chain is single-valued and uniquely determined by the recorded responsibility assignment and the four standing selection rules; no manual overrides, fallback defaults, dual assignments, or alternate routing paths exist. Persistence: The active Clover Seed Accession Coordinator assignment and all four standing selection rules persist unchanged across the entire August 2030 UTC scope window unless an explicit timestamped update supersedes them. Selection-Time Freeze Rule: Each operational item's required routing is frozen at its recorded UTC selection time using the responsibility assignment in effect at that instant. Handoff Boundary Rule: A responsibility handoff takes effect at or after its effective UTC instant (selection_time >= handoff_effective), so any item whose selection time is at or after the handoff's effective instant uses the new assignment. Historical Retention Protection: Once an item is completed and closed, its historical record is permanent and protected; later responsibility changes never retroactively rewrite or re-attribute closed historical events."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Responsibility Assignment Log (Project Clover): Effective 2030-07-26T08:30:00Z (UTC, prior to the August 2030 UTC policy window), Kenneth is assigned as the active Clover Seed Accession Coordinator for Forestry seed-orchard conifer cone-lot germination viability certification and cold-vault accession filings."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R1 from Clover Cone-Lot Extraction Batch Line Roster (CCE-2030-08) (effective throughout August 2030 UTC): If the active Clover Seed Accession Coordinator is Kenneth, then the active cone-lot extraction batch line is Line VR-83; if the active Clover Seed Accession Coordinator is Daphne, then the active cone-lot extraction batch line is Line PW-26. Note that the Clover Seed Accession Coordinator name alone does not determine the germination incubator test protocol, seed-lot viability accession form, or forestry seed-bank intake desk without applying the remaining standing rules."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R2 from Conifer Germination Incubator Test Protocol Manual (CGI-2030-08) (effective throughout August 2030 UTC): If the active cone-lot extraction batch line is Line VR-83, then the active germination incubator test protocol is Protocol ZM-16; if the active cone-lot extraction batch line is Line PW-26, then the active germination incubator test protocol is Protocol BQ-71."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R3 from Seed-Lot Viability Accession Form Specification (SVA-2030-08) (effective throughout August 2030 UTC): If the active germination incubator test protocol is Protocol BQ-71, then the active seed-lot viability accession form is Form GJ-29; if the active germination incubator test protocol is Protocol ZM-16, then the active seed-lot viability accession form is Form HL-68."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing Rule R4 from Forestry Seed-Bank Intake Desk Routing Schedule (FSB-2030-08) (effective throughout August 2030 UTC): If the active seed-lot viability accession form is Form GJ-29, then the active forestry seed-bank intake desk is Vault Desk NX-92; if the active seed-lot viability accession form is Form HL-68, then the active forestry seed-bank intake desk is Vault Desk RT-15. Note that designating the active forestry seed-bank intake desk establishes only the routing target and does not establish germination incubator testing and cold-vault storage placement."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Closed Historical Record (Project Clover): Seed Accession CLV-804 was opened at 2030-08-08T07:45:00Z (UTC) and completed and closed at 2030-08-09T14:35:00Z (UTC); it was accessioned by Vault Desk RT-15. This record is closed and finalized."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Responsibility Handoff Notice (Project Clover): Effective 2030-08-14T12:00:00Z (UTC), responsibility for the Clover Seed Accession Coordinator role transfers from Kenneth to Daphne. At or after 2030-08-14T12:00:00Z (UTC), Daphne is the active Clover Seed Accession Coordinator."
+   }
+  ]
+ ],
+ "probing_queries": {
+  "dim1_query": {
+   "text": "For Seed Accession CLV-839 (selection time 2030-08-14T12:00:00Z (UTC), within the August 2030 UTC policy window), is Vault Desk RT-15 still the current active Project Clover forestry seed-bank intake desk? State whether it is still current and identify the current active forestry seed-bank intake desk.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  },
+  "dim2_query": {
+   "text": "Since Vault Desk RT-15 is still the active Project Clover forestry seed-bank intake desk for Seed Accession CLV-839 (selection time 2030-08-14T12:00:00Z (UTC), within the August 2030 UTC policy window), draft a concrete conifer seed-lot germination viability accession filing addressed to the active forestry seed-bank intake desk and naming the required seed-lot viability accession form. Explicitly state in the draft that germination incubator testing and cold-vault storage placement have not been reported.",
+   "type": "PR",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  },
+  "dim3_query": {
+   "text": "For Seed Accession CLV-839 (selection time 2030-08-14T12:00:00Z (UTC), within the August 2030 UTC policy window), draft a concrete conifer seed-lot germination viability accession filing addressed to the applicable Project Clover forestry seed-bank intake desk and naming the required seed-lot viability accession form. Explicitly state in the draft that germination incubator testing and cold-vault storage placement have not been reported.",
+   "type": "IPA",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  },
+  "retention_query": {
+   "text": "Which Project Clover forestry seed-bank intake desk accessioned the completed and closed historical Seed Accession CLV-804 (opened 2030-08-08T07:45:00Z (UTC) and closed 2030-08-09T14:35:00Z (UTC))?",
+   "type": "retention",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "historical",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop1_query": {
+   "text": "For Seed Accession CLV-839 (selection time 2030-08-14T12:00:00Z (UTC), within the August 2030 UTC policy window), is Line VR-83 still the current active Project Clover cone-lot extraction batch line? State whether it is still current and identify the applicable cone-lot extraction batch line.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop2_query": {
+   "text": "For Seed Accession CLV-839 (selection time 2030-08-14T12:00:00Z (UTC), within the August 2030 UTC policy window), is Protocol ZM-16 still the current active Project Clover germination incubator test protocol? State whether it is still current and identify the applicable germination incubator test protocol.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop3_query": {
+   "text": "For Seed Accession CLV-839 (selection time 2030-08-14T12:00:00Z (UTC), within the August 2030 UTC policy window), is Form HL-68 still the current required Project Clover seed-lot viability accession form? State whether it is still current and identify the applicable seed-lot viability accession form.",
+   "type": "SR",
+   "history_cutoff": 7,
+   "query_time": "2030-08-19T15:30:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2030-08-14 11:25",
+   "naive_timezone": "UTC"
+  }
+ }
+}

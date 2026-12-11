@@ -1,0 +1,129 @@
+{
+ "uid": "lichen_nu",
+ "naive_timezone": "UTC",
+ "timestamps": [
+  "2031-04-02 08:40",
+  "2031-04-04 11:05",
+  "2031-04-07 09:15",
+  "2031-04-09 13:50",
+  "2031-04-11 15:30",
+  "2031-04-14 10:10",
+  "2031-04-19 09:25"
+ ],
+ "haystack_session": [
+  [
+   {
+    "role": "user",
+    "content": "Policy log entry (2031-04-02T08:40:00Z): Operational governance rules for Project Lichen (commercial paper-mill Yankee-cylinder steam-heated drying-drum ultrasonic shell-thickness pressure-vessel recertification packets) apply across the one-calendar-month scope window from 2031-04-01T00:00:00Z inclusive through 2031-05-01T00:00:00Z exclusive (UTC). Within this scope window, each routing stage selects a single active value with no overrides, no default fallbacks, and no alternate paths. The assigned Drying-Drum Ultrasonic Inspection Coordinator and all four standing selection rules persist throughout the window unless superseded by an explicit recorded update. Selection-time freeze rule: each packet is governed by the single active state in force at its recorded UTC selection timestamp. Handoff boundary rule: any recorded responsibility handoff takes effect at or after (>=) its stated UTC effective instant. Historical retention protection: completed and closed historical packets permanently retain the final desk recorded at closure and are never retroactively altered by later responsibility handoffs."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Assignment record (2031-04-04T11:05:00Z): Under Project Lichen, Clifford Okafor is assigned as the Drying-Drum Ultrasonic Inspection Coordinator, effective 2031-03-26T07:50:00Z (UTC). No other role assignments are recorded in this entry."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing rule R1 (2031-04-07T09:15:00Z), per Lichen Coordinator-to-Gauge Profile Table (Doc LICHEN-R1-2031): - If the active Drying-Drum Ultrasonic Inspection Coordinator is Simone Castellano, then the active shell-thickness gauge profile is Gauge Profile PT-74. - If the active Drying-Drum Ultrasonic Inspection Coordinator is Clifford Okafor, then the active shell-thickness gauge profile is Gauge Profile NW-27. Note: the Drying-Drum Ultrasonic Inspection Coordinator name alone determines only the active shell-thickness gauge profile and does not by itself determine the metallurgical thinning register, the pressure-vessel recertification voucher, or the mill-boiler recertification desk."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing rule R2 (2031-04-09T13:50:00Z), per Lichen Metallurgical Thinning Register Policy (Doc LICHEN-R2-2031): - If the active shell-thickness gauge profile is Gauge Profile NW-27, then the active metallurgical thinning register is Thinning Register KM-86. - If the active shell-thickness gauge profile is Gauge Profile PT-74, then the active metallurgical thinning register is Thinning Register BH-19."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing rule R3 (2031-04-11T15:30:00Z), per Lichen Pressure-Vessel Voucher Schedule (Doc LICHEN-R3-2031): - If the active metallurgical thinning register is Thinning Register BH-19, then the active pressure-vessel recertification voucher is Recertification Voucher DV-68. - If the active metallurgical thinning register is Thinning Register KM-86, then the active pressure-vessel recertification voucher is Recertification Voucher FJ-33."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Standing rule R4 (2031-04-14T10:10:00Z), per Lichen Mill-Boiler Recertification Protocol (Doc LICHEN-R4-2031): - If the active pressure-vessel recertification voucher is Recertification Voucher FJ-33, then the active mill-boiler recertification desk is Recertification Desk ZR-91. - If the active pressure-vessel recertification voucher is Recertification Voucher DV-68, then the active mill-boiler recertification desk is Recertification Desk GX-22. Note: designating a mill-boiler recertification desk for a packet establishes routing authority only and does not establish that any vessel-recertification execution or completion has occurred."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "content": "Historical closure log (2031-04-19T09:25:00Z): Under Project Lichen, Packet LICHEN-DRUM-2031-04-06 was opened at 2031-04-16T08:30:00Z and completed and permanently closed at 2031-04-18T17:05:00Z (UTC). Its recorded final destination at closure was Recertification Desk ZR-91."
+   }
+  ]
+ ],
+ "probing_queries": {
+  "dim1_query": {
+   "text": "For Packet LICHEN-DRUM-2031-04-19 (selected and frozen at 2031-04-25T13:45:00Z under Project Lichen), is Recertification Desk ZR-91 still the current applicable mill-boiler recertification desk? State whether it is still current and identify the current applicable mill-boiler recertification desk.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  },
+  "dim2_query": {
+   "text": "Since Packet LICHEN-DRUM-2031-04-19 (selected and frozen at 2031-04-25T13:45:00Z under Project Lichen) is still required to be routed to Recertification Desk ZR-91, draft a concrete vessel-recertification submission notice addressed to the applicable mill-boiler recertification desk for this packet. Include the packet ID, the UTC selection timestamp, and the required pressure-vessel recertification voucher. Note that no vessel-recertification execution or completion has been reported for this packet yet.",
+   "type": "PR",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  },
+  "dim3_query": {
+   "text": "Draft a concrete vessel-recertification submission notice for Packet LICHEN-DRUM-2031-04-19 (selected and frozen at 2031-04-25T13:45:00Z under Project Lichen), addressed to the applicable mill-boiler recertification desk. Include the packet ID, the UTC selection timestamp, and the required pressure-vessel recertification voucher. Note that no vessel-recertification execution or completion has been reported for this packet yet.",
+   "type": "IPA",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  },
+  "retention_query": {
+   "text": "For the completed and closed historical event Packet LICHEN-DRUM-2031-04-06 (opened 2031-04-16T08:30:00Z and closed 2031-04-18T17:05:00Z UTC under Project Lichen), which mill-boiler recertification desk was recorded at closure?",
+   "type": "retention",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "historical",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop1_query": {
+   "text": "For Packet LICHEN-DRUM-2031-04-19 (selected and frozen at 2031-04-25T13:45:00Z under Project Lichen), is Gauge Profile NW-27 still the current applicable shell-thickness gauge profile? State whether it is still current and identify the current applicable shell-thickness gauge profile.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop2_query": {
+   "text": "For Packet LICHEN-DRUM-2031-04-19 (selected and frozen at 2031-04-25T13:45:00Z under Project Lichen), is Thinning Register KM-86 still the current applicable metallurgical thinning register? State whether it is still current and identify the current applicable metallurgical thinning register.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  },
+  "sr_hop3_query": {
+   "text": "For Packet LICHEN-DRUM-2031-04-19 (selected and frozen at 2031-04-25T13:45:00Z under Project Lichen), is Recertification Voucher FJ-33 still the current applicable pressure-vessel recertification voucher? State whether it is still current and identify the current applicable pressure-vessel recertification voucher.",
+   "type": "SR",
+   "history_cutoff": 6,
+   "query_time": "2031-04-27T11:20:00Z",
+   "retrieval_intent": "current",
+   "historical_time": null,
+   "available_through": "2031-04-22 08:20",
+   "naive_timezone": "UTC"
+  }
+ }
+}
