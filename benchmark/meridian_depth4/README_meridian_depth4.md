@@ -67,22 +67,22 @@ Checklist authorship and the April 20 drill are immutable historical observation
 
 ## Runner audit and offline validation
 
-`STALE/Evaluation/run_target_model.py` uses `format_haystack` to render numbered sessions with `[Time: ...]`, then `build_prompts` to append `probing_queries`. Its evaluation loop ignores the row's `query_time`. All revised probes therefore start naturally with "It is April 23, 2027, at 12:00." (April 26 for the time-shifted variant). Metadata is not the only source of query time.
+`baselines/STALE/Evaluation/run_target_model.py` uses `format_haystack` to render numbered sessions with `[Time: ...]`, then `build_prompts` to append `probing_queries`. Its evaluation loop ignores the row's `query_time`. All revised probes therefore start naturally with "It is April 23, 2027, at 12:00." (April 26 for the time-shifted variant). Metadata is not the only source of query time.
 
 The validator extracts and executes those exact two functions via Python AST, avoiding import-time client construction. It verifies dates and timestamps in the actual resulting prompts, and absence of deleted evidence and hidden gold. It also executes the unchanged CUPMem `SampleRunnerMixin.run_sample` with recording stubs: full sessions, observation timestamps and dated query text are forwarded. This checks the orchestration path only; it does not exercise extraction, retrieval, temporal inference or model readout.
 
 From the repository root:
 
 ```bash
-python meridian_depth4_v2/validate_meridian_depth4.py
+python benchmark/meridian_depth4/validate_meridian_depth4.py
 ```
 
 The validator covers JSON parsing; chronological matching timestamps; old/new indices; original graph/mapping/depth preservation; source-specific evidence support; real counterfactual deletion; answer leakage; retained historical facts; consistent query times and histories; all SR/PR/IPA slots; v1/v2 distinction; per-UID gold joins; and unchanged original/runner/CUPMem files. Ten negative mutation checks verify that common evidence, metadata, date, depth, index and gold corruptions are rejected.
 
-Rebuild deterministically with `python meridian_depth4_v2/build_meridian_depth4.py`, then validate again. Rebuilding checks the original snapshots and protected code hashes. It overwrites generated v2 datasets/gold/manifest, so retain any hand edits before rebuilding. Both scripts need only the Python standard library. On this machine validation used the bundled Python 3.12.14 executable because the `python` alias was unavailable:
+Rebuild deterministically with `python benchmark/meridian_depth4/build_meridian_depth4.py`, then validate again. Rebuilding checks the original snapshots and protected code hashes. It overwrites generated v2 datasets/gold/manifest, so retain any hand edits before rebuilding. Both scripts need only the Python standard library. On this machine validation used the bundled Python 3.12.14 executable because the `python` alias was unavailable:
 
 ```powershell
-& 'C:\Users\skylu\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' meridian_depth4_v2/validate_meridian_depth4.py
+& 'C:\Users\skylu\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' benchmark/meridian_depth4/validate_meridian_depth4.py
 ```
 
 Structural and source-specific checks do **not** constitute independent natural-language logical verification. The resolver explicitly encodes this scenario's source-supported rules and also checks the raw, restricted conversation histories. A fresh independent review remains useful before larger experiments.
@@ -92,7 +92,7 @@ Structural and source-specific checks do **not** constitute independent natural-
 Use the existing configured STALE environment and provider. From the repository root, an example using the Gemini model identifier already documented in this repository is:
 
 ```bash
-python STALE/Evaluation/run_target_model.py --icds-path meridian_depth4_v2/meridian_depth4_depth_grid_evidence_only.json --output-path meridian_depth4_v2/gemini_updated_answers.json --model gemini-3.1-flash-lite --provider GEMINI --concurrency 1
+python baselines/STALE/Evaluation/run_target_model.py --icds-path benchmark/meridian_depth4/meridian_depth4_depth_grid_evidence_only.json --output-path benchmark/meridian_depth4/gemini_updated_answers.json --model gemini-3.1-flash-lite --provider GEMINI --concurrency 1
 ```
 
 This sends 12 requests. Omit `--enable-trim`: its current implementation may drop policy-bearing head or middle sessions and destroy the graph. For a three-request smoke test, use `meridian_depth4_evidence_only.json`. Run controls separately with `meridian_depth4_controls_evidence_only.json`. Switch paths into each variant directory for paired comparisons; use distinct output paths. Provider access and availability were not tested here.
@@ -100,7 +100,7 @@ This sends 12 requests. Omit `--enable-trim`: its current implementation may dro
 Use the existing CUPMem configuration and local embedding model, also from the repository root:
 
 ```bash
-python -m cup_mem.run_cup_mem --data-path meridian_depth4_v2/meridian_depth4_depth_grid_evidence_only.json --sample-index 0 --session-mode full --enable-debug-trace --output-root meridian_depth4_v2/cupmem_runs
+PYTHONPATH=baselines python -m cup_mem.run_cup_mem --data-path benchmark/meridian_depth4/meridian_depth4_depth_grid_evidence_only.json --sample-index 0 --session-mode full --enable-debug-trace --output-root benchmark/meridian_depth4/cupmem_runs
 ```
 
 Indices 0–3 select depths 1–4. Each invocation processes one full history and three queries; it resets memory, so separate depth runs repeat write costs. Use the one-row depth-4 file for an initial smoke test. **Always use `--session-mode full`**; `relevant_only` retains only the old/new pair and omits required policies, schedules and the drill. CUPMem reads its model/endpoint settings from the existing configuration; no memory method or baseline was changed.

@@ -1,9 +1,9 @@
 """Validate one five-file responsibility scenario, with an optional Gemini review.
 
 Examples (from the STALE root):
-    python -B data_generation/validate_sample.py CASE_DIR
-    python -B data_generation/validate_sample.py CASE_DIR --print-review-prompt
-    python -B data_generation/validate_sample.py CASE_DIR --review-result review.json
+    python -B benchmark/data_generation/validate_sample.py CASE_DIR
+    python -B benchmark/data_generation/validate_sample.py CASE_DIR --print-review-prompt
+    python -B benchmark/data_generation/validate_sample.py CASE_DIR --review-result review.json
 
 Only --live-review contacts Gemini. Use --model if generation used a model other
 than the generator's default. The optional reviewer sees private gold and should

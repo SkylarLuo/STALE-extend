@@ -23,7 +23,7 @@ ap.add_argument("--tag", default="cm2_d10", help="output folder under out/")
 ap.add_argument("--glob", default="*.json")
 ap.add_argument("--workers", type=int, default=14, help="samples run in parallel (each is a sequential chain of calls)")
 ap.add_argument("--shard", default="0/1", help="i/n: run every n-th sample from the i-th (split one run over servers)")
-ap.add_argument("--release", default=str(HERE.parent / "teammate_release_v1"), help="scenario release (for memory_eval)")
+ap.add_argument("--release", default=str(HERE.parent / "benchmark" / "release"), help="scenario release (for memory_eval)")
 a = ap.parse_args()
 sys.path.insert(0, a.release)
 from memory_eval.data import public_sample  # noqa: E402

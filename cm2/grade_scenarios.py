@@ -1,10 +1,10 @@
-# Grade CM2's scenario answers against the scenario release's gold (teammate_release_v1/evaluation/gold), with the same
+# Grade CM2's scenario answers against the scenario release's gold (benchmark/release/evaluation/gold), with the same
 # Qwen3.5-9B thinking grader and strict rule used for every system in the results table:
 #   SR / retention pass on belief; PR / IPA need belief AND action (the requested draft, correctly addressed).
 #   Also flags wrong_value_endorsed: the other variant's value presented as current.
 # Only scenarios whose gold lists per-probe expectations for both variants are graded.
 #   python grade_scenarios.py --port 8000 [--tag cm2_d10]      -> out/<tag>/grades.jsonl (cached; rerun grades the rest)
-#   40 distractors, all 30 scenarios: --tag cm2_d40 --gold ../teammate_release_v1/evaluation/gold,data/gold_extra
+#   40 distractors, all 30 scenarios: --tag cm2_d40 --gold ../benchmark/release/evaluation/gold,data/gold_extra
 import argparse
 import json
 import re
@@ -87,7 +87,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, required=True); ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--tag", default="cm2_d10"); ap.add_argument("--workers", type=int, default=16)
-    ap.add_argument("--gold", default=str(HERE.parent / "teammate_release_v1" / "evaluation" / "gold"))
+    ap.add_argument("--gold", default=str(HERE.parent / "benchmark" / "release" / "evaluation" / "gold"))
     a = ap.parse_args()
     out_dir = HERE / "out" / a.tag; cache = out_dir / "grades.jsonl"
     gold = {k: v for g in a.gold.split(",") for k, v in gold_rows(g).items()}  # several dirs: comma-separated

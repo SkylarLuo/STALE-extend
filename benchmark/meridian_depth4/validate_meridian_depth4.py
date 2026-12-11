@@ -16,7 +16,8 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]  # repo root; STALE/ and cup_mem/ are under baselines/, the original files under v1/
+BASE, ORIG = ROOT / "baselines", HERE / "v1"
 P = "meridian_depth4"
 KEYS = {"dim1_query", "dim2_query", "dim3_query"}
 OLD = dict(zip("BCDEF", ["user", "Morgan", "meridian-approve-blue", "West", "Elena"]))
@@ -68,7 +69,7 @@ def resolve_from_history(row, evidence):
 
 
 def prompt_functions():
-    path = ROOT / "STALE/Evaluation/run_target_model.py"
+    path = BASE / "STALE/Evaluation/run_target_model.py"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     names = {"format_haystack", "build_prompts"}
     functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
@@ -84,7 +85,7 @@ def prompt_functions():
 
 def cupmem_dry_run(row):
     # Run the unchanged sample orchestration with recording stubs, not CUPMem inference.
-    path = ROOT / "cup_mem/core/sample_runner.py"
+    path = BASE / "cup_mem/core/sample_runner.py"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "SampleRunnerMixin")
     scope = {name: getattr(typing, name) for name in ("Any", "Callable", "Dict", "List", "Optional")}
@@ -187,9 +188,9 @@ def validate():
     parsed = {str(p.relative_to(HERE)).replace("\\", "/"): load(p) for p in HERE.rglob("*.json")}
     manifest = parsed["manifest.json"]
     for name, expected in manifest["original_sha256"].items():
-        require(sha(HERE / "originals" / name) == expected == sha(ROOT / name), f"Original modified: {name}")
+        require(sha(HERE / "originals" / name) == expected == sha(ORIG / name), f"Original modified: {name}")
     for name, expected in manifest["protected_code_sha256"].items():
-        require(sha(ROOT / name) == expected, f"Protected code changed: {name}")
+        require(sha(BASE / name) == expected, f"Protected code changed: {name}")
     evidence = source_catalog()
     formatter, builder = prompt_functions()
     golds = {v: parsed[path] for v, path in manifest["gold_files"].items()}

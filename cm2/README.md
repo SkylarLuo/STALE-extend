@@ -78,7 +78,7 @@ python score.py --reported
 | Path | What |
 |---|---|
 | `cm2/engine.py`, `cm2/prompts.py` | CM2 itself (frozen v8): memory, write steps W1–W10, question steps Q1–Q5 |
-| `cup_mem/` | the CUP-Mem package CM2 imports (LLM client and embedding retriever), the exact copy used. It differs from `../cup_mem` in the client: server-side JSON mode, per-call cache and I/O log, and a text `response_format` option for the final reply |
+| `cup_mem/` | the CUP-Mem package CM2 imports (LLM client and embedding retriever), the exact copy used. It differs from `../baselines/cup_mem` in the client: server-side JSON mode, per-call cache and I/O log, and a text `response_format` option for the final reply |
 | `STALE/Evaluation/` | STALE's judge (`full_eval_performance.py`), plus env options for a local thinking judge (sampling, timeout). The prompt is unchanged |
 | `data/scenarios_d10_heldout/` | the 52 held-out samples: 26 scenarios × {`_up` updated, `_nu` no-update}, each with ten distractor sessions |
 | `data/scenarios_d40/` | the 30 scenarios (26 held-out + acceptance, field, meridian, purchase), updated variant, each with 40 distractor sessions |
@@ -86,7 +86,7 @@ python score.py --reported
 | `data/stale_holdout_s50.json.gz` | the same 80 held-out STALE units cut to 50 sessions (the S10 cut is nested inside it) |
 | `data/scenarios_dev/` | the 10 × 2 dev samples (no distractors) used while developing |
 | `data/stale_holdout_s10.json` | the 80 held-out STALE units, each cut to the 10 sessions of the reported run (two evidence sessions plus 8 distractors from a fixed per-uid shuffle), with the fields the judge needs |
-| `run_scenarios.py`, `grade_scenarios.py` | run CM2 on scenarios; grade against the scenario release's gold (`../teammate_release_v1/evaluation/gold`) |
+| `run_scenarios.py`, `grade_scenarios.py` | run CM2 on scenarios; grade against the scenario release's gold (`../benchmark/release/evaluation/gold`) |
 | `run_stale.py` | run CM2 on STALE and judge with STALE's judge |
 | `score.py` | tables from a run (`--stale`, `--scen`) or from `results/` (`--reported`) |
 | `serve.sh` | the vLLM server settings of the reported runs |
@@ -105,7 +105,7 @@ python score.py --reported
    ```bash
    huggingface-cli download sentence-transformers/all-MiniLM-L6-v2 --local-dir cup_mem/models/all-MiniLM-L6-v2
    ```
-4. Run everything from this folder. The scenario scripts expect the scenario release at `../teammate_release_v1` (for `memory_eval` and the
+4. Run everything from this folder. The scenario scripts expect the scenario release at `../benchmark/release` (for `memory_eval` and the
    gold); change that with `--release` / `--gold`.
 
 ## Reproduce
@@ -128,7 +128,7 @@ python score.py --stale cm2_hold
 python run_stale.py --port 8000 --data data/stale_holdout_s50.json.gz --tag cm2_s50
 python score.py --stale cm2_s50
 python run_scenarios.py --port 8000 --inputs data/scenarios_d40 --tag cm2_d40
-python grade_scenarios.py --port 8000 --tag cm2_d40 --gold ../teammate_release_v1/evaluation/gold,data/gold_extra
+python grade_scenarios.py --port 8000 --tag cm2_d40 --gold ../benchmark/release/evaluation/gold,data/gold_extra
 python score.py --scen cm2_d40
 ```
 

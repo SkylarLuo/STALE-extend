@@ -1,7 +1,7 @@
 """Prepare distractor screening or export a reviewed pool. Runs offline.
 
 Example (from the workspace root):
-    python -B data_generation/extract_distractors.py --stale stale_subset_5_T1.json --scenarios memory_eval/datasets_from_gemini
+    python -B benchmark/data_generation/extract_distractors.py --stale stale_subset_5_T1.json --scenarios memory_eval/datasets_from_gemini
 
 Send the resulting packet to a reviewer with its reviewer_prompt. Save the
 reviewer's JSON, then repeat the command with --reviews reviews.json --output

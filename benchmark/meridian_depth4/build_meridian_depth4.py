@@ -8,7 +8,8 @@ import uuid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]  # repo root; STALE/ and cup_mem/ are under baselines/, the original files under v1/
+BASE, ORIG = ROOT / "baselines", HERE / "v1"
 PREFIX = "meridian_depth4"
 SOURCE_NAMES = [PREFIX + s for s in (
     "_main.json", "_evidence_only.json", "_depth_grid.json",
@@ -123,7 +124,7 @@ def main():
     originals = HERE / "originals"
     originals.mkdir(exist_ok=True)
     for name in SOURCE_NAMES:
-        src, dst = ROOT / name, originals / name
+        src, dst = ORIG / name, originals / name
         if dst.exists():
             if src.read_bytes() != dst.read_bytes():
                 raise RuntimeError(f"Original changed since snapshot: {name}")
@@ -306,9 +307,9 @@ def main():
             gold["variant_gold_files"] = {v: f"variants/{v}/{PREFIX}_gold.json" for v in VARIANTS if v != "updated"}
         write(out / (PREFIX + "_gold.json"), gold)
 
-    protected = [ROOT / "STALE/Evaluation/run_target_model.py"] + sorted((ROOT / "cup_mem").rglob("*.py"))
+    protected = [BASE / "STALE/Evaluation/run_target_model.py"] + sorted((BASE / "cup_mem").rglob("*.py"))
     manifest_path = HERE / "manifest.json"
-    protected_hashes = {str(p.relative_to(ROOT)).replace("\\", "/"): digest(p) for p in protected}
+    protected_hashes = {str(p.relative_to(BASE)).replace("\\", "/"): digest(p) for p in protected}
     if manifest_path.exists() and read(manifest_path)["protected_code_sha256"] != protected_hashes:
         raise RuntimeError("Protected runner/CUPMem code has changed since the first build.")
     write(manifest_path, {"scenario_id": "MERIDIAN_CHAIN_001", "version": "2.0",
