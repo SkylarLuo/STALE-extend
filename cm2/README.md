@@ -43,6 +43,22 @@ pass %; *updated* = a handoff happened, *no-update* = the same history without i
 | LightMem | 0 | 0 | 0 | 0 | 0 | 50 | 0 | 7 |
 | **CM2** | 75 | **35** | **73** | 72 | 79 | **100** | 65 | 83 |
 
+**Longer histories.** The same held-out sets with many more unrelated sessions. Same model, settings and judges;
+plain LLM with thinking off. The early probe for the honest score was asked the same way as above.
+
+| System | STALE 50 sessions: overall | honest | honest T1 / T2 | Scenarios, 40 distractors (updated, all 7 probes): 26 held-out | all 30 |
+|---|---|---|---|---|---|
+| Plain LLM (full history) | 16.7 | 10.4 | 12.1 / 8.3 | 73.6 | 73.8 |
+| CUP-Mem (original) | 68.3 | 12.9 | 11.4 / 14.8 | 6.6 | 6.2 |
+| Mem0 | 34.6 | 19.2 | 24.2 / 13.0 | 0.0 | 1.4 |
+| LightMem | 28.8 | 24.2 | 25.0 / 23.1 | 0.0 | 0.0 |
+| **CM2** | 57.5 | **34.6** | **43.2 / 24.1** | 72.0 | 68.1 |
+
+From 10 to 50 STALE sessions CM2's honest score falls from 57 to 35 but stays the highest. On the scenarios CM2 is
+unchanged from 10 to 40 distractors (72.0 both), while the plain LLM drops from 80.2 to 73.6. "All 30" adds four early
+scenarios (acceptance, field, meridian, purchase) whose gold was rebuilt into the current format by
+`data/gold_extra/build_gold_extra.py`. Full tables with SR / PR / IPA and T1 / T2 splits are in `results/tables.md`.
+
 The baselines from the scenario release (append-only, latest-fact, evidence review, review off) are in
 `results/tables.md`. A-Mem, Mem0 and LightMem were run with their own library code, answering with STALE's plain prompt over
 their top 10 memories (top 20 for LightMem, as in its own script); the runner for them is not part of this folder.
@@ -65,13 +81,16 @@ python score.py --reported
 | `cup_mem/` | the CUP-Mem package CM2 imports (LLM client and embedding retriever), the exact copy used. It differs from `../cup_mem` in the client: server-side JSON mode, per-call cache and I/O log, and a text `response_format` option for the final reply |
 | `STALE/Evaluation/` | STALE's judge (`full_eval_performance.py`), plus env options for a local thinking judge (sampling, timeout). The prompt is unchanged |
 | `data/scenarios_d10_heldout/` | the 52 held-out samples: 26 scenarios × {`_up` updated, `_nu` no-update}, each with ten distractor sessions |
+| `data/scenarios_d40/` | the 30 scenarios (26 held-out + acceptance, field, meridian, purchase), updated variant, each with 40 distractor sessions |
+| `data/gold_extra/` | gold for those four scenarios in the current format, and the script that rebuilt it from their released gold |
+| `data/stale_holdout_s50.json.gz` | the same 80 held-out STALE units cut to 50 sessions (the S10 cut is nested inside it) |
 | `data/scenarios_dev/` | the 10 × 2 dev samples (no distractors) used while developing |
 | `data/stale_holdout_s10.json` | the 80 held-out STALE units, each cut to the 10 sessions of the reported run (two evidence sessions plus 8 distractors from a fixed per-uid shuffle), with the fields the judge needs |
 | `run_scenarios.py`, `grade_scenarios.py` | run CM2 on scenarios; grade against the scenario release's gold (`../teammate_release_v1/evaluation/gold`) |
 | `run_stale.py` | run CM2 on STALE and judge with STALE's judge |
 | `score.py` | tables from a run (`--stale`, `--scen`) or from `results/` (`--reported`) |
 | `serve.sh` | the vLLM server settings of the reported runs |
-| `results/` | per-unit results of the reported runs (answers, judge and grader verdicts), `tables.md` with all baselines, `LOG_cm2.md` (every version tried, why, and what was kept) |
+| `results/` | per-unit results of the reported runs (answers, judge and grader verdicts; `*_s50*` / `*_d40*` hold all five systems of the longer runs), `tables.md` with all baselines, `LOG_cm2.md` (every version tried, why, and what was kept) |
 
 ## Setup
 
@@ -104,11 +123,19 @@ python score.py --scen cm2_d10
 # STALE holdout: 80 units -> out/cm2_hold/S10/
 python run_stale.py --port 8000
 python score.py --stale cm2_hold
+
+# longer histories: STALE at 50 sessions -> out/cm2_s50/S50/; scenarios at 40 distractors -> out/cm2_d40/
+python run_stale.py --port 8000 --data data/stale_holdout_s50.json.gz --tag cm2_s50
+python score.py --stale cm2_s50
+python run_scenarios.py --port 8000 --inputs data/scenarios_d40 --tag cm2_d40
+python grade_scenarios.py --port 8000 --tag cm2_d40 --gold ../teammate_release_v1/evaluation/gold,data/gold_extra
+python score.py --scen cm2_d40
 ```
 
 Time on 2× A5000: the 52 scenario samples and the 80 STALE units together took about 2.5 h on two such servers,
 with both runs sharing each server. Grading takes a few minutes. All scripts resume: rerunning skips finished
-samples or units, and each sample's `.cache/` replays the calls it already made.
+samples or units, and each sample's `.cache/` replays the calls it already made. The longer runs are much slower, because CM2 makes several calls per session: the 50-session STALE run and the
+40-distractor scenarios ran overnight on three to four such servers.
 
 Expect some run-to-run variation. CM2's calls sample at T=0.7, and the judge and grader sample in thinking mode.
 On STALE, repeated runs of other configs differed by about ±3 units of 80.

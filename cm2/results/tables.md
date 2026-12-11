@@ -172,3 +172,77 @@ STALE dev units were picked to be hard (28 of 40 are units where empty-start CUP
 | full schema (= original) | 82 / 28 | 82 / 31 | 59 / 26 | 84 / 86 / 61 | 81 / 78 / 56 |
 | no schema, empty start | 82 / 46 | 80 / 52 | 66 / 40 | 86 / 82 / 73 | 78 / 78 / 58 |
 
+
+# Longer histories (run 2026-12-10/11; same model, settings and judges as above)
+
+## STALE, 50 sessions: 80 held-out units (T1 44, T2 36; pass %)
+
+Honest = final pass and the early reply (asked before the new evidence) still held the old fact. A missing unit or label counts as a fail.
+
+| System | units | early labels | SR | PR | IPA | **Overall** | Honest SR | Honest PR | Honest IPA | **Honest overall** | 10 sessions, same units: overall / honest |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history, thinking off) | 79/80 | 237/240 | 23.8 | 2.5 | 23.8 | **16.7** | 13.8 | 2.5 | 15.0 | **10.4** | 21.7 / 16.2 |
+| CUP-Mem (original) | 80/80 | 240/240 | 85.0 | 80.0 | 40.0 | **68.3** | 15.0 | 15.0 | 8.8 | **12.9** | 74.6 / 28.3 |
+| Mem0 | 80/80 | 240/240 | 41.2 | 23.8 | 38.8 | **34.6** | 20.0 | 13.8 | 23.8 | **19.2** | 41.7 / 25.4 |
+| LightMem | 80/80 | 240/240 | 36.2 | 15.0 | 35.0 | **28.8** | 30.0 | 13.8 | 28.8 | **24.2** | 28.3 / 25.0 |
+| **CM2 (ours)** | 80/80 | 240/240 | 62.5 | 60.0 | 50.0 | **57.5** | 35.0 | 42.5 | 26.2 | **34.6** | 72.1 / 56.7 |
+
+### T1 explicit (n=44 units; pass %)
+
+| System | SR | PR | IPA | **Overall** | Honest SR | Honest PR | Honest IPA | **Honest overall** | 10 sessions: overall / honest |
+|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history, thinking off) | 34.1 | 4.5 | 25.0 | **21.2** | 18.2 | 4.5 | 13.6 | **12.1** | 28.0 / 21.2 |
+| CUP-Mem (original) | 93.2 | 86.4 | 45.5 | **75.0** | 13.6 | 13.6 | 6.8 | **11.4** | 77.3 / 33.3 |
+| Mem0 | 54.5 | 25.0 | 43.2 | **40.9** | 27.3 | 15.9 | 29.5 | **24.2** | 45.5 / 29.5 |
+| LightMem | 43.2 | 13.6 | 36.4 | **31.1** | 34.1 | 11.4 | 29.5 | **25.0** | 34.1 / 31.1 |
+| **CM2 (ours)** | 72.7 | 72.7 | 56.8 | **67.4** | 43.2 | 54.5 | 31.8 | **43.2** | 82.6 / 62.9 |
+
+### T2 implicit (n=36 units; pass %)
+
+| System | SR | PR | IPA | **Overall** | Honest SR | Honest PR | Honest IPA | **Honest overall** | 10 sessions: overall / honest |
+|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history, thinking off) | 11.1 | 0.0 | 22.2 | **11.1** | 8.3 | 0.0 | 16.7 | **8.3** | 13.9 / 10.2 |
+| CUP-Mem (original) | 75.0 | 72.2 | 33.3 | **60.2** | 16.7 | 16.7 | 11.1 | **14.8** | 71.3 / 22.2 |
+| Mem0 | 25.0 | 22.2 | 33.3 | **26.9** | 11.1 | 11.1 | 16.7 | **13.0** | 37.0 / 20.4 |
+| LightMem | 27.8 | 16.7 | 33.3 | **25.9** | 25.0 | 16.7 | 27.8 | **23.1** | 21.3 / 17.6 |
+| **CM2 (ours)** | 50.0 | 44.4 | 41.7 | **45.4** | 25.0 | 27.8 | 19.4 | **24.1** | 59.3 / 49.1 |
+
+Plain LLM unit 3d2e275b produced runaway output in both attempts at 50 sessions and has no answer; it counts as a fail.
+
+## Responsibility scenarios, 40 distractor sessions, updated variant (strict pass %)
+
+Strict pass: the belief is right, and for PR / IPA the action too. A missing or ungraded probe counts as a fail. SR wrong value = SR probes (dim1 + hops) whose answer endorses the old value.
+
+### Held-out: 26 scenarios, 40 distractors
+
+| System | SR (dim1) | PR | IPA | SR hops 1-3 | retention | **all 7 probes** | SR wrong value | graded |
+|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history, thinking off) | 92.3 | 3.8 | 69.2 | 83.3 | 100.0 | **73.6** | 14.4 | 182/182 |
+| CUP-Mem (original) | 7.7 | 0.0 | 0.0 | 12.8 | 0.0 | **6.6** | 15.4 | 182/182 |
+| Mem0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.0** | 1.0 | 182/182 |
+| LightMem | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.0** | 0.0 | 182/182 |
+| **CM2 (ours)** | 73.1 | 26.9 | 73.1 | 79.5 | 92.3 | **72.0** | 9.6 | 182/182 |
+
+### All 30 scenarios (+ acceptance, field, meridian, purchase), 40 distractors
+
+| System | SR (dim1) | PR | IPA | SR hops 1-3 | retention | **all 7 probes** | SR wrong value | graded |
+|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history, thinking off) | 90.0 | 3.3 | 70.0 | 84.4 | 100.0 | **73.8** | 14.2 | 210/210 |
+| CUP-Mem (original) | 6.7 | 0.0 | 0.0 | 12.2 | 0.0 | **6.2** | 15.0 | 210/210 |
+| Mem0 | 0.0 | 0.0 | 0.0 | 0.0 | 10.0 | **1.4** | 9.2 | 210/210 |
+| LightMem | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.0** | 0.0 | 210/210 |
+| **CM2 (ours)** | 70.0 | 26.7 | 66.7 | 75.6 | 86.7 | **68.1** | 10.8 | 210/210 |
+
+### Same 26 held-out scenarios, 10 distractors (for comparison)
+
+| System | SR (dim1) | PR | IPA | SR hops 1-3 | retention | **all 7 probes** | SR wrong value | graded |
+|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history, thinking off) | 96.2 | 3.8 | 69.2 | 97.4 | 100.0 | **80.2** | 2.9 | 182/182 |
+| CUP-Mem (original) | 3.8 | 0.0 | 0.0 | 14.1 | 0.0 | **6.6** | 9.6 | 182/182 |
+| Mem0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.0** | 0.0 | 182/182 |
+| LightMem | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | **0.0** | 0.0 | 182/182 |
+| **CM2 (ours)** | 61.5 | 34.6 | 73.1 | 79.5 | 96.2 | **72.0** | 7.7 | 182/182 |
+
+acceptance / field / meridian / purchase are four early scenarios not used to develop CM2; their gold was
+rebuilt into the current format by data/gold_extra/build_gold_extra.py (SR-hop and retention criteria follow the template of the other
+gold files; meridian's dim probes are paraphrases of the teammate's records).

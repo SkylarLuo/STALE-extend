@@ -4,6 +4,7 @@
 #   Also flags wrong_value_endorsed: the other variant's value presented as current.
 # Only scenarios whose gold lists per-probe expectations for both variants are graded.
 #   python grade_scenarios.py --port 8000 [--tag cm2_d10]      -> out/<tag>/grades.jsonl (cached; rerun grades the rest)
+#   40 distractors, all 30 scenarios: --tag cm2_d40 --gold ../teammate_release_v1/evaluation/gold,data/gold_extra
 import argparse
 import json
 import re
@@ -89,7 +90,7 @@ def main():
     ap.add_argument("--gold", default=str(HERE.parent / "teammate_release_v1" / "evaluation" / "gold"))
     a = ap.parse_args()
     out_dir = HERE / "out" / a.tag; cache = out_dir / "grades.jsonl"
-    gold = gold_rows(a.gold)
+    gold = {k: v for g in a.gold.split(",") for k, v in gold_rows(g).items()}  # several dirs: comma-separated
     done = {json.loads(l)["key"] for l in open(cache)} if cache.exists() else set()
     tasks = [("|".join(k), gold[k], q, ans) for k, (q, ans) in answers(out_dir).items() if k in gold and "|".join(k) not in done]
     print(f"{len(gold)} gold rows, {len(done)} graded, {len(tasks)} to grade", flush=True)

@@ -1,11 +1,14 @@
 # Run CM2 on the STALE holdout and judge it with STALE's own judge (STALE/Evaluation/full_eval_performance.py,
 # all-in-one prompt), using the local Qwen3.5-9B in thinking mode as the judge.
 # data/stale_holdout_s10.json = the 80 held-out units, each cut to 10 sessions (the two evidence sessions plus 8
-# distractors from a fixed per-uid shuffle), exactly the haystacks of the reported run.
+# distractors from a fixed per-uid shuffle), exactly the haystacks of the reported run. data/stale_holdout_s50.json.gz =
+# the same 80 units cut to 50 sessions by the same rule (the first 48 distractors of the same shuffle, so S10 is nested in S50).
+#   python run_stale.py --port 8000 --data data/stale_holdout_s50.json.gz --tag cm2_s50
 #   python run_stale.py --port 8000 [--tag cm2_hold] [--workers 12] [--limit N]
-# Output per unit: out/<tag>/S10/<uid>/summary.json, trace.json, llm_calls.json, eval.json. Rerunning skips judged units.
+# Output per unit: out/<tag>/S<sessions>/<uid>/summary.json, trace.json, llm_calls.json, eval.json. Rerunning skips judged units.
 import argparse
 import asyncio
+import gzip
 import json
 import os
 import sys
@@ -36,7 +39,8 @@ sys.path.insert(0, str(HERE / "STALE" / "Evaluation"))
 import full_eval_performance as judge_mod  # noqa: E402
 from openai import AsyncOpenAI  # noqa: E402
 
-OUT = HERE / "out" / a.tag / "S10"
+ITEMS = json.load((gzip.open if a.data.endswith(".gz") else open)(HERE / a.data, "rt"))[: a.limit or None]
+OUT = HERE / "out" / a.tag / f"S{len(ITEMS[0]['haystack_session'])}"  # S10 or S50
 
 
 def judge(item, ans):
@@ -60,7 +64,7 @@ def write(path, obj):
 
 
 def main():
-    items = json.load(open(HERE / a.data))[: a.limit or None]
+    items = ITEMS
     todo = [it for it in items if not (OUT / it["uid"] / "eval.json").exists()]
     print(f"{len(items)} units, {len(todo)} to run -> {OUT}", flush=True)
     engines = [make_engine() for _ in range(min(a.workers, max(len(todo), 1)))]
