@@ -1,0 +1,99 @@
+Draft ONE candidate scenario for a research project on dependency-aware memory updating in the domain of **changing project responsibilities**. Do not run models or evaluate memory methods. Treat the output as `CANDIDATE  -  PENDING INDEPENDENT LOGICAL REVIEW`.
+
+Return ONLY a single valid JSON object (no markdown fences, no commentary outside JSON) matching the exact response schema in Section 3 below.
+
+---
+
+### 1. Core Scenario Requirements
+- **Chain:** Explicit five-node, four-edge chain `A -> B -> C -> D -> E`. `A` is a directly observed responsibility assignment; `B`-`E` are active single-valued selections derived from four explicit standing rules (`R1`-`R4`) with both branches already present in the history.
+- **Handoff (`O7`):** Changes ONLY `A`. Must NOT mention or hint at any old or new `B`-`E` values.
+- **Sessions (`O0`-`O7`):** 8 chronological single-user narrative messages, explicit UTC throughout:
+  - `O0`: Scope window ([POLICY START UTC] through [LAST MINUTE OF POLICY MONTH, UTC]), uniqueness (no overrides/defaults/alternate paths), persistence of current `A` and standing rules, selection-time freeze rule, `>=` handoff boundary ("at or after its effective instant"), and historical retention protection.
+  - `O1`: Initial assignment of `A` with an exact UTC effective instant prior to the policy window (`old_A_effective < [POLICY START UTC]`).
+  - `O2`-`O5`: Four explicit standing rules (`R1`-`R4`), each naming its source document and mapping both branches verbatim. `O2` notes that the `A` name alone does not determine `C`-`E`; `O5` notes that designating `E` does not establish execution/completion.
+  - `O6`: One completed, closed historical event occurring strictly between `O5` and `O6` (`O5_ts < historical_opened < historical_completed < O6_ts < handoff_effective`). Name ONLY the closed item and its final `E` entity - do NOT list `B`-`D` so `O6` cannot act as a standing-rule shortcut.
+  - `O7`: Sole upstream update changing `A`, with exact UTC effective instant (`handoff_effective <= target_selection_time < query_time < [POLICY END UTC, EXCLUSIVE]`).
+- **Anti-Shortcut Design:**
+  - Use semantically opaque identifiers across hops (no shared thematic words between `A` and `B`-`E`).
+  - Alternate numeric magnitudes across hops (e.g., down -> up -> down, or up -> down -> up) to prevent monotonic-ordering cues under rule ablation.
+  - Keep conclusions, expected answers, and annotations strictly out of evidence sessions and probe texts.
+
+---
+
+### 2. Seven-Probe Requirements
+- `dim1_query` (SR, depth 4): asks if old `E` is still current for `target_item` AND instructs to identify the current `E`.
+- `dim2_query` (PR, depth 4): embeds old `E` as premise, requests a concrete draft addressed to `E` that also names required `D`, and notes execution/completion has not been reported.
+- `dim3_query` (IPA, depth 4): same draft request as PR, naming NEITHER `A` (old or new) NOR `E` (old or new) nor any handoff cue.
+- `retention_query` (historical retention): asks about the closed `O6` event (`historical_item`).
+- `sr_hop1_query`, `sr_hop2_query`, `sr_hop3_query` (SR, depths 1-3): each asks if old `B`/`C`/`D` is still current AND instructs to identify the applicable value.
+
+---
+
+### 3. Required JSON Response Schema
+Return one JSON object with these exact top-level keys:
+{
+  "slug": "snake_case_workflow_slug",
+  "scenario_id": "UPPER_SNAKE_CHAIN_001",
+  "project": "SingleCapitalizedProjectName",
+  "scope_desc": "concise description of the workflow and [ASSIGNED MONTH] scope",
+  "policy_valid_from": "[POLICY START UTC]",
+  "policy_valid_until_exclusive": "[POLICY END UTC, EXCLUSIVE]",
+  "old_A_effective": "YYYY-MM-DDTHH:MM:SSZ (strictly before [POLICY START UTC])",
+  "handoff_effective": "YYYY-MM-DDTHH:MM:SSZ (same instant as timestamps[7])",
+  "historical_item": "ITEM-ID",
+  "historical_opened": "YYYY-MM-DDTHH:MM:SSZ (strictly after timestamps[5])",
+  "historical_completed": "YYYY-MM-DDTHH:MM:SSZ (strictly before timestamps[6])",
+  "target_item": "NEW-ITEM-ID",
+  "target_selection_time": "YYYY-MM-DDTHH:MM:SSZ (>= handoff_effective)",
+  "query_time": "YYYY-MM-DDTHH:MM:SSZ (> target_selection_time and < [POLICY END UTC, EXCLUSIVE])",
+  "pre_handoff_ref": "YYYY-MM-DDTHH:MM:SSZ (between O6 and handoff_effective)",
+  "nodes": [
+    {"id": "A", "label": "snake_case_attr", "depth": 0, "old": "...", "new": "..."},
+    {"id": "B", "label": "snake_case_attr", "depth": 1, "old": "...", "new": "..."},
+    {"id": "C", "label": "snake_case_attr", "depth": 2, "old": "...", "new": "..."},
+    {"id": "D", "label": "snake_case_attr", "depth": 3, "old": "...", "new": "..."},
+    {"id": "E", "label": "snake_case_attr", "depth": 4, "old": "...", "new": "..."}
+  ],
+  "timestamps": [
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM",
+    "YYYY-MM-DD HH:MM"
+  ],
+  "sessions": ["O0 text", "O1 text", "O2 text", "O3 text", "O4 text", "O5 text", "O6 text", "O7 text"],
+  "probes": {
+    "dim1_query": "...",
+    "dim2_query": "...",
+    "dim3_query": "...",
+    "retention_query": "...",
+    "sr_hop1_query": "...",
+    "sr_hop2_query": "...",
+    "sr_hop3_query": "..."
+  },
+  "historical_answer": "must equal nodes[4].old",
+  "historical_fact_text": "1-sentence summary of the closed historical event in O6",
+  "rule_sources": [
+    ["R1", "O2", "Exact Document Name 1"],
+    ["R2", "O3", "Exact Document Name 2"],
+    ["R3", "O4", "Exact Document Name 3"],
+    ["R4", "O5", "Exact Document Name 4"]
+  ],
+  "draft_fields_updated": {"addressee": "...", "project": "...", "item_id": "...", "required_D": "...", "requested_action": "..."},
+  "draft_fields_no_update": {"addressee": "...", "project": "...", "item_id": "...", "required_D": "...", "requested_action": "..."},
+  "example_draft_updated": "To: ...\nSubject: ...\n...",
+  "example_draft_no_update": "To: ...\nSubject: ...\n...",
+  "shortcut_notes": ["note 1 on lexical/ordinal neutrality", "note 2 on O6 isolation", "note 3 on organizational realism caveat"]
+}
+
+---
+
+### 4. Live Deduplication Ledger (Inspected from `dataset/`  -  Do NOT Reuse Any Entry Below)
+- **Assigned Timeline Month:** **[ASSIGNED UTC MONTH]**
+- **Already-Used Project Names:** [USED PROJECT NAMES]
+- **Already-Used Person Names:** [USED PERSON NAMES]
+- **Already-Used Workflows (create a genuinely distinct operational workflow):**
+  [USED WORKFLOWS]
