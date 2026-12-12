@@ -85,7 +85,7 @@ fmt = lambda v: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list))
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, required=True); ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8000); ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--run", required=True, help="run folder written by experiments/run.py, e.g. out/cm2_d10")
     ap.add_argument("--workers", type=int, default=16); ap.add_argument("--shard", default="0/1")
     ap.add_argument("--gold", default=str(ROOT / "data" / "multihop" / "gold"))

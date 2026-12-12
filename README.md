@@ -136,7 +136,7 @@ One server serves the systems, the STALE judge and the multi-hop grader (the gra
 ### 3. Smoke test (one item per step, ~30 min)
 ```bash
 python experiments/run.py --system cm2 --data data/stale/holdout_s10.json --tag smoke_stale --limit 1 --workers 1
-python evaluation/judge_stale.py --run out/smoke_stale --data data/stale/holdout_s10.json
+python evaluation/judge_stale.py --run out/smoke_stale --data data/stale/holdout_s10.json --limit 1
 python experiments/run.py --system cm2 --data data/multihop/d10 --glob 'amber.d10_up.json' --tag smoke_mh --workers 1
 python evaluation/grade_multihop.py --run out/smoke_mh
 python evaluation/score.py --stale out/smoke_stale --multihop out/smoke_mh

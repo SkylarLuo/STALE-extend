@@ -129,6 +129,7 @@ def run_extmem(job):
     name, item, q, out, system, url, model = job
     import extmem  # noqa: E402  (in the worker process; the libraries keep global state)
     d = Path(out) / name
+    d.mkdir(parents=True, exist_ok=True)
     if not claim(d):
         return name, "claimed elsewhere"
     for f in d.iterdir():  # unfinished before: its memory store is partial, start again from an empty memory

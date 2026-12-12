@@ -25,6 +25,7 @@ ap.add_argument("--data", required=True, help="the STALE file the run used")
 ap.add_argument("--port", type=int, default=8000); ap.add_argument("--host", default="127.0.0.1")
 ap.add_argument("--model", default="Qwen3.5-9B"); ap.add_argument("--workers", type=int, default=16)
 ap.add_argument("--shard", default="0/1")
+ap.add_argument("--limit", type=int, default=0, help="first N units only (as run.py --limit)")
 a = ap.parse_args()
 URL = f"http://{a.host}:{a.port}/v1"
 THINK = dict(temperature=1.0, top_p=0.95, presence_penalty=1.5,
@@ -112,7 +113,7 @@ def grade(item):
 
 run = Path(a.run)
 data = Path(a.data) if Path(a.data).is_absolute() else ROOT / a.data
-items = json.load((gzip.open if data.suffix == ".gz" else open)(data, "rt"))
+items = json.load((gzip.open if data.suffix == ".gz" else open)(data, "rt"))[: a.limit or None]
 i, n = map(int, a.shard.split("/"))
 with ThreadPoolExecutor(a.workers) as ex:
     list(ex.map(grade, items[i::n]))
