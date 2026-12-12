@@ -29,7 +29,7 @@ that change through the facts that depend on it. This repository contains:
 Reproduced by `python evaluation/score.py --reported` (also in [`results/tables.md`](results/tables.md)).
 STALE cells are **final / honest** pass %. Multi-hop cells are strict pass %: PR and IPA need the right belief and the
 right draft; SR pools the four SR probes (the change itself and three downstream hops); Overall = mean of SR, PR, IPA;
-"all 7" = all seven probes including retention.
+"all 7" = all seven probes including retention. Held-out data only: 80 STALE units; 30 multi-hop scenarios (26 generated + the four hand-built pilots acceptance, field, meridian, purchase). The 10-distractor multi-hop table covers 26 of them: the pilots were not run by every system there.
 
 ### STALE
 
@@ -76,18 +76,7 @@ right draft; SR pools the four SR probes (the change itself and three downstream
 
 ### Multi-hop
 
-#### Multi-hop, 26 held-out, 10 distractor sessions (26 scenarios; strict pass % of graded probes)
-
-| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded | No-update: SR | PR | IPA | Overall | Retention | all 7 | graded |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Plain LLM (full history) | 97 | 4 | 69 | 57 | 100 | 80 | 182/182 | 75 | 83 | 38 | 65 | 100 | 74 | 168/182 |
-| A-Mem | 98 | 8 | 50 | 52 | 100 | 79 | 182/182 | 85 | 92 | 62 | 79 | 100 | 85 | 182/182 |
-| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 | 0 | 46 | 0 | 15 | 0 | 7 | 182/182 |
-| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 | 0 | 50 | 0 | 17 | 0 | 7 | 182/182 |
-| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 | 13 | 0 | 0 | 4 | 0 | 8 | 182/182 |
-| **CM2** | 75 | 35 | 73 | 61 | 96 | 72 | 182/182 | 79 | 100 | 65 | 81 | 100 | 83 | 182/182 |
-
-#### Multi-hop, 30 held-out, 40 distractor sessions (30 scenarios; strict pass % of graded probes)
+#### Multi-hop, 30 held-out scenarios, 40 distractor sessions (main) (30 scenarios; strict pass % of graded probes)
 
 | System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
 |---|---|---|---|---|---|---|---|
@@ -97,15 +86,16 @@ right draft; SR pools the four SR probes (the change itself and three downstream
 | CUP-Mem (original) | 11 | 0 | 0 | 4 | 0 | 6 | 210/210 |
 | **CM2** | 74 | 27 | 67 | 56 | 87 | 68 | 210/210 |
 
-#### Multi-hop, 40 distractor sessions, the 26 scenarios of the 10-distractor table (26 scenarios; strict pass % of graded probes)
+#### Multi-hop, 10 distractor sessions, updated and no-update (26 of the 30 scenarios: the four pilots were not run by every system at 10 distractors) (26 scenarios; strict pass % of graded probes)
 
-| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
-|---|---|---|---|---|---|---|---|
-| Plain LLM (full history) | 86 | 4 | 69 | 53 | 100 | 74 | 182/182 |
-| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
-| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
-| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 |
-| **CM2** | 78 | 27 | 73 | 59 | 92 | 72 | 182/182 |
+| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded | No-update: SR | PR | IPA | Overall | Retention | all 7 | graded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 97 | 4 | 69 | 57 | 100 | 80 | 182/182 | 75 | 83 | 38 | 65 | 100 | 74 | 168/182 |
+| A-Mem | 98 | 8 | 50 | 52 | 100 | 79 | 182/182 | 85 | 92 | 62 | 79 | 100 | 85 | 182/182 |
+| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 | 0 | 46 | 0 | 15 | 0 | 7 | 182/182 |
+| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 | 0 | 50 | 0 | 17 | 0 | 7 | 182/182 |
+| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 | 13 | 0 | 0 | 4 | 0 | 8 | 182/182 |
+| **CM2** | 75 | 35 | 73 | 61 | 96 | 72 | 182/182 | 79 | 100 | 65 | 81 | 100 | 83 | 182/182 |
 
 ## Reproduce
 

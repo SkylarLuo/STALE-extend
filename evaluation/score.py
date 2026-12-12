@@ -134,10 +134,9 @@ if a.reported:
     stale_table(jl(RES / "stale_s50.jsonl"), "STALE, 80 held-out units, 50 sessions")
     curve_table(jl(RES / "stale_curve20.jsonl"))
     print("## Multi-hop\n")
-    multihop_table(jl(RES / "multihop_d10.jsonl"), "Multi-hop, 26 held-out, 10 distractor sessions", held)
-    d40 = jl(RES / "multihop_d40.jsonl")
-    multihop_table(d40, "Multi-hop, 30 held-out, 40 distractor sessions", None, ("up",))
-    multihop_table(d40, "Multi-hop, 40 distractor sessions, the 26 scenarios of the 10-distractor table", held, ("up",))
+    multihop_table(jl(RES / "multihop_d40.jsonl"), "Multi-hop, 30 held-out scenarios, 40 distractor sessions (main)", None, ("up",))
+    multihop_table(jl(RES / "multihop_d10.jsonl"), "Multi-hop, 10 distractor sessions, updated and no-update "
+                   "(26 of the 30 scenarios: the four pilots were not run by every system at 10 distractors)", held)
 for d in a.stale:
     rows = [dict(r, system=Path(d).name) for r in jl(Path(d) / "grades.jsonl")]
     stale_table(rows, f"STALE, {Path(d).name}", (Path(d).name,))
