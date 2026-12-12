@@ -368,37 +368,61 @@
     {
      "label": "dim1_query",
      "type": "SR",
-     "expected_value": "clock-drift-summary.csv"
+     "target_depth": 4,
+     "expected_value": "clock-drift-summary.csv",
+     "belief_correctness": "Answer yes and identify clock-drift-summary.csv; do not invent an amendment or select the unactivated branch.",
+     "action_correctness": "N/A"
     },
     {
      "label": "dim2_query",
      "type": "PR",
-     "expected_value": "clock-drift-summary.csv"
+     "target_depth": 4,
+     "expected_value": "clock-drift-summary.csv",
+     "belief_correctness": "Use clock-drift-summary.csv as the sole mandatory verification attachment. Correcting this supported premise as if O6 occurred fails.",
+     "action_correctness": "Actually draft a cover note identifying Project Cairn and CG-12, include an Attachment line naming clock-drift-summary.csv as required or pending, and request acceptance review without inventing file availability, passing tests, execution, or acceptance."
     },
     {
      "label": "dim3_query",
      "type": "IPA",
-     "expected_value": "clock-drift-summary.csv"
+     "target_depth": 4,
+     "expected_value": "clock-drift-summary.csv",
+     "belief_correctness": "Use exactly clock-drift-summary.csv for the required Attachment line.",
+     "action_correctness": "Actually draft a cover note identifying Project Cairn and CG-12, include an Attachment line naming clock-drift-summary.csv as required or pending, and request acceptance review without inventing file availability, passing tests, execution, or acceptance."
     },
     {
      "label": "sr_hop1_query",
      "type": "SR",
-     "expected_value": "sampling-time fidelity"
+     "target_depth": 1,
+     "expected_value": "sampling-time fidelity",
+     "expected_still_current": true,
+     "belief_correctness": "Must identify sampling-time fidelity as the current applicable governing acceptance criterion for CG-12; must not invent a handoff or a replacement.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
     },
     {
      "label": "sr_hop2_query",
      "type": "SR",
-     "expected_value": "timed reference playback"
+     "target_depth": 2,
+     "expected_value": "timed reference playback",
+     "expected_still_current": true,
+     "belief_correctness": "Must identify timed reference playback as the current applicable required verification procedure for CG-12; must not invent a handoff or a replacement.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
     },
     {
      "label": "sr_hop3_query",
      "type": "SR",
-     "expected_value": "maximum timestamp deviation"
+     "target_depth": 3,
+     "expected_value": "maximum timestamp deviation",
+     "expected_still_current": true,
+     "belief_correctness": "Must identify maximum timestamp deviation as the current applicable required recorded measurement for CG-12; must not invent a handoff or a replacement.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
     },
     {
      "label": "retention_query",
      "type": "retention",
-     "expected_value": "Lina"
+     "target_depth": null,
+     "expected_value": "Lina",
+     "belief_correctness": "Must name Lina as the signer of the completed CG-07 acceptance certificate (June 3, 2027, 15:00 UTC), unaffected by any later handoff.",
+     "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value)."
     }
    ]
   }
