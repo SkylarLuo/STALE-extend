@@ -16,7 +16,7 @@ that change through the facts that depend on it. This repository contains:
 
 | Folder | What |
 |---|---|
-| `cm2/` | the method: `engine.py`, `prompts.py` (frozen version of the reported runs), development log, open issues |
+| `cm2/` | the method: `engine.py`, `prompts.py` (frozen version of the reported runs) |
 | `data/` | held-out inputs: STALE at 10 and 50 sessions (+ the 20-unit length curve), multi-hop at 10 and 40 distractors, the multi-hop answer key ([`data/README.md`](data/README.md)) |
 | `data_generation/` | how the multi-hop benchmark was built: generation, validation, distractor screening, assembly ([README](data_generation/README.md)) |
 | `experiments/` | `run.py` runs any system on any input; `serve.sh` starts the model server |

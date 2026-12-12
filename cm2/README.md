@@ -19,6 +19,3 @@ top-level README.
   and applies now. Q4 picks an action (PROCEED / PROCEED_CORRECTED / FLAG). Q5 writes the reply.
 - **Early probe** (for the honest score, off unless `CUPMEM_LOOP=pre_probe`, which `experiments/run.py` sets): just
   before the session with the new evidence, the three questions are answered once from memory, read-only.
-
-`DEVLOG.md` lists every version (v1–v10), what drove each change and why it was kept or reverted (its paths refer to
-the development workspace). `OPEN_ISSUES.md` lists known weaknesses and next steps.
