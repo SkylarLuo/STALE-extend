@@ -135,8 +135,7 @@ if a.reported:
     curve_table(jl(RES / "stale_curve20.jsonl"))
     print("## Multi-hop\n")
     multihop_table(jl(RES / "multihop_d40.jsonl"), "Multi-hop, 30 held-out scenarios, 40 distractor sessions (main)", None, ("up",))
-    multihop_table(jl(RES / "multihop_d10.jsonl"), "Multi-hop, 10 distractor sessions, updated and no-update "
-                   "(26 of the 30 scenarios: the four pilots were not run by every system at 10 distractors)", held)
+    multihop_table(jl(RES / "multihop_d10.jsonl"), "Multi-hop, 10 distractor sessions, updated and no-update", held)
 for d in a.stale:
     if not (Path(d) / "grades.jsonl").exists():
         print(f"(skipped {d}: no grades.jsonl; run evaluation/judge_stale.py first)\n"); continue
