@@ -837,7 +837,7 @@ if _GROUP:
             assert globals()[_name].count(_old) == 1, _old
             globals()[_name] = globals()[_name].replace(_old, _new[_GROUP])
 
-# Improvement loop (CUPMEM_LOOP=flag,flag,...; see repro/loop/LOG.md). Applied after the neutral and group edits.
+# Improvement loop (CUPMEM_LOOP=flag,flag,... ; development flags, off by default and not used in this repository). Applied after the neutral and group edits.
 LOOP_FLAGS = set(filter(None, __import__("os").environ.get("CUPMEM_LOOP", "").split(",")))
 
 MEMORY_TIMELINE_VERIFIER_ADDENDUM = """
@@ -1065,7 +1065,7 @@ Decide from the user's words, not from the proposer's reason. Output JSON only: 
 # states a workflow rule ("if the span is DK-26, the regimen is NR-68") gives no chunk, a closed record is dropped as past,
 # retrieval prefers user state over task records, and the verifier will not derive a value through a rule chain.
 # These edits admit any stated fact (user state, assignment, standing rule, closed record) and apply rules at answer time.
-# (repro/merge/analysis/chain_findings.md has the evidence.) Applied last, on top of the neutral and other loop edits.
+# Applied last, on top of the neutral and other loop edits.
 if "gen_facts" in LOOP_FLAGS:
     _G = globals()
 

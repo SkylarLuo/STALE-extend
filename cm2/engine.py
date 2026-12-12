@@ -6,7 +6,7 @@
 # Write, once per conversation: W1 extract, W2 place, W3 update, W5 new-topic links, W4 link new entries,
 # W6 re-read for open references, W7 affected topics, W8 nominate, W9 judge, W10 propagate along links (<=3 hops),
 # W11 link upkeep (cap). Question: Q1 parse, Q2 retrieve + link expansion, Q3 verify, Q4 action, Q5 compose.
-# Same run_sample() contract as cup_mem.CupMemEngine, so repro/merge/run_ours.py and repro/sweep_distractors.py run it.
+# Same run_sample() contract as cup_mem.CupMemEngine, so experiments/run.py runs both the same way.
 from __future__ import annotations
 
 import json
