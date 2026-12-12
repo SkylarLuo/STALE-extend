@@ -1,8 +1,8 @@
 # Gold for the four early scenarios (acceptance, field, meridian, purchase) in the format grade_scen.gold_rows() reads.
-# Their released gold files use older, per-scenario layouts (no variants.updated.probes), so the d10 tables left them out.
-# For the 40-distractor run (2026-12-10) they are graded too: this script copies the teammate's own values and criteria
+# Their original gold files use older, per-scenario layouts (no variants.updated.probes).
+# This script copies each pilot's own values and criteria
 # into the current layout -> data/multihop/gold/<name>.json (replacing the released old-layout file, kept here as <name>.original.json). Values: belief_values / old_states / current_states /
-# gold_beliefs; dim1-3 criteria: the teammate's SR/PR/IPA texts (acceptance, field) or records (meridian, purchase,
+# gold_beliefs; dim1-3 criteria: the pilot's SR/PR/IPA texts (acceptance, field) or records (meridian, purchase,
 # depth-4 target); sr_hop / retention criteria follow the wording the current-format gold files use.
 # The no_update variant only carries the old values (grade_scen uses them as the "wrong" value for the updated variant).
 import json

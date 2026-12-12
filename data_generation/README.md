@@ -15,7 +15,7 @@ Prepared inputs are supplied separately. In the examples, `scenarios/` contains 
 
 Preview the API prompt with the dataset ledger populated from the existing candidates.
 
-```powershell
+```bash
 python -B data_generation/generate_sample.py --dataset-dir scenarios --dry-run
 ```
 
@@ -23,7 +23,7 @@ The generator scans the directory for names, IDs, workflow descriptions, and the
 
 For future API generation, install `google-genai` in the active environment and set `GEMINI_API_KEY` before using the live mode. **This command calls Gemini.** It uses the specified directory both as the ledger source and as the output root.
 
-```powershell
+```bash
 python -B data_generation/generate_sample.py --dataset-dir scenarios --count 1 --model gemini-2.5-pro
 ```
 
@@ -33,7 +33,7 @@ A generated folder contains the updated and no-update evidence files, one seven-
 
 Run the Python checks on one five-file folder. This command is offline.
 
-```powershell
+```bash
 python -B data_generation/validate_sample.py scenarios/amber_chain_001
 ```
 
@@ -41,7 +41,7 @@ The checks cover file structure, UTC clocks, paired histories, probe metadata, s
 
 Add `--print-review-prompt` to print the review template populated with the candidate and gold. The reviewer checks ambiguous rules, shortcuts, and whether the scoring rubric matches what the probes request. Save the structured response as UTF-8 JSON, with the scenario ID and input checksum returned by the reviewer. Apply it offline as follows.
 
-```powershell
+```bash
 python -B data_generation/validate_sample.py scenarios/amber_chain_001 --review-result amber_review.json
 ```
 
@@ -51,15 +51,15 @@ The result reports the Python check status and the review verdict separately. Th
 
 Prepare a review packet. Use `--count` for the desired number of approved distractors and `--limit` for the maximum number of candidates shown to the reviewer.
 
-```powershell
-python -B data_generation/extract_distractors.py --stale T1_T2_400_FULL.json --scenarios scenarios --count 10 --limit 25 | Out-File -Encoding utf8 distractor_packet.json
+```bash
+python -B data_generation/extract_distractors.py --stale T1_T2_400_FULL.json --scenarios scenarios --count 10 --limit 25 > distractor_packet.json
 ```
 
 Python excludes STALE’s labeled evidence sessions, duplicates, and exact copies of project evidence. The packet contains the candidate conversations, scenario histories, and reviewer prompt. The reviewer checks for interference with responsibilities, rules, timing, downstream decisions, and completed events. Save the response as JSON with the packet ID and one decision per reviewed candidate. Each decision has a candidate ID, verdict, and reason. Verdicts are `accept`, `reject`, and `uncertain`.
 
 Repeat the same selection arguments to apply the saved review and export the first ten accepted candidates in scan order.
 
-```powershell
+```bash
 python -B data_generation/extract_distractors.py --stale T1_T2_400_FULL.json --scenarios scenarios --count 10 --limit 25 --reviews distractor_reviews.json --output distractors_10.json
 ```
 
@@ -69,7 +69,7 @@ This produces `distractors_10.json` and `distractors_10.manifest.json`. The mani
 
 To prepare 40 distractors per history, supply the two approved pools in order. This example uses ten conversations from the first pool and thirty from the second.
 
-```powershell
+```bash
 python -B data_generation/build_samples.py --scenarios scenarios --pool distractors_10.json distractors_extra30.json --count 40 --output prepared_d40
 ```
 

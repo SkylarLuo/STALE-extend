@@ -21,7 +21,10 @@ probes per history (four SR, PR, IPA, retention). Built with `data_generation/`.
 
 | Path | What |
 |---|---|
-| `d10_heldout/` | 26 held-out scenarios × {`_up` updated, `_nu` no-update}, 10 distractors (main table) |
-| `d40/` | all 50 scenarios × {up, nu}, 40 distractors (the reported d40 run used 30 of them, updated variant) |
-| `gold/` | the answer key, one file per scenario (expected values and grading criteria per probe); read only by the grader. The four hand-built pilots (acceptance, field, meridian, purchase) were converted to this layout by `data_generation/pilot_gold/convert_pilot_gold.py` |
+| `d10/` | 26 held-out scenarios × {`_up` updated, `_nu` no-update}, 10 distractors |
+| `d40/` | 30 held-out scenarios (the 26 above + the four hand-built pilots acceptance, field, meridian, purchase) × {up, nu}, 40 distractors (the reported runs use the updated variant) |
+| `gold/` | the answer key for the 30 scenarios, one file per scenario (expected values and grading criteria per probe); read only by the grader. The four pilots were converted to this layout by `data_generation/pilot_gold/convert_pilot_gold.py` |
+
+The 20 scenarios used while developing CM2 are not included. The pilots are not in `d10/` because not every system
+was run on their 10-distractor histories.
 | `loader.py` | reads one history and builds the question text every system is asked |

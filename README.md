@@ -16,7 +16,7 @@ that change through the facts that depend on it. This repository contains:
 
 | Folder | What |
 |---|---|
-| `cm2/` | the method: `engine.py`, `prompts.py` (frozen version of the reported runs) |
+| `cm2/` | the method: `engine.py`, `prompts.py` (the exact code of the reported runs) |
 | `data/` | held-out inputs: STALE at 10 and 50 sessions (+ the 20-unit length curve), multi-hop at 10 and 40 distractors, the multi-hop answer key ([`data/README.md`](data/README.md)) |
 | `data_generation/` | how the multi-hop benchmark was built: generation, validation, distractor screening, assembly ([README](data_generation/README.md)) |
 | `experiments/` | `run.py` runs any system on any input; `serve.sh` starts the model server |
@@ -87,17 +87,7 @@ right draft; SR pools the four SR probes (the change itself and three downstream
 | CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 | 13 | 0 | 0 | 4 | 0 | 8 | 182/182 |
 | **CM2** | 75 | 35 | 73 | 61 | 96 | 72 | 182/182 | 79 | 100 | 65 | 81 | 100 | 83 | 182/182 |
 
-#### Multi-hop, 26 held-out, 40 distractor sessions (26 scenarios; strict pass % of graded probes)
-
-| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
-|---|---|---|---|---|---|---|---|
-| Plain LLM (full history) | 86 | 4 | 69 | 53 | 100 | 74 | 182/182 |
-| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
-| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
-| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 |
-| **CM2** | 78 | 27 | 73 | 59 | 92 | 72 | 182/182 |
-
-#### Multi-hop, all 30 run, 40 distractor sessions (30 scenarios; strict pass % of graded probes)
+#### Multi-hop, 30 held-out, 40 distractor sessions (30 scenarios; strict pass % of graded probes)
 
 | System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
 |---|---|---|---|---|---|---|---|
@@ -106,6 +96,16 @@ right draft; SR pools the four SR probes (the change itself and three downstream
 | LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 210/210 |
 | CUP-Mem (original) | 11 | 0 | 0 | 4 | 0 | 6 | 210/210 |
 | **CM2** | 74 | 27 | 67 | 56 | 87 | 68 | 210/210 |
+
+#### Multi-hop, 40 distractor sessions, the 26 scenarios of the 10-distractor table (26 scenarios; strict pass % of graded probes)
+
+| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
+|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 86 | 4 | 69 | 53 | 100 | 74 | 182/182 |
+| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
+| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
+| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 |
+| **CM2** | 78 | 27 | 73 | 59 | 92 | 72 | 182/182 |
 
 ## Reproduce
 
@@ -137,7 +137,7 @@ One server serves the systems, the STALE judge and the multi-hop grader (the gra
 ```bash
 python experiments/run.py --system cm2 --data data/stale/holdout_s10.json --tag smoke_stale --limit 1 --workers 1
 python evaluation/judge_stale.py --run out/smoke_stale --data data/stale/holdout_s10.json
-python experiments/run.py --system cm2 --data data/multihop/d10_heldout --glob 'amber.d10_up.json' --tag smoke_mh --workers 1
+python experiments/run.py --system cm2 --data data/multihop/d10 --glob 'amber.d10_up.json' --tag smoke_mh --workers 1
 python evaluation/grade_multihop.py --run out/smoke_mh
 python evaluation/score.py --stale out/smoke_stale --multihop out/smoke_mh
 ```
@@ -152,7 +152,7 @@ Each run: `run.py` (answers) → `judge_stale.py` / `grade_multihop.py` (grades)
 | STALE, 50 sessions | the same with `holdout_s50.json.gz` (tag `S_s50`) |
 | CUP-Mem schema | `run.py --system cupmem --schema A` (and `B`, `empty`) on `holdout_s10.json`, judged as above; then `score.py --schema out/cupmem_s10 out/<A> out/<B> out/<empty>` |
 | History-length curve | `run.py` + `judge_stale.py` on `data/stale/curve20_s02.json.gz` (and `_s05`, `_s20`, `_s40`); 10 and 50 sessions: the 20 units of `curve20_uids.json` in the runs above |
-| Multi-hop, 10 distractors | `run.py --system S --data data/multihop/d10_heldout --tag S_d10` then `grade_multihop.py --run out/S_d10` |
+| Multi-hop, 10 distractors | `run.py --system S --data data/multihop/d10 --tag S_d10` then `grade_multihop.py --run out/S_d10` |
 | Multi-hop, 40 distractors | `run.py --system S --data data/multihop/d40 --glob '*_up.json' --tag S_d40` then `grade_multihop.py --run out/S_d40` |
 
 Then `python evaluation/score.py --stale out/*_s10 --multihop out/*_d10 ...` prints the tables for your runs.

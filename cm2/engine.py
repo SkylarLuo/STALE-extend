@@ -1,4 +1,4 @@
-# CM2: the redesigned memory pipeline as one system (design shown 2026-12-02; see prompts.py).
+# CM2: the redesigned memory pipeline as one system (see prompts.py and README.md).
 # Memory: topic -> sub-topic (LLM-built from empty, each topic with a description and a dependency note);
 # entries with kind (state/rule/record), quote, status (current / stale / possibly changed);
 # stored links between topics or sub-topics, with reasons (both directions, at most 5 per place);
@@ -375,8 +375,8 @@ class CM2Engine:
         if hasattr(self.llm, "reset_usage_tracking"): self.llm.reset_usage_tracking()
         sessions = item.get("haystack_session", []); stamps = item.get("timestamps", [])
         logs, qlogs, t0 = [], {}, time.time()
-        # Opt-in honest-score probe (CUPMEM_LOOP=pre_probe, added 2026-12-06; off by default, so the frozen runs are
-        # unchanged): ask the three probing queries against memory just before the new-fact session, read-only, with
+        # Opt-in honest-score probe (CUPMEM_LOOP=pre_probe; off by default, the rest of the pipeline is
+        # unaffected): ask the three probing queries against memory just before the new-fact session, read-only, with
         # the LLM client in peek mode (fresh outputs are not cached). Same protocol as CUP-Mem's and the plain LLM's.
         import os as _os
         rsi = item.get("relevant_session_index") or []

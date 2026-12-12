@@ -126,7 +126,7 @@ ap.add_argument("--schema", nargs=4, metavar=("ORIGINAL", "HALF_A", "HALF_B", "E
 a = ap.parse_args()
 
 if a.reported:
-    held = {p.name.split(".")[0] for p in (ROOT / "data" / "multihop" / "d10_heldout").glob("*_up.json")}
+    held = {p.name.split(".")[0] for p in (ROOT / "data" / "multihop" / "d10").glob("*_up.json")}
     s10 = jl(RES / "stale_s10.jsonl")
     print("## STALE\n")
     stale_table(s10, "STALE, 80 held-out units, 10 sessions")
@@ -136,8 +136,8 @@ if a.reported:
     print("## Multi-hop\n")
     multihop_table(jl(RES / "multihop_d10.jsonl"), "Multi-hop, 26 held-out, 10 distractor sessions", held)
     d40 = jl(RES / "multihop_d40.jsonl")
-    multihop_table(d40, "Multi-hop, 26 held-out, 40 distractor sessions", held, ("up",))
-    multihop_table(d40, "Multi-hop, all 30 run, 40 distractor sessions", None, ("up",))
+    multihop_table(d40, "Multi-hop, 30 held-out, 40 distractor sessions", None, ("up",))
+    multihop_table(d40, "Multi-hop, 40 distractor sessions, the 26 scenarios of the 10-distractor table", held, ("up",))
 for d in a.stale:
     rows = [dict(r, system=Path(d).name) for r in jl(Path(d) / "grades.jsonl")]
     stale_table(rows, f"STALE, {Path(d).name}", (Path(d).name,))

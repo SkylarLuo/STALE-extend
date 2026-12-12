@@ -1,6 +1,6 @@
 """Prepare distractor screening or export a reviewed pool. Runs offline.
 
-Example (from the workspace root):
+Example (from the repository root):
     python -B data_generation/extract_distractors.py --stale stale_subset_5_T1.json --scenarios memory_eval/datasets_from_gemini
 
 Send the resulting packet to a reviewer with its reviewer_prompt. Save the

@@ -2,8 +2,7 @@
 
 CM2 rebuilds CUP-Mem's memory pipeline as one system. It starts from an empty memory; the model builds the structure
 (topics, sub-topics, links with reasons) and does the reasoning about what changed. There are no code guards, no fixed
-hint lists and no view of the whole memory at once. `engine.py` and `prompts.py` are the frozen version (v8) of every
-reported run. It uses CUP-Mem's LLM client and embedding retriever (`third_party/cup_mem`). How to run it: the
+hint lists and no view of the whole memory at once. `engine.py` and `prompts.py` are the exact code of every reported run. It uses CUP-Mem's LLM client and embedding retriever (`third_party/cup_mem`). How to run it: the
 top-level README.
 
 - **Memory.** Topics and sub-topics that the model creates as it goes, each with a description and a dependency note.

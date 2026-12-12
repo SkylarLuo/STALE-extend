@@ -1,7 +1,7 @@
 # Run one system on one benchmark input and save its answers.
 #
 #   python experiments/run.py --system cm2 --data data/stale/holdout_s10.json --tag cm2_s10 --port 8000
-#   python experiments/run.py --system plain --data data/multihop/d10_heldout --tag plain_d10 --port 8000
+#   python experiments/run.py --system plain --data data/multihop/d10 --tag plain_d10 --port 8000
 #
 # --system  plain | cupmem | cm2 | amem | mem0 | lightmem
 # --data    a STALE file (list of units, .json or .json.gz) or a multi-hop folder (one JSON per history)
