@@ -24,32 +24,88 @@ that change through the facts that depend on it. This repository contains:
 | `third_party/` | CUP-Mem and the STALE judge as used, install notes for A-Mem / Mem0 / LightMem ([README](third_party/README.md)) |
 | `results/` | per-unit results of every reported run and `tables.md` |
 
-## Main results (held-out; Qwen3.5-9B for every system, thinking off; judges with thinking on)
+## Results (held-out; Qwen3.5-9B for every system, thinking off; judges and graders with thinking on)
 
-**STALE, 80 units, 10 sessions** (final / honest pass %):
+Reproduced by `python evaluation/score.py --reported` (also in [`results/tables.md`](results/tables.md)).
+STALE cells are **final / honest** pass %. Multi-hop cells are strict pass %: PR and IPA need the right belief and the
+right draft; SR pools the four SR probes (the change itself and three downstream hops); Overall = mean of SR, PR, IPA;
+"all 7" = all seven probes including retention.
 
-| System | Type I overall | Type II overall | **Overall** |
+### STALE
+
+#### STALE, 80 held-out units, 10 sessions (final / honest pass %; T1 n=44, T2 n=36)
+
+| System | T1 SR | T1 PR | T1 IPA | T1 overall | T2 SR | T2 PR | T2 IPA | T2 overall | **Overall** |
+|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 36/25 | 2/2 | 45/36 | 28/21 | 8/6 | 3/3 | 31/22 | 14/10 | **22/16** |
+| A-Mem | 45/41 | 5/5 | 50/43 | 33/30 | 19/17 | 6/6 | 33/31 | 19/18 | **27/24** |
+| Mem0 | 55/30 | 36/27 | 45/32 | 45/30 | 36/19 | 28/17 | 47/25 | 37/20 | **42/25** |
+| LightMem | 52/50 | 11/9 | 39/34 | 34/31 | 28/25 | 14/14 | 22/14 | 21/18 | **28/25** |
+| CUP-Mem (original) | 84/32 | 86/36 | 61/32 | 77/33 | 81/22 | 78/25 | 56/19 | 71/22 | **75/28** |
+| **CM2** | 80/55 | 80/68 | 89/66 | 83/63 | 61/47 | 61/56 | 56/44 | 59/49 | **72/57** |
+
+#### CUP-Mem schema intervention, STALE 10 sessions (final / honest pass %)
+
+| Configuration | Type I | Type II | Overall |
 |---|---|---|---|
-| Plain LLM (full history) | 28/21 | 14/10 | 22/16 |
-| A-Mem | 33/30 | 19/18 | 27/24 |
-| Mem0 | 45/30 | 37/20 | 42/25 |
-| LightMem | 34/31 | 21/18 | 28/25 |
-| CUP-Mem (original) | 77/33 | 71/22 | 75/28 |
-| **CM2** | 83/63 | 59/49 | **72/57** |
+| Half: covered | 84/32 | 78/32 | 81/32 |
+| Half: not covered | 81/31 | 78/24 | 80/28 |
+| Original | 77/33 | 71/22 | 75/28 |
+| Empty start | 80/52 | 71/40 | 76/46 |
 
-**Multi-hop, 26 scenarios, 10 distractors** (strict pass %; Overall = mean of SR, PR, IPA):
+#### STALE, 80 held-out units, 50 sessions (final / honest pass %; T1 n=44, T2 n=36)
 
-| System | Updated: SR | PR | IPA | Overall | No-update: SR | PR | IPA | Overall |
-|---|---|---|---|---|---|---|---|---|
-| Plain LLM (full history) | 97 | 4 | 69 | 57 | 75 | 83 | 38 | 65 |
-| A-Mem | 98 | 8 | 50 | 52 | 85 | 92 | 62 | 79 |
-| Mem0 | 0 | 0 | 0 | 0 | 0 | 46 | 0 | 15 |
-| LightMem | 0 | 0 | 0 | 0 | 0 | 50 | 0 | 17 |
-| CUP-Mem (original) | 12 | 0 | 0 | 4 | 13 | 0 | 0 | 4 |
-| **CM2** | 75 | **35** | **73** | **61** | 79 | **100** | 65 | **81** |
+| System | T1 SR | T1 PR | T1 IPA | T1 overall | T2 SR | T2 PR | T2 IPA | T2 overall | **Overall** |
+|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 34/18 | 5/5 | 25/14 | 21/12 | 11/8 | 0/0 | 22/17 | 11/8 | **17/10** |
+| Mem0 | 55/27 | 25/16 | 43/30 | 41/24 | 25/11 | 22/11 | 33/17 | 27/13 | **35/19** |
+| LightMem | 43/34 | 14/11 | 36/30 | 31/25 | 28/25 | 17/17 | 33/28 | 26/23 | **29/24** |
+| CUP-Mem (original) | 93/14 | 86/14 | 45/7 | 75/11 | 75/17 | 72/17 | 33/11 | 60/15 | **68/13** |
+| **CM2** | 73/43 | 73/55 | 57/32 | 67/43 | 50/25 | 44/28 | 42/19 | 45/24 | **58/35** |
 
-Longer histories (STALE 50 sessions, multi-hop 40 distractors), the CUP-Mem schema experiment, the history-length
-curve and per-probe / per-type splits: [`results/tables.md`](results/tables.md).
+#### History length, 20 held-out STALE units (final pass %, mean of SR / PR / IPA)
+
+| Sessions | Plain LLM (full history) SR / PR / IPA (all) | CUP-Mem (original) SR / PR / IPA (all) | **CM2** SR / PR / IPA (all) |
+|---|---|---|---|
+| 2 | 45 / 10 / 45 (33) | 85 / 85 / 70 (80) | 70 / 80 / 65 (72) |
+| 5 | 30 / 0 / 40 (23) | 80 / 80 / 80 (80) | 65 / 60 / 70 (65) |
+| 10 | 25 / 0 / 45 (23) | 85 / 85 / 65 (78) | 60 / 55 / 60 (58) |
+| 20 | 20 / 0 / 40 (20) | 80 / 90 / 40 (70) | 75 / 60 / 70 (68) |
+| 40 | 25 / 0 / 20 (15) | 90 / 80 / 35 (68) | 65 / 60 / 35 (53) |
+| 50 | 30 / 0 / 15 (15) | 80 / 75 / 30 (62) | 60 / 50 / 60 (57) |
+
+### Multi-hop
+
+#### Multi-hop, 26 held-out, 10 distractor sessions (26 scenarios; strict pass % of graded probes)
+
+| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded | No-update: SR | PR | IPA | Overall | Retention | all 7 | graded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 97 | 4 | 69 | 57 | 100 | 80 | 182/182 | 75 | 83 | 38 | 65 | 100 | 74 | 168/182 |
+| A-Mem | 98 | 8 | 50 | 52 | 100 | 79 | 182/182 | 85 | 92 | 62 | 79 | 100 | 85 | 182/182 |
+| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 | 0 | 46 | 0 | 15 | 0 | 7 | 182/182 |
+| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 | 0 | 50 | 0 | 17 | 0 | 7 | 182/182 |
+| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 | 13 | 0 | 0 | 4 | 0 | 8 | 182/182 |
+| **CM2** | 75 | 35 | 73 | 61 | 96 | 72 | 182/182 | 79 | 100 | 65 | 81 | 100 | 83 | 182/182 |
+
+#### Multi-hop, 26 held-out, 40 distractor sessions (26 scenarios; strict pass % of graded probes)
+
+| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
+|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 86 | 4 | 69 | 53 | 100 | 74 | 182/182 |
+| Mem0 | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
+| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 182/182 |
+| CUP-Mem (original) | 12 | 0 | 0 | 4 | 0 | 7 | 182/182 |
+| **CM2** | 78 | 27 | 73 | 59 | 92 | 72 | 182/182 |
+
+#### Multi-hop, all 30 run, 40 distractor sessions (30 scenarios; strict pass % of graded probes)
+
+| System | Updated: SR | PR | IPA | Overall | Retention | all 7 | graded |
+|---|---|---|---|---|---|---|---|
+| Plain LLM (full history) | 86 | 3 | 70 | 53 | 100 | 74 | 210/210 |
+| Mem0 | 0 | 0 | 0 | 0 | 10 | 1 | 210/210 |
+| LightMem | 0 | 0 | 0 | 0 | 0 | 0 | 210/210 |
+| CUP-Mem (original) | 11 | 0 | 0 | 4 | 0 | 6 | 210/210 |
+| **CM2** | 74 | 27 | 67 | 56 | 87 | 68 | 210/210 |
 
 ## Reproduce
 
