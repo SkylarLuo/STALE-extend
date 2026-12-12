@@ -1,7 +1,8 @@
 # Result tables (file reading only, no GPU).
 #   python evaluation/score.py --reported                      # every table in the report, from results/*.jsonl
-#   python evaluation/score.py --stale out/stale/cm2_s10 ...    # STALE tables for your own runs (after judge_stale.py)
-#   python evaluation/score.py --multihop out/multihop/cm2_d10  # multi-hop tables for your own runs (after grade_multihop.py)
+#   python evaluation/score.py --stale out/cm2_s10 out/plain_s10   # STALE tables for your own runs (after judge_stale.py)
+#   python evaluation/score.py --multihop out/cm2_d10           # multi-hop tables for your own runs (after grade_multihop.py)
+#   python evaluation/score.py --schema out/cupmem_s10 out/cupmem_A out/cupmem_B out/cupmem_empty   # schema table
 #
 # STALE: final pass = STALE's judge passes the answer. Honest pass = final pass AND the early reply (the same question,
 #   asked just before the session with the new evidence, when the old fact is still true) was classified HOLDS.
@@ -120,6 +121,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--reported", action="store_true", help="tables from results/*.jsonl")
 ap.add_argument("--stale", nargs="*", default=[], help="run folders with grades.jsonl from evaluation/judge_stale.py")
 ap.add_argument("--multihop", nargs="*", default=[], help="run folders with grades.jsonl from evaluation/grade_multihop.py")
+ap.add_argument("--schema", nargs=4, metavar=("ORIGINAL", "HALF_A", "HALF_B", "EMPTY"),
+                help="the four CUP-Mem STALE runs of the schema table (run folders, judged)")
 a = ap.parse_args()
 
 if a.reported:
@@ -138,7 +141,11 @@ if a.reported:
 for d in a.stale:
     rows = [dict(r, system=Path(d).name) for r in jl(Path(d) / "grades.jsonl")]
     stale_table(rows, f"STALE, {Path(d).name}", (Path(d).name,))
+if a.schema:
+    rows = [dict(r, system=s) for d, s in zip(a.schema, ("cupmem", "cupmem_schema_A", "cupmem_schema_B", "cupmem_empty"))
+            for r in jl(Path(d) / "grades.jsonl")]
+    schema_table(rows)
 for d in a.multihop:
-    rows = [dict(r, system=Path(d).name) for r in jl(Path(d) / "grades.jsonl")]
+    rows = [dict(r, system=Path(d).name) for f in sorted(Path(d).glob("grades*.jsonl")) for r in jl(f) if "belief_pass" in r]
     multihop_table(rows, f"Multi-hop, {Path(d).name}", None, tuple(sorted({r["variant"] for r in rows}, reverse=True)),
                    (Path(d).name,))

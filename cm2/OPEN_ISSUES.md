@@ -22,3 +22,11 @@
 3. **Materialise derived facts on the write path (option 1).** On the scenarios, apply the rule chain at write
    time ("active desk = LF-94") so the answer needs one search. v7 tried storing implied facts on STALE (4-5x
    slower, not better); never tried on the scenarios.
+
+4. **Longer histories (STALE, 50 sessions).** The honest score falls from 57 to 35 between 10 and 50 sessions, for two
+   reasons of about equal size. (a) The early reply already calls the old fact changed in 61 of 240 probes (16 at 10
+   sessions): W9 accepts "this shifts their focus" from an unrelated distractor session as a contradiction (e.g. "now
+   freelancing in Tokyo" against "mostly indoors"), or a distractor fact that looks like a conflict sits in memory and
+   the answer uses it. (b) With about 2.7x more topics, W7 no longer reaches the old fact at the new-evidence session
+   (judged in 33 of 66 units against 44 of 65). Candidate fixes within the CM2 principles: tighten the W9 wording so
+   only a direct replacement counts; shortlist candidate topics by links and embeddings before W7.

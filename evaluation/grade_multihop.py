@@ -1,9 +1,10 @@
-# Grade CM2's scenario answers against the scenario release's gold (data/multihop/gold, plus the four rebuilt files in data/multihop/gold_extra), with the same
-# Qwen3.5-9B thinking grader and strict rule used for every system in the results table:
+# Grade multi-hop answers against the gold (data/multihop/gold) with the Qwen3.5-9B thinking grader used for every
+# system in the results:
 #   SR / retention pass on belief; PR / IPA need belief AND action (the requested draft, correctly addressed).
 #   Also flags wrong_value_endorsed: the other variant's value presented as current.
-# Only scenarios whose gold lists per-probe expectations for both variants are graded.
-#   python grade_scenarios.py --port 8000 [--tag cm2_d10]      -> out/<tag>/grades.jsonl (cached; rerun grades the rest)
+#   python evaluation/grade_multihop.py --run out/cm2_d10 --port 8000   -> out/cm2_d10/grades.jsonl
+# Resumable: graded probes are cached in grades.jsonl and skipped on a rerun. Several machines can grade one run
+# with --shard i/n (each writes grades.<i>.jsonl; score.py reads them all).
 import argparse
 import json
 import re
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from openai import OpenAI
 
-HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 KW = dict(temperature=1.0, top_p=0.95, presence_penalty=1.5,
           extra_body={"top_k": 20, "chat_template_kwargs": {"enable_thinking": True}})
 VAR = {"up": "updated", "nu": "no_update"}
@@ -85,13 +86,15 @@ fmt = lambda v: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, required=True); ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--tag", default="cm2_d10"); ap.add_argument("--workers", type=int, default=16)
-    ap.add_argument("--gold", default=f'{HERE.parent / "data" / "multihop" / "gold"},{HERE.parent / "data" / "multihop" / "gold_extra"}')
+    ap.add_argument("--run", required=True, help="run folder written by experiments/run.py, e.g. out/cm2_d10")
+    ap.add_argument("--workers", type=int, default=16); ap.add_argument("--shard", default="0/1")
+    ap.add_argument("--gold", default=str(ROOT / "data" / "multihop" / "gold"))
     a = ap.parse_args()
-    out_dir = HERE / "out" / a.tag; cache = out_dir / "grades.jsonl"
-    gold = {k: v for g in a.gold.split(",") for k, v in gold_rows(g).items()}  # several dirs: comma-separated
-    done = {json.loads(l)["key"] for l in open(cache)} if cache.exists() else set()
-    tasks = [("|".join(k), gold[k], q, ans) for k, (q, ans) in answers(out_dir).items() if k in gold and "|".join(k) not in done]
+    out_dir = Path(a.run); i, n = map(int, a.shard.split("/"))
+    cache = out_dir / ("grades.jsonl" if n == 1 else f"grades.{i}.jsonl")
+    gold = gold_rows(a.gold)
+    done = {json.loads(l)["key"] for f in out_dir.glob("grades*.jsonl") for l in open(f)}
+    tasks = [("|".join(k), gold[k], q, ans) for k, (q, ans) in sorted(answers(out_dir).items()) if k in gold and "|".join(k) not in done][i::n]
     print(f"{len(gold)} gold rows, {len(done)} graded, {len(tasks)} to grade", flush=True)
     cli = OpenAI(api_key="EMPTY", base_url=f"http://{a.host}:{a.port}/v1", timeout=3600, max_retries=0)
     model = cli.models.list().data[0].id; lock = threading.Lock()
@@ -109,7 +112,9 @@ def main():
             except Exception as ex:
                 out = {"error": str(ex)[:200]}
         with lock, open(cache, "a") as f:
-            f.write(json.dumps({"key": key, "type": g["type"], **(out or {"error": "unparsed", "raw": txt[:300]})}, ensure_ascii=False) + "\n")
+            sc, var, probe = key.split("|")
+            f.write(json.dumps({"key": key, "scenario": sc, "variant": var, "probe": probe, "type": g["type"],
+                                **(out or {"error": "unparsed", "raw": txt[:300]})}, ensure_ascii=False) + "\n")
 
     with ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(run, tasks))

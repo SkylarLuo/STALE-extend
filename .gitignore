@@ -37,3 +37,7 @@ checkpoints/
 
 # CM2 per-unit results (read by cm2/score.py --reported)
 !results/*.jsonl
+
+# run outputs and local model files
+out/
+third_party/cup_mem/models/all-MiniLM-L6-v2/
