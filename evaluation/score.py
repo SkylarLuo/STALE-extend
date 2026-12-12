@@ -138,6 +138,8 @@ if a.reported:
     multihop_table(jl(RES / "multihop_d10.jsonl"), "Multi-hop, 10 distractor sessions, updated and no-update "
                    "(26 of the 30 scenarios: the four pilots were not run by every system at 10 distractors)", held)
 for d in a.stale:
+    if not (Path(d) / "grades.jsonl").exists():
+        print(f"(skipped {d}: no grades.jsonl; run evaluation/judge_stale.py first)\n"); continue
     rows = [dict(r, system=Path(d).name) for r in jl(Path(d) / "grades.jsonl")]
     stale_table(rows, f"STALE, {Path(d).name}", (Path(d).name,))
 if a.schema:
@@ -146,5 +148,7 @@ if a.schema:
     schema_table(rows)
 for d in a.multihop:
     rows = [dict(r, system=Path(d).name) for f in sorted(Path(d).glob("grades*.jsonl")) for r in jl(f) if "belief_pass" in r]
+    if not rows:
+        print(f"(skipped {d}: no grades; run evaluation/grade_multihop.py first)\n"); continue
     multihop_table(rows, f"Multi-hop, {Path(d).name}", None, tuple(sorted({r["variant"] for r in rows}, reverse=True)),
                    (Path(d).name,))
