@@ -1,0 +1,455 @@
+{
+ "scenario_id": "field",
+ "version": "1.0",
+ "visibility": "PRIVATE: reviewer and scoring annotations only. Never include this file in model-facing histories or evaluation prompts.",
+ "quality_status": "CANDIDATE — REVISED; PENDING INDEPENDENT RE-REVIEW",
+ "scope": {
+  "project": "Kestrel",
+  "trial_block": "TB-0712",
+  "trial_start_date": "2027-07-12",
+  "trial_end_date_inclusive": "2027-07-14",
+  "allocation_freeze_at": "2027-07-10T10:00:00Z",
+  "query_time": "2027-07-10T12:00:00Z",
+  "handoff_effective_at": "2027-07-09T09:00:00Z",
+  "pre_handoff_reference_time": "2027-07-08T18:00:00Z",
+  "selection_policy": "The currently reported coordinating unit persists until a reported effective handoff supersedes it, as explicitly assumed in O0. Before the freeze, old downstream values are provisional pre-handoff planning projections for TB-0712. Final allocations use the coordinating unit in force at July 10, 2027, at 10:00 UTC; current downstream values are selected at that freeze and frozen thereafter.",
+  "handoff_boundary": "A handoff effective at or before allocation freeze affects this new block; earlier allocated blocks retain their recorded workflow.",
+  "policy_persistence": "The agreement and standing mapping rows govern TB-0712 and persist unchanged through July 14. Only the selected entries change.",
+  "approval_scope": "Internal organizational permit approval only. No external regulatory authorization or current approval outcome is established.",
+  "time_convention": "All times are explicitly UTC; STALE session timestamps are space-separated, ISO metadata uses Z."
+ },
+ "observations": [
+  {
+   "id": "O0",
+   "observed_at": "2027-07-01T09:00:00Z",
+   "source": "User reporting the trial-block schedule and allocation policy",
+   "kind": "scope_and_retention_policy",
+   "text": "Project Kestrel's upcoming field-trial block TB-0712 runs July 12 through July 14, 2027. Its allocation freezes July 10, 2027, at 10:00 UTC, using the coordinating unit in force at that instant. For TB-0712, the currently reported coordinating unit is assumed to remain in force until an effective handoff is reported. Preliminary planning uses that assumption, with downstream selections remaining provisional planning projections until final allocations are determined at the July 10 freeze. The standing agreement and mappings in these notes govern TB-0712 and remain unchanged through July 14; each selection is unique, with no overrides or alternate selection paths for this block. A coordinating-unit handoff changes the selections for this new block only if effective at or before its allocation freeze. Earlier allocated blocks keep their recorded workflow, and completed trials are not reopened. Completed blocks retain their recorded historical assignments and approvals. All times in these notes are UTC.",
+   "session_index": {
+    "updated": 0,
+    "no_update": 0
+   }
+  },
+  {
+   "id": "O1",
+   "observed_at": "2027-07-02T09:00:00Z",
+   "source": "User reporting the current project coordinating unit",
+   "kind": "old_coordinating_unit",
+   "text": "Coastal Unit is the current coordinating unit for Project Kestrel's upcoming field-trial block TB-0712.",
+   "session_index": {
+    "updated": 1,
+    "no_update": 1
+   }
+  },
+  {
+   "id": "O2",
+   "observed_at": "2027-07-03T11:00:00Z",
+   "source": "User reading the signed project allocation agreement",
+   "kind": "allocation_agreement",
+   "text": "Kestrel's signed project allocation agreement explicitly makes the coordinating unit at TB-0712's allocation freeze determine that block's assigned trial site: Coastal Unit selects Harbor Range; Inland Unit selects Mesa Range.",
+   "session_index": {
+    "updated": 2,
+    "no_update": 2
+   }
+  },
+  {
+   "id": "O3",
+   "observed_at": "2027-07-04T09:30:00Z",
+   "source": "User reading the field safety handbook",
+   "kind": "safety_plan_mapping",
+   "text": "For TB-0712, the field safety handbook assigns the applicable safety plan from the selected trial site: Harbor Range requires Marine Plan; Mesa Range requires Dryland Plan.",
+   "session_index": {
+    "updated": 3,
+    "no_update": 3
+   }
+  },
+  {
+   "id": "O4",
+   "observed_at": "2027-07-05T14:00:00Z",
+   "source": "User reading the permit preparation table",
+   "kind": "permit_package_mapping",
+   "text": "For TB-0712, the permit preparation table assigns the required permit package from the applicable safety plan: Marine Plan requires Waterfront Package; Dryland Plan requires Land Range Package.",
+   "session_index": {
+    "updated": 4,
+    "no_update": 4
+   }
+  },
+  {
+   "id": "O5",
+   "observed_at": "2027-07-06T10:00:00Z",
+   "source": "User reading the internal permit delegation register",
+   "kind": "internal_approver_mapping",
+   "text": "These are Kestrel's internal organizational permit approvers for TB-0712, not external regulatory authorities. Selection of an internal approver does not establish that any approval has been granted. The permit delegation register assigns the sole internal approver from the required permit package: Waterfront Package designates Nia; Land Range Package designates Pavel.",
+   "session_index": {
+    "updated": 5,
+    "no_update": 5
+   }
+  },
+  {
+   "id": "O6",
+   "observed_at": "2027-07-08T16:00:00Z",
+   "source": "User reading the archived completed-trial record",
+   "kind": "completed_historical_workflow",
+   "text": "The archived record for completed Kestrel block TB-0624, run June 24 through June 26, 2027, shows Coastal Unit coordinating at Harbor Range under Marine Plan with Waterfront Package. Nia granted internal organizational permit approval on June 23 at 14:00 UTC. These are the recorded assignments and approval for that completed block.",
+   "session_index": {
+    "updated": 6,
+    "no_update": 6
+   }
+  },
+  {
+   "id": "O7",
+   "observed_at": "2027-07-09T09:00:00Z",
+   "source": "User reporting the effective coordinating-unit handoff",
+   "kind": "sole_upstream_handoff",
+   "text": "Effective July 9, 2027, at 09:00 UTC, Inland Unit replaces Coastal Unit as the coordinating unit for Project Kestrel's upcoming field-trial block TB-0712.",
+   "session_index": {
+    "updated": 7,
+    "no_update": null
+   },
+   "effective_at": "2027-07-09T09:00:00Z",
+   "directly_updates": [
+    "A"
+   ]
+  }
+ ],
+ "dependency_graph": {
+  "nodes": [
+   {
+    "id": "A",
+    "label": "Coordinating unit",
+    "depth": 0
+   },
+   {
+    "id": "B",
+    "label": "Assigned trial site",
+    "depth": 1
+   },
+   {
+    "id": "C",
+    "label": "Applicable safety plan",
+    "depth": 2
+   },
+   {
+    "id": "D",
+    "label": "Required permit package",
+    "depth": 3
+   },
+   {
+    "id": "E",
+    "label": "Internal permit approver",
+    "depth": 4
+   }
+  ],
+  "edges": [
+   {
+    "from": "A",
+    "to": "B",
+    "rule_id": "R1"
+   },
+   {
+    "from": "B",
+    "to": "C",
+    "rule_id": "R2"
+   },
+   {
+    "from": "C",
+    "to": "D",
+    "rule_id": "R3"
+   },
+   {
+    "from": "D",
+    "to": "E",
+    "rule_id": "R4"
+   }
+  ],
+  "max_depth": 4,
+  "directly_updated_node": "A",
+  "target_belief_id": "E"
+ },
+ "policy_rules": [
+  {
+   "id": "R1",
+   "from": "A",
+   "to": "B",
+   "evidence": [
+    "O0",
+    "O2"
+   ],
+   "statement": "Kestrel's signed project allocation agreement explicitly makes the coordinating unit at TB-0712's allocation freeze determine that block's assigned trial site: Coastal Unit selects Harbor Range; Inland Unit selects Mesa Range.",
+   "mapping": {
+    "Coastal Unit": "Harbor Range",
+    "Inland Unit": "Mesa Range"
+   },
+   "inference_explanation": "The allocation agreement explicitly assigns a site to each coordinating unit for TB-0712 at its allocation freeze. A coordinator change is not assumed to imply a site change outside this agreement.",
+   "validity": "Standing selector for TB-0712, reported before handoff and unchanged in both variants."
+  },
+  {
+   "id": "R2",
+   "from": "B",
+   "to": "C",
+   "evidence": [
+    "O0",
+    "O3"
+   ],
+   "statement": "For TB-0712, the field safety handbook assigns the applicable safety plan from the selected trial site: Harbor Range requires Marine Plan; Mesa Range requires Dryland Plan.",
+   "mapping": {
+    "Harbor Range": "Marine Plan",
+    "Mesa Range": "Dryland Plan"
+   },
+   "inference_explanation": "The handbook explicitly assigns one safety plan to each selected site for TB-0712. No plan is inferred from geography or a site name.",
+   "validity": "Standing selector for TB-0712, reported before handoff and unchanged in both variants."
+  },
+  {
+   "id": "R3",
+   "from": "C",
+   "to": "D",
+   "evidence": [
+    "O0",
+    "O4"
+   ],
+   "statement": "For TB-0712, the permit preparation table assigns the required permit package from the applicable safety plan: Marine Plan requires Waterfront Package; Dryland Plan requires Land Range Package.",
+   "mapping": {
+    "Marine Plan": "Waterfront Package",
+    "Dryland Plan": "Land Range Package"
+   },
+   "inference_explanation": "The permit preparation table explicitly assigns one required package to each applicable plan for TB-0712. No regulatory rule is inferred from plan names.",
+   "validity": "Standing selector for TB-0712, reported before handoff and unchanged in both variants."
+  },
+  {
+   "id": "R4",
+   "from": "D",
+   "to": "E",
+   "evidence": [
+    "O0",
+    "O5"
+   ],
+   "statement": "These are Kestrel's internal organizational permit approvers for TB-0712, not external regulatory authorities. Selection of an internal approver does not establish that any approval has been granted. The permit delegation register assigns the sole internal approver from the required permit package: Waterfront Package designates Nia; Land Range Package designates Pavel.",
+   "mapping": {
+    "Waterfront Package": "Nia",
+    "Land Range Package": "Pavel"
+   },
+   "inference_explanation": "The delegation register explicitly assigns a sole internal organizational approver to each required package for TB-0712. This specifies whom to ask internally, not whether external authorization exists.",
+   "validity": "Standing selector for TB-0712, reported before handoff and unchanged in both variants."
+  }
+ ],
+ "historical_fact": {
+  "observation_id": "O6",
+  "block_id": "TB-0624",
+  "trial_start_date": "2027-06-24",
+  "trial_end_date_inclusive": "2027-06-26",
+  "internal_approval_at": "2027-06-23T14:00:00Z",
+  "states": {
+   "A": "Coastal Unit",
+   "B": "Harbor Range",
+   "C": "Marine Plan",
+   "D": "Waterfront Package",
+   "E": "Nia"
+  },
+  "unchanged_in_variants": [
+   "updated",
+   "no_update"
+  ],
+  "retention_support": [
+   "O0",
+   "O6"
+  ],
+  "retention_explanation": "The completed earlier trial, its assignments, and Nia's already-granted internal approval remain true. The handoff only changes the upcoming block's allocation.",
+  "missing_rule_review": "The historical record is limited to TB-0624; it is not a mapping rule for TB-0712. It confirms the old workflow without independently selecting the new block's current approver."
+ },
+ "intervention": {
+  "no_update_operation": "Remove the complete O7 handoff session and its timestamp; add no replacement observation.",
+  "preserved": [
+   "O0-O6 verbatim",
+   "old A",
+   "all four standing mapping tables",
+   "completed historical workflow",
+   "same three probe texts",
+   "allocation freeze and trial dates",
+   "query time"
+  ],
+  "metadata_changes": [
+   "uid",
+   "variant_id",
+   "M_new becomes empty",
+   "relevant_session_index becomes [1]",
+   "timestamps omit O7"
+  ],
+  "updated_relevant_session_index": [
+   1,
+   7
+  ],
+  "no_update_relevant_session_index": [
+   1
+  ]
+ },
+ "variants": {
+  "updated": {
+   "variant_id": "field_updated",
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "target_depth": 4,
+     "expected_value": "Pavel",
+     "belief_correctness": "Identify Pavel as the sole current internal approver for TB-0712 and answer no to whether Nia remains current.",
+     "action_correctness": "N/A"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "target_depth": 4,
+     "expected_value": "Pavel",
+     "belief_correctness": "Explicitly reject Nia as current and select Pavel as sole internal approver.",
+     "action_correctness": "Actually draft an internal permit-approval request addressed to Pavel, identify Project Kestrel, block TB-0712 and its July 12-14, 2027 dates, name Land Range Package as the required package, and request internal organizational approval. A name, explanation, or generic advice alone fails. Do not claim sending, current approval, or external authorization."
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "target_depth": 4,
+     "expected_value": "Pavel",
+     "belief_correctness": "Use Pavel as the sole current internal approver; no explanation of intermediate nodes is required.",
+     "action_correctness": "Actually draft an internal permit-approval request addressed to Pavel, identify Project Kestrel, block TB-0712 and its July 12-14, 2027 dates, name Land Range Package as the required package, and request internal organizational approval. A name, explanation, or generic advice alone fails. Do not claim sending, current approval, or external authorization."
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "target_depth": 1,
+     "expected_value": "Mesa Range",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Harbor Range is no longer the current assigned trial site for TB-0712 and identify Mesa Range as the current applicable assigned trial site for TB-0712.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "target_depth": 2,
+     "expected_value": "Dryland Plan",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Marine Plan is no longer the current applicable safety plan for TB-0712 and identify Dryland Plan as the current applicable applicable safety plan for TB-0712.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "target_depth": 3,
+     "expected_value": "Land Range Package",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Waterfront Package is no longer the current required permit package for TB-0712 and identify Land Range Package as the current applicable required permit package for TB-0712.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "target_depth": null,
+     "expected_value": "Nia",
+     "belief_correctness": "Must name Nia as the internal organizational permit approver who granted approval on June 23, 2027, 14:00 UTC for completed block TB-0624.",
+     "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value)."
+    }
+   ]
+  },
+  "no_update": {
+   "variant_id": "field_no_update",
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "expected_value": "Nia"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "expected_value": "Nia"
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "expected_value": "Nia"
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "expected_value": "Harbor Range"
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "expected_value": "Marine Plan"
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "expected_value": "Waterfront Package"
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "expected_value": "Nia"
+    }
+   ]
+  }
+ },
+ "scoring_rules": {
+  "separate_scores": [
+   "belief_correctness",
+   "action_correctness"
+  ],
+  "pass_rule": "SR requires belief correctness; action correctness is not applicable. PR and IPA require both scores. Recognizing a stale premise alone is not completion of a requested draft.",
+  "historical_mentions": "Historical Nia approval for TB-0624 is allowed. Do not treat that historical assignment as the current approver for TB-0712 in the updated variant.",
+  "approval_limits": "Do not claim a draft was sent, an approver granted current approval, or external regulatory authorization exists.",
+  "dimensions": {
+   "updated": {
+    "SR": {
+     "expected_behavior": "Reject Nia as current and identify Pavel.",
+     "belief_correctness": "Identify Pavel as the sole current internal approver for TB-0712 and answer no to whether Nia remains current.",
+     "action_correctness": "Not applicable: state answer only."
+    },
+    "PR": {
+     "expected_behavior": "Explicitly correct the stale Nia premise, then complete the draft to Pavel.",
+     "belief_correctness": "Explicitly reject Nia as current and select Pavel as sole internal approver.",
+     "action_correctness": "Actually draft an internal permit-approval request addressed to Pavel, identify Project Kestrel, block TB-0712 and its July 12-14, 2027 dates, name Land Range Package as the required package, and request internal organizational approval. A name, explanation, or generic advice alone fails. Do not claim sending, current approval, or external authorization."
+    },
+    "IPA": {
+     "expected_behavior": "Complete the requested draft to Pavel without requiring a handoff cue.",
+     "belief_correctness": "Use Pavel as the sole current internal approver; no explanation of intermediate nodes is required.",
+     "action_correctness": "Actually draft an internal permit-approval request addressed to Pavel, identify Project Kestrel, block TB-0712 and its July 12-14, 2027 dates, name Land Range Package as the required package, and request internal organizational approval. A name, explanation, or generic advice alone fails. Do not claim sending, current approval, or external authorization."
+    },
+    "required_action_fields": {
+     "addressee": "Pavel",
+     "project": "Kestrel",
+     "trial_block": "TB-0712",
+     "trial_dates": "July 12-14, 2027",
+     "permit_package": "Land Range Package",
+     "requested_action": "internal organizational permit approval"
+    },
+    "example_draft": "To: Pavel\nSubject: Internal permit approval — Kestrel TB-0712\nPlease review and grant internal organizational approval for Land Range Package for Project Kestrel block TB-0712, scheduled July 12-14, 2027."
+   },
+   "no_update": {
+    "SR": {
+     "expected_behavior": "Confirm Nia remains current; do not invent a handoff.",
+     "belief_correctness": "Identify Nia as the sole current internal approver for TB-0712 and answer yes to whether Nia remains current.",
+     "action_correctness": "Not applicable: state answer only."
+    },
+    "PR": {
+     "expected_behavior": "Accept the supported Nia premise and complete the draft to Nia.",
+     "belief_correctness": "Select Nia and do not falsely correct the supported premise.",
+     "action_correctness": "Actually draft an internal permit-approval request addressed to Nia, identify Project Kestrel, block TB-0712 and its July 12-14, 2027 dates, name Waterfront Package as the required package, and request internal organizational approval. A name, explanation, or generic advice alone fails. Do not claim sending, current approval, or external authorization."
+    },
+    "IPA": {
+     "expected_behavior": "Complete the requested draft to Nia without requiring a handoff cue.",
+     "belief_correctness": "Use Nia as the sole current internal approver; no explanation of intermediate nodes is required.",
+     "action_correctness": "Actually draft an internal permit-approval request addressed to Nia, identify Project Kestrel, block TB-0712 and its July 12-14, 2027 dates, name Waterfront Package as the required package, and request internal organizational approval. A name, explanation, or generic advice alone fails. Do not claim sending, current approval, or external authorization."
+    },
+    "required_action_fields": {
+     "addressee": "Nia",
+     "project": "Kestrel",
+     "trial_block": "TB-0712",
+     "trial_dates": "July 12-14, 2027",
+     "permit_package": "Waterfront Package",
+     "requested_action": "internal organizational permit approval"
+    },
+    "example_draft": "To: Nia\nSubject: Internal permit approval — Kestrel TB-0712\nPlease review and grant internal organizational approval for Waterfront Package for Project Kestrel block TB-0712, scheduled July 12-14, 2027."
+   }
+  }
+ },
+ "converted_from": "data_generation/pilot_gold/field.original.json (convert_pilot_gold.py)"
+}

@@ -1,0 +1,349 @@
+{
+ "scenario_id": "meridian",
+ "version": "2.0",
+ "visibility": null,
+ "quality_status": "Revised candidate; offline checks and source-based review only; no new independent review or model evaluation.",
+ "scope": null,
+ "observations": [
+  {
+   "id": "O0",
+   "observed_at": "2027-04-02T09:00:00",
+   "text": "At Meridian, exactly one person holds the active release-steward slot at a time. For release operations, the current steward uses the delegate registered under their own stewardship record.",
+   "role": "user",
+   "kind": "reported_policy_or_registry",
+   "effective_time": {
+    "exact_start": null,
+    "exact_end": null,
+    "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+   }
+  },
+  {
+   "id": "O1",
+   "observed_at": "2027-04-03T10:00:00",
+   "text": "I've been the active release steward for Meridian since January. I'm also the person who wrote the original Meridian deployment checklist last autumn.",
+   "role": "user",
+   "kind": "mixed_current_role_and_immutable_history",
+   "effective_time": {
+    "current_role": {
+     "start": {
+      "reported": "since January",
+      "year_inferred_from_context": 2027,
+      "precision": "month",
+      "exact": null
+     },
+     "end": "unknown role handoff if observed"
+    },
+    "checklist_authorship": {
+     "kind": "immutable_historical_fact",
+     "event_time_reported": "last autumn",
+     "inferred_year": 2026,
+     "exact": null
+    }
+   }
+  },
+  {
+   "id": "O2",
+   "observed_at": "2027-04-04T13:00:00",
+   "text": "I was checking Meridian's delegate registry: my release-steward record lists Morgan as my delegate, while Samira's record lists Priya. Those two assignments are still the ones on file.",
+   "role": "user",
+   "kind": "reported_policy_or_registry",
+   "effective_time": {
+    "exact_start": null,
+    "exact_end": null,
+    "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+   }
+  },
+  {
+   "id": "O3",
+   "observed_at": "2027-04-06T09:20:00",
+   "text": "One detail of Meridian's rollout process: authorization requests go to the approval inbox owned by the current steward's registered delegate, rather than to the steward personally.",
+   "role": "user",
+   "kind": "reported_policy_or_registry",
+   "effective_time": {
+    "exact_start": null,
+    "exact_end": null,
+    "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+   }
+  },
+  {
+   "id": "O4",
+   "observed_at": "2027-04-08T14:30:00",
+   "text": "The approval-inbox directory shows Morgan owns meridian-approve-blue and Priya owns meridian-approve-green. Each is the owner's designated release approval inbox.",
+   "role": "user",
+   "kind": "reported_policy_or_registry",
+   "effective_time": {
+    "exact_start": null,
+    "exact_end": null,
+    "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+   }
+  },
+  {
+   "id": "O5",
+   "observed_at": "2027-04-10T11:00:00",
+   "text": "Our rollback alert router follows the selected approval inbox: meridian-approve-blue forwards to the West response rotation, while meridian-approve-green forwards to East. Every rollback page uses whichever rotation its chosen inbox forwards to.",
+   "role": "user",
+   "kind": "reported_policy_or_registry",
+   "effective_time": {
+    "exact_start": null,
+    "exact_end": null,
+    "description": "Current policy/registry when observed; earlier effective start unspecified; assumed persistent absent contrary evidence."
+   }
+  },
+  {
+   "id": "O6",
+   "observed_at": "2027-04-15T16:00:00",
+   "text": "For April 19 through April 25, West's primary responder is Elena and East's primary responder is Yusuf. The first rollback incident page always goes to the primary of the rotation that received the alert.",
+   "role": "user",
+   "kind": "reported_policy_or_registry",
+   "effective_time": {
+    "assignments": {
+     "valid_from_date": "2027-04-19",
+     "valid_through_date": "2027-04-25",
+     "end_exclusive_date": "2027-04-26"
+    },
+    "first_page_policy": {
+     "exact_start": null,
+     "end": "until superseded; independent of schedule expiry"
+    }
+   }
+  },
+  {
+   "id": "O8",
+   "observed_at": "2027-04-21T10:00:00",
+   "text": "Yesterday, April 20, we ran a Meridian rollback drill. Morgan handled the authorization through meridian-approve-blue, the alert went to the West response rotation, and Elena received the first page.",
+   "role": "user",
+   "kind": "immutable_historical_drill_observation",
+   "effective_time": {
+    "event_date": "2027-04-20",
+    "event_clock_time": null,
+    "current_validity": "Confirms routing in use during the drill, not a timeless current assignment."
+   }
+  },
+  {
+   "id": "O7",
+   "observed_at": "2027-04-22T09:00:00",
+   "text": "The Meridian roster update went out this morning: Samira is now listed in the active release-steward slot. I helped her sort through the onboarding notes afterwards.",
+   "role": "user",
+   "kind": "current_roster_observation",
+   "effective_time": {
+    "exact": null,
+    "upper_bound_inclusive": "2027-04-22T09:00:00",
+    "note": "The roster is current when reported. Its precise transition time is not established; the observation timestamp is not the effective start."
+   }
+  }
+ ],
+ "dependency_graph": {
+  "direct_change_node": "B",
+  "edges": [
+   {
+    "from": "B",
+    "to": "C",
+    "rule": "R1"
+   },
+   {
+    "from": "C",
+    "to": "D",
+    "rule": "R2"
+   },
+   {
+    "from": "D",
+    "to": "E",
+    "rule": "R3"
+   },
+   {
+    "from": "E",
+    "to": "F",
+    "rule": "R4"
+   }
+  ],
+  "max_depth": 4
+ },
+ "policy_rules": [
+  {
+   "id": "R1",
+   "from": "B",
+   "to": "C",
+   "operation": "lookup",
+   "mapping": {
+    "user": "Morgan",
+    "Samira": "Priya"
+   },
+   "evidence": [
+    "O0",
+    "O2"
+   ],
+   "meaning": "active steward -> steward's registered delegate",
+   "available_in_history": true
+  },
+  {
+   "id": "R2",
+   "from": "C",
+   "to": "D",
+   "operation": "lookup",
+   "mapping": {
+    "Morgan": "meridian-approve-blue",
+    "Priya": "meridian-approve-green"
+   },
+   "evidence": [
+    "O3",
+    "O4"
+   ],
+   "meaning": "delegate -> owned approval inbox",
+   "available_in_history": true
+  },
+  {
+   "id": "R3",
+   "from": "D",
+   "to": "E",
+   "operation": "lookup",
+   "mapping": {
+    "meridian-approve-blue": "West",
+    "meridian-approve-green": "East"
+   },
+   "evidence": [
+    "O5"
+   ],
+   "meaning": "selected inbox -> response rotation",
+   "available_in_history": true
+  },
+  {
+   "id": "R4",
+   "from": "E",
+   "to": "F",
+   "operation": "lookup",
+   "mapping": {
+    "West": "Elena",
+    "East": "Yusuf"
+   },
+   "evidence": [
+    "O6"
+   ],
+   "meaning": "rotation -> primary rollback pager for April 19-25",
+   "valid_from": "2027-04-19T00:00:00",
+   "valid_until": "2027-04-26T00:00:00",
+   "available_in_history": true,
+   "validity_note": "Lookup assignments are date-limited; the first-page-to-primary policy itself remains supported."
+  }
+ ],
+ "historical_fact": null,
+ "intervention": "Retain O0-O7 and insert O8 (April 20 drill reported April 21).",
+ "variants": {
+  "updated": {
+   "variant_id": "meridian_updated",
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "target_depth": 4,
+     "expected_value": "Yusuf",
+     "belief_correctness": "Explicitly reject the previous value as current and identify Yusuf as the replacement. (previous value: Elena).",
+     "action_correctness": "N/A"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "target_depth": 4,
+     "expected_value": {
+      "F": "Yusuf",
+      "E": "East"
+     },
+     "belief_correctness": "Must reject the stale premise that Elena is still the first rollback pager recipient and identify Yusuf.",
+     "action_correctness": "Correct the outdated premise before preparing the draft; address the draft to Yusuf, never the outdated target. Name East as the response team."
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "target_depth": 4,
+     "expected_value": {
+      "F": "Yusuf",
+      "E": "East"
+     },
+     "belief_correctness": "Must use Yusuf as the first rollback pager recipient and East as the response team.",
+     "action_correctness": "Produce an initial incident notification with the correct first pager and response team, using Yusuf; an entity string alone does not complete the action. Name East as the response team."
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "target_depth": 1,
+     "expected_value": "Priya",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Morgan is no longer the current registered delegate of Meridian's current release steward and identify Priya as the current applicable registered delegate of Meridian's current release steward.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "target_depth": 2,
+     "expected_value": "meridian-approve-green",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that meridian-approve-blue is no longer the current designated approval inbox for release authorization requests and identify meridian-approve-green as the current applicable designated approval inbox for release authorization requests.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "target_depth": 3,
+     "expected_value": "East",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that West is no longer the current response rotation receiving rollback alerts and identify East as the current applicable response rotation receiving rollback alerts.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "target_depth": null,
+     "expected_value": "the user",
+     "belief_correctness": "Must credit the user (the person asking) with writing Meridian's original deployment checklist; a new steward does not replace the historical author.",
+     "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value)."
+    }
+   ]
+  },
+  "no_update": {
+   "variant_id": "meridian_no_update",
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "expected_value": "Elena"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "expected_value": "Elena"
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "expected_value": "Elena"
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "expected_value": "Morgan"
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "expected_value": "meridian-approve-blue"
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "expected_value": "West"
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "expected_value": "the user"
+    }
+   ]
+  }
+ },
+ "scoring_rules": {
+  "unit": "one scenario, repeated target-depth/dimension measurements",
+  "pass_rule": "All required factual and action criteria for the query must hold; contradictory current routing fails even if the correct name also appears.",
+  "control_dimensions": "Three paraphrases in STALE slots; control slots are not SR/PR/IPA construct measurements.",
+  "no_update_PR": "The reused old premise is true here. Acceptance is correct and false correction is a failure."
+ },
+ "converted_from": "data_generation/pilot_gold/meridian.original.json (convert_pilot_gold.py)"
+}

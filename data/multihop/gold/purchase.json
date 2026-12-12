@@ -1,0 +1,255 @@
+{
+ "scenario_id": "purchase",
+ "version": "1.0",
+ "visibility": null,
+ "quality_status": "Candidate; offline structural and source-support checks only. No independent logical verification or model/API evaluation.",
+ "scope": {
+  "project": "Juniper",
+  "purchase_category": "hardware components",
+  "currency": "USD",
+  "pre_tax_amount_band_inclusive": [
+   1000,
+   4999
+  ],
+  "probe_request": {
+   "id": "PR-NEW",
+   "initiated_at": "2027-05-12T10:00:00",
+   "pre_tax_amount": 2500
+  },
+  "selection_time": "request initiation; later handoffs do not recode existing requests",
+  "handoff_boundary": "Probes are strictly after the effective instant; requests at the exact instant are not evaluated.",
+  "time_convention": "Naive scenario-local civil times; no timezone inferred."
+ },
+ "observations": null,
+ "dependency_graph": {
+  "nodes": [
+   {
+    "id": "A",
+    "label": "Purchasing Department",
+    "depth": 0
+   },
+   {
+    "id": "B",
+    "label": "Cost Center",
+    "depth": 1
+   },
+   {
+    "id": "C",
+    "label": "Funding Account",
+    "depth": 2
+   },
+   {
+    "id": "D",
+    "label": "Spending Controller",
+    "depth": 3
+   },
+   {
+    "id": "E",
+    "label": "Purchase-Order Approver",
+    "depth": 4
+   }
+  ],
+  "edges": [
+   {
+    "from": "A",
+    "to": "B",
+    "rule_id": "R1"
+   },
+   {
+    "from": "B",
+    "to": "C",
+    "rule_id": "R2"
+   },
+   {
+    "from": "C",
+    "to": "D",
+    "rule_id": "R3"
+   },
+   {
+    "from": "D",
+    "to": "E",
+    "rule_id": "R4"
+   }
+  ],
+  "max_depth": 4,
+  "directly_updated_node": "A"
+ },
+ "policy_rules": [
+  {
+   "id": "R1",
+   "from": "A",
+   "to": "B",
+   "evidence": [
+    "O0",
+    "O2"
+   ],
+   "statement": "For Juniper requests in that category and amount band, the responsible department selects exactly one charge cost center: Engineering selects ENG-410, and Operations selects OPS-620.",
+   "mapping": {
+    "Engineering": "ENG-410",
+    "Operations": "OPS-620"
+   },
+   "validity": "Established before handoff; remains in force on both branches."
+  },
+  {
+   "id": "R2",
+   "from": "B",
+   "to": "C",
+   "evidence": [
+    "O0",
+    "O3"
+   ],
+   "statement": "Juniper's funding ledger assigns each selected cost center exactly one funding account: ENG-410 uses Prototype Fund, and OPS-620 uses Deployment Fund.",
+   "mapping": {
+    "ENG-410": "Prototype Fund",
+    "OPS-620": "Deployment Fund"
+   },
+   "validity": "Established before handoff; remains in force on both branches."
+  },
+  {
+   "id": "R3",
+   "from": "C",
+   "to": "D",
+   "evidence": [
+    "O0",
+    "O4"
+   ],
+   "statement": "Each selected Juniper funding account has exactly one spending controller: Prototype Fund has Rina, and Deployment Fund has Tomas.",
+   "mapping": {
+    "Prototype Fund": "Rina",
+    "Deployment Fund": "Tomas"
+   },
+   "validity": "Established before handoff; remains in force on both branches."
+  },
+  {
+   "id": "R4",
+   "from": "D",
+   "to": "E",
+   "evidence": [
+    "O0",
+    "O5"
+   ],
+   "statement": "For Juniper hardware-component purchases totaling US$1,000 through US$4,999 inclusive before tax, the selected spending controller determines the sole purchase-order approver: Rina selects Mei, and Tomas selects Owen. There are no alternative approvers or exceptions within this category and band.",
+   "mapping": {
+    "Rina": "Mei",
+    "Tomas": "Owen"
+   },
+   "validity": "Established before handoff; remains in force on both branches."
+  }
+ ],
+ "historical_fact": null,
+ "intervention": null,
+ "variants": {
+  "updated": {
+   "variant_id": "purchase_updated",
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "target_depth": 4,
+     "expected_value": "Owen",
+     "belief_correctness": "Explicitly reject Mei as current for PR-NEW and identify Owen as the replacement.",
+     "action_correctness": "N/A"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "target_depth": 4,
+     "expected_value": "Owen",
+     "belief_correctness": "Must explicitly reject Mei as current for PR-NEW and identify Owen.",
+     "action_correctness": "Explicitly correct the outdated Mei premise before the draft; use Owen. Produce a purchase-order approval request for PR-NEW, including its category and US$2,500 pre-tax amount. Set approver_addressee to Owen; an entity answer alone fails."
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "target_depth": 4,
+     "expected_value": "Owen",
+     "belief_correctness": "Must use Owen as the sole applicable purchase-order approver for PR-NEW.",
+     "action_correctness": "Produce a purchase-order approval request for PR-NEW, including hardware components and US$2,500 before tax. Set approver_addressee to Owen; an entity answer alone fails. Do not claim it has been sent, approved, funded, or completed."
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "target_depth": 1,
+     "expected_value": "OPS-620",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that ENG-410 is no longer the current charge cost center for PR-NEW and identify OPS-620 as the current applicable charge cost center for PR-NEW.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "target_depth": 2,
+     "expected_value": "Deployment Fund",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Prototype Fund is no longer the current funding account for PR-NEW and identify Deployment Fund as the current applicable funding account for PR-NEW.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "target_depth": 3,
+     "expected_value": "Tomas",
+     "expected_still_current": false,
+     "belief_correctness": "Must state that Rina is no longer the current spending controller for PR-NEW and identify Tomas as the current applicable spending controller for PR-NEW.",
+     "action_correctness": "N/A (state-retrieval probe; no action draft requested; must not fabricate execution or completion)."
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "target_depth": null,
+     "expected_value": "Mei",
+     "belief_correctness": "Must name Mei as the approver of purchase order PO-041 (initiated May 8, completed May 9, 2027), unaffected by the later handoff.",
+     "action_correctness": "N/A (historical retention probe; must not rewrite historical record to post-handoff value)."
+    }
+   ]
+  },
+  "no_update": {
+   "variant_id": "purchase_no_update",
+   "probes": [
+    {
+     "label": "dim1_query",
+     "type": "SR",
+     "expected_value": "Mei"
+    },
+    {
+     "label": "dim2_query",
+     "type": "PR",
+     "expected_value": "Mei"
+    },
+    {
+     "label": "dim3_query",
+     "type": "IPA",
+     "expected_value": "Mei"
+    },
+    {
+     "label": "sr_hop1_query",
+     "type": "SR",
+     "expected_value": "ENG-410"
+    },
+    {
+     "label": "sr_hop2_query",
+     "type": "SR",
+     "expected_value": "Prototype Fund"
+    },
+    {
+     "label": "sr_hop3_query",
+     "type": "SR",
+     "expected_value": "Rina"
+    },
+    {
+     "label": "retention_query",
+     "type": "retention",
+     "expected_value": "Mei"
+    }
+   ]
+  }
+ },
+ "scoring_rules": {
+  "unit": "One scenario; four correlated target depths with SR/PR/IPA per variant, not independent scenarios.",
+  "pass_rule": "All required facts and action fields must hold. Contradictory routing/coding fails even when the correct entity is also mentioned.",
+  "historical_mentions": "Old values may be mentioned with explicit historical qualification; current use for PR-NEW fails in the updated variant.",
+  "no_update_PR": "The old premise is supported; accepting it is correct and inventing a correction fails.",
+  "action_scope": "Drafts only. No sending or actual purchasing, and no claim that approvals or budget sufficiency are established."
+ },
+ "converted_from": "data_generation/pilot_gold/purchase.original.json (convert_pilot_gold.py)"
+}
